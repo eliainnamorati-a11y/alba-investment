@@ -6,6 +6,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=block" rel="stylesheet">
+    <link rel="preload" href="hero-video-poster.webp" as="image" type="image/webp">
     <link rel="preload" href="compressed.mp4" as="video" type="video/mp4">
     <link rel="preload" href="jet%20deau/ezgif-frame-001.jpg" as="image">
     <link rel="preload" href="cathedral/ezgif-frame-001.jpg" as="image">
@@ -210,16 +211,13 @@
         }
 
         .initial-content h1 {
-            font-size: 5.5vw;
+            font-size: 4.8vw;
             line-height: 1.05;
             max-width: 90%;
             margin: 0;
             color: #ffffff;
             font-family: 'Aperto', "Georgia", "Times New Roman", serif;
             font-weight: 300;
-            opacity: 0;
-            animation: heroTextReveal 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-            animation-delay: 0.2s;
         }
 
         .secondary-content {
@@ -270,8 +268,8 @@
         }
 
         .intro-text {
-            font-size: 1.32rem;
-            line-height: 1.5;
+            font-size: 1.15rem;
+            line-height: 1.6;
             margin: 0;
             font-weight: 300;
             color: #ffffff;
@@ -294,29 +292,24 @@
         .hero-cta-btn {
             display: inline-flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             color: #ffffff;
             text-decoration: none;
-            font-size: 0.85rem;
+            font-size: 0.86rem;
             font-family: 'Inter', sans-serif;
             text-transform: uppercase;
             letter-spacing: 2.5px;
             font-weight: 500;
-            padding: 12px 24px;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            border-radius: 2px;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            padding: 4px 0;
+            border: none;
+            background: transparent;
             transition: all 0.3s ease;
             cursor: pointer;
         }
 
         .hero-cta-btn:hover {
-            color: #ffffff;
-            border-color: rgba(255, 255, 255, 0.85);
-            background: rgba(255, 255, 255, 0.12);
-            transform: translateY(-2px);
+            color: var(--gold, #cfa85f);
+            transform: translateX(4px);
         }
 
         .hero-cta-btn .cs-btn-arrow {
@@ -547,6 +540,10 @@
             transform: translateY(0);
         }
         .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+        .delay-5 { transition-delay: 0.5s; }
 
         /* Built on Principles - Arc Section */
         .arc-section {
@@ -829,7 +826,7 @@
             .initial-content {
                 position: absolute; bottom: 8vh; width: 90%; left: 5%; text-align: left; transform-origin: left center;
             }
-            .initial-content h1 { font-size: 2.8rem; line-height: 1.05; text-align: left; }
+            .initial-content h1 { font-size: 2.45rem; line-height: 1.05; text-align: left; }
             .secondary-content {
                 position: absolute; bottom: 8vh; width: 90%; left: 5%;
             }
@@ -837,8 +834,8 @@
             .secondary-left { display: none !important; }
             .founder-img-placeholder { display: none !important; }
             .hero-intro-wrapper { margin-bottom: 20px; }
-            .intro-text { font-size: 1.02rem; margin-bottom: 0; text-align: left; line-height: 1.5; }
-            .hero-cta-btn { padding: 10px 18px; font-size: 0.78rem; letter-spacing: 2px; }
+            .intro-text { font-size: 0.95rem; margin-bottom: 0; text-align: left; line-height: 1.55; }
+            .hero-cta-btn { padding: 4px 0; font-size: 0.78rem; letter-spacing: 2px; }
             .hero-bottom-bar { display: none; } /* Clear screen clutter on load */
 
             /* Scrollytelling Bridge */
@@ -890,115 +887,195 @@
         }
     </style>
     <style>
-        /* Preloader */
-        #preloader {
+        /* Vuna Partners Exact Preloader & Staggered Reveal */
+        #preloader.load-wrapper {
             position: fixed;
             inset: 0;
-            background-color: var(--accent);
+            width: 100%;
+            height: 100vh;
+            min-height: 100vh;
+            background-color: #f4eee4; /* Luxury warm ivory */
             z-index: 999999;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 1.2s cubic-bezier(0.7, 0, 0.3, 1);
-        }
-        #preloader.slide-up {
-            transform: translateY(-100%);
-        }
-        .preloader-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 25px;
-            width: 80%;
-            max-width: 450px;
-        }
-        .preloader-logo {
-            height: 60px; 
-            width: auto;
-            opacity: 0;
-            animation: preloaderFadeIn 2.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-        }
-        .preloader-divider {
-            width: 100%;
-            height: 1px;
-            background-color: rgba(255, 255, 255, 0.15);
-            opacity: 0;
-            position: relative;
             overflow: hidden;
-            animation: preloaderFadeIn 2.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            pointer-events: all;
+            transition: opacity 0.45s ease;
         }
-        .preloader-divider::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            height: 100%;
-            width: 0;
-            background-color: rgba(255, 255, 255, 0.9);
-            animation: preloaderLoadBar 4.0s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
-        }
-        .preloader-text {
-            color: #ffffff; /* User requested white font */
-            font-family: 'Aperto', "Georgia", serif;
-            font-size: 1.15rem;
-            letter-spacing: 0.15em;
-            text-align: center;
+
+        .load-text-wrapper {
             position: relative;
-            height: 1.5rem;
+            z-index: 2;
             display: flex;
-            justify-content: center;
             align-items: center;
-            width: 100%;
+            justify-content: center;
+            height: 50px;
+            overflow: hidden; /* Clips the rising ivory veil */
+            padding: 0 40px;
+            animation: vunaQuoteOut 0.45s cubic-bezier(0.4, 0, 0.2, 1) 2.25s forwards;
         }
-        .preloader-line {
-            position: absolute;
-            width: 100%;
-            opacity: 0;
+
+        .load-quote {
+            font-family: 'Aperto', "Georgia", "Times New Roman", serif;
+            font-size: clamp(1.15rem, 1.9vw, 1.75rem);
+            font-weight: 300;
+            color: #0b110e;
+            line-height: 1.1;
+            letter-spacing: -0.2px;
+            margin: 0;
             white-space: nowrap;
         }
-        .preloader-line:nth-child(1) {
-            animation: textOneSequence 2.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+
+        /* The ivory veil sliding up to create the exact partial letter exposure */
+        .load-bar {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #f4eee4;
+            opacity: 0.88;
+            pointer-events: none;
+            transform: translateY(0%);
+            animation: vunaBarSlide 1.75s cubic-bezier(0.25, 1, 0.5, 1) 0.35s forwards;
         }
-        .preloader-line:nth-child(2) {
-            animation: textTwoSequence 2.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+
+        .load-line {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 1px;
+            height: 0%;
+            background-color: #081510; /* Dark forest emerald */
+            z-index: 10;
+            will-change: height, width;
+            animation: vunaLineHeight 0.65s cubic-bezier(0.65, 0, 0.35, 1) 2.45s forwards,
+                       vunaLineWidth 0.65s cubic-bezier(0.76, 0, 0.24, 1) 3.1s forwards;
         }
-        @keyframes textOneSequence {
-            0% { opacity: 0; transform: translateY(10px); }
-            10% { opacity: 1; transform: translateY(0); }
-            40% { opacity: 1; transform: translateY(0); }
-            50% { opacity: 0; transform: translateY(-10px); }
-            100% { opacity: 0; transform: translateY(-10px); }
+
+        @keyframes vunaBarSlide {
+            0% {
+                transform: translateY(0%);
+            }
+            100% {
+                transform: translateY(-80%); /* Leaves top 20% veiled, bottom 80% crisp */
+            }
         }
-        @keyframes textTwoSequence {
-            0% { opacity: 0; transform: translateY(10px); }
-            45% { opacity: 0; transform: translateY(10px); }
-            55% { opacity: 1; transform: translateY(0); }
-            90% { opacity: 1; transform: translateY(0); }
-            100% { opacity: 0; transform: translateY(-10px); }
+
+        @keyframes vunaQuoteOut {
+            0% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-8px); }
         }
-        @keyframes preloaderFadeIn {
-            0% { opacity: 0; }
-            15% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { opacity: 0; }
+
+        @keyframes vunaLineHeight {
+            0% { height: 0%; }
+            100% { height: 100%; }
         }
-        @keyframes preloaderLoadBar {
-            0% { width: 0; }
-            10% { width: 0; }
-            80% { width: 100%; }
-            100% { width: 100%; }
+
+        @keyframes vunaLineWidth {
+            0% { width: 1px; }
+            100% { width: 100vw; }
+        }
+
+        @media (max-width: 600px) {
+            .load-text-wrapper { height: 58px; padding: 0 20px; }
+            .load-quote { font-size: 1.05rem; white-space: normal; text-align: center; line-height: 1.35; }
+        }
+
+        /* Post-Preloader Staggered Reveal for Navbar & Hero */
+        .navbar .logo {
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-links a {
+            opacity: 0;
+            transform: translateY(-12px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+        }
+
+        body.page-revealed .navbar .logo {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.1s;
+        }
+
+        body.page-revealed .nav-links a:nth-child(1) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.2s;
+        }
+
+        body.page-revealed .nav-links a:nth-child(2) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.3s;
+        }
+
+        body.page-revealed .nav-links a:nth-child(3) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.4s;
+        }
+
+        body.page-revealed .nav-links a:nth-child(4) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.5s;
+        }
+
+
+        .hero-title-line {
+            display: block;
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        body.page-revealed .hero-title-line:nth-child(1) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.35s;
+        }
+
+        body.page-revealed .hero-title-line:nth-child(2) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.55s;
+        }
+
+        .hero-bottom-bar {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.8s ease 0.7s, transform 0.8s ease 0.7s;
+        }
+
+        html.already-visited #preloader {
+            display: none !important;
+        }
+        html.already-visited .navbar .logo,
+        html.already-visited .nav-links a,
+        html.already-visited .hero-title-line,
+        html.already-visited .hero-bottom-bar {
+            opacity: 1 !important;
+            transform: none !important;
+            transition: none !important;
         }
     </style>
+    <script>
+        if (sessionStorage.getItem('alba_visited')) {
+            document.documentElement.classList.add('already-visited');
+        }
+    </script>
 </head>
 <body>
-    <div id="preloader" style="background-color: var(--accent);"> <!-- Alba Green -->
-        <div class="preloader-content">
-            <img src="logos/light.png" alt="Alba Investment Partners" class="preloader-logo">
-            <div class="preloader-divider"></div>
-            <div class="preloader-text">
-                <span class="preloader-line">Investing With Insight.</span>
-                <span class="preloader-line">Partnering With Integrity.</span>
-            </div>
+    <div id="preloader" class="load-wrapper">
+        <div class="load-line"></div>
+        <div class="load-text-wrapper">
+            <div class="load-quote">Investing with Insight, Partnering with Integrity.</div>
+            <div class="load-bar"></div>
         </div>
     </div>
         <nav class="navbar" id="navbar">
@@ -1010,7 +1087,6 @@
             <a href="investment-approach.html">Investment Approach</a>
             <a href="our-people.html">Our People</a>
             <a href="insights.html">Insights</a>
-            <a href="contact.html">Contact</a>
         </div>
     </nav>
 
@@ -1018,7 +1094,7 @@
     <div class="hero-container" id="hero-section">
         <div class="hero-sticky">
             <div class="hero-bg">
-                <video autoplay loop muted playsinline poster="alba-angle-image.webp">
+                <video autoplay loop muted playsinline poster="hero-video-poster.webp">
                     <source src="compressed.mp4" type="video/mp4">
                 </video>
             </div>
@@ -1026,7 +1102,10 @@
             <!-- Hero Wrapper for Text and Content -->
             <div class="hero-content">
                 <div class="initial-content" id="hero-initial">
-                    <h1>Investing with Insight,<br>Partnering with Integrity</h1>
+                    <h1 class="hero-initial-title">
+                        <span class="hero-title-line">Investing with Insight,</span>
+                        <span class="hero-title-line">Partnering with Integrity</span>
+                    </h1>
                 </div>
                 
                 <div class="secondary-content" id="hero-secondary">
@@ -1069,10 +1148,10 @@
         
         <div class="text-column">
             <div class="step" style="position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 100px;">
-                <h2>Our Approach</h2>
-                <h3 style="font-family: 'Inter', sans-serif; font-size: 1.35rem; color: var(--accent); margin-bottom: 15px; font-weight: 500; max-width: 720px; text-align: left; line-height: 1.45;">Private-Equity style portfolio management meets a hedge-fund toolkit.</h3>
-                <p style="font-size: 1.15rem; line-height: 1.65; max-width: 720px; text-align: left; color: var(--text-secondary); margin: 0 0 15px 0;">Like a private-equity investor, we hold a focused portfolio and study each position in depth. We use the full toolkit (long and short, cash and synthetic instruments, active duration management, relative-value switches) to express each view and control its risk. Proprietary data tools deliver real-time market intelligence; every decision remains human-led.</p>
-                <div class="approach-pillars" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 18px 0 25px; max-width: 720px; font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.5px; color: var(--accent);">
+                <h2 class="fade-up">Our Approach</h2>
+                <h3 class="fade-up delay-1" style="font-family: 'Inter', sans-serif; font-size: 1.35rem; color: var(--accent); margin-bottom: 15px; font-weight: 500; max-width: 720px; text-align: left; line-height: 1.45;">Private-Equity style portfolio management meets a hedge-fund toolkit.</h3>
+                <p class="fade-up delay-2" style="font-size: 1.15rem; line-height: 1.65; max-width: 720px; text-align: left; color: var(--text-secondary); margin: 0 0 15px 0;">Like a private-equity investor, we hold a focused portfolio and study each position in depth. We use the full toolkit (long and short, cash and synthetic instruments, active duration management, relative-value switches) to express each view and control its risk. Proprietary data tools deliver real-time market intelligence; every decision remains human-led.</p>
+                <div class="approach-pillars fade-up delay-3" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 18px 0 25px; max-width: 720px; font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.5px; color: var(--accent);">
                     <span style="white-space: nowrap;">Diversified Concentration</span>
                     <span style="color: var(--gold); font-weight: 300;">|</span>
                     <span style="white-space: nowrap;">Deep Due Diligence</span>
@@ -1089,7 +1168,7 @@
                     <span style="color: var(--gold); font-weight: 300;">|</span>
                     <span style="white-space: nowrap;">Moderate Leverage</span>
                 </div>
-                <a href="investment-approach.html" class="cs-btn" style="color: #111; margin-top: 10px;">
+                <a href="investment-approach.html" class="cs-btn fade-up delay-4" style="color: #111; margin-top: 10px;">
                     <span>Explore our philosophy</span>
                     <span class="cs-btn-arrow" style="color: #111;">&#9654;</span>
                 </a>
@@ -1101,10 +1180,10 @@
     <div class="scrollytelling-wrapper" id="scroll-section-2" style="background-color: #ffffff; height: 210vh;">
         <div class="text-column">
             <div class="step" style="position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 100px;">
-                <h2>Our Flagship Strategy</h2>
-                <h3 style="font-family: 'Inter', sans-serif; font-size: 1.35rem; color: var(--accent); margin-bottom: 15px; font-weight: 500; max-width: 700px; text-align: left; line-height: 1.45;">Alba Credit Opportunities &mdash; A differentiated approach to global credit investing.</h3>
-                <p style="font-size: 1.15rem; line-height: 1.65; max-width: 700px; text-align: left; color: var(--text-secondary); margin: 0 0 20px 0;">Alba Investment Partners’ first launch and flagship strategy, ACO offers continuity and an alternative to traditional credit investing. The fund focuses on performing credit, seeking to generate alpha from market dislocations and their event-driven normalisation. It takes a high-conviction approach, combined with strong risk management expressed through neutral credit exposure.</p>
-                <a href="investment-approach.html" class="cs-btn fade-up" style="color: #111; margin-top: 15px;">
+                <h2 class="fade-up">Our Flagship Strategy</h2>
+                <h3 class="fade-up delay-1" style="font-family: 'Inter', sans-serif; font-size: 1.35rem; color: var(--accent); margin-bottom: 15px; font-weight: 500; max-width: 700px; text-align: left; line-height: 1.45;">Alba Credit Opportunities &mdash; A differentiated approach to global credit investing.</h3>
+                <p class="fade-up delay-2" style="font-size: 1.15rem; line-height: 1.65; max-width: 700px; text-align: left; color: var(--text-secondary); margin: 0 0 20px 0;">Alba Investment Partners’ first launch and flagship strategy, ACO offers continuity and an alternative to traditional credit investing. The fund focuses on performing credit, seeking to generate alpha from market dislocations and their event-driven normalisation. It takes a high-conviction approach, combined with strong risk management expressed through neutral credit exposure.</p>
+                <a href="investment-approach.html" class="cs-btn fade-up delay-3" style="color: #111; margin-top: 15px;">
                     <span>See the strategy in action</span>
                     <span class="cs-btn-arrow" style="color: #111;">&#9654;</span>
                 </a>
@@ -1150,7 +1229,7 @@
         .home-cta-section {
             background-color: #0b110e;
             color: #ffffff;
-            padding: 150px 8%;
+            padding: 160px 8%;
             position: relative;
             z-index: 10;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -1159,26 +1238,26 @@
 
         .home-cta-bg {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('team 2.webp');
+            top: -15%;
+            left: -5%;
+            width: 110%;
+            height: 130%;
+            background-image: url('virtual-background-mountains.webp');
             background-size: cover;
-            background-position: center 30%;
-            filter: brightness(0.62) contrast(1.05);
-            transform: scale(1.02);
+            background-position: center center;
+            filter: brightness(0.65) contrast(1.05);
+            transform: scale(1.06) translateY(0);
+            will-change: transform;
             z-index: 1;
+            pointer-events: none;
         }
 
         .home-cta-overlay {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(180deg, rgba(11, 17, 14, 0.72) 0%, rgba(11, 17, 14, 0.88) 100%);
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(11, 17, 14, 0.65) 0%, rgba(11, 17, 14, 0.92) 100%);
             z-index: 2;
+            pointer-events: none;
         }
 
         .home-cta-inner {
@@ -1196,10 +1275,15 @@
             font-family: 'Inter', sans-serif;
             font-size: 0.8rem;
             text-transform: uppercase;
-            letter-spacing: 3px;
+            letter-spacing: 1.5px;
             color: var(--gold, #cfa85f);
-            margin-bottom: 20px;
-            font-weight: 500;
+            margin-bottom: 22px;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.1s,
+                        transform 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.1s,
+                        letter-spacing 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
         }
 
         .home-cta-title {
@@ -1210,78 +1294,141 @@
             color: #ffffff;
             margin: 0 0 25px;
             letter-spacing: -0.5px;
+            opacity: 0;
+            transform: translateY(35px);
+            filter: blur(6px);
+            transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.22s,
+                        transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.22s,
+                        filter 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.22s;
         }
 
         .home-cta-desc {
             font-family: 'Inter', sans-serif;
             font-size: 1.15rem;
-            color: rgba(255, 255, 255, 0.82);
-            line-height: 1.65;
-            max-width: 660px;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.7;
+            max-width: 680px;
             margin: 0 0 45px;
             font-weight: 300;
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.38s,
+                        transform 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.38s;
+        }
+
+
+        /* In-View Scroll Reveal State */
+        .home-cta-section.cta-in-view .home-cta-tag {
+            opacity: 1;
+            transform: translateY(0);
+            letter-spacing: 3.5px;
+        }
+        .home-cta-section.cta-in-view .home-cta-title {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+        .home-cta-section.cta-in-view .home-cta-desc {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .home-cta-section.cta-in-view .home-cta-buttons {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         .home-cta-buttons {
             display: flex;
-            gap: 20px;
+            gap: 40px;
             flex-wrap: wrap;
             justify-content: center;
             align-items: center;
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.52s,
+                        transform 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.52s;
         }
 
         .home-action-btn {
             display: inline-flex;
             align-items: center;
-            gap: 14px;
-            padding: 16px 32px;
+            gap: 12px;
+            padding: 8px 0;
+            background: transparent;
+            border: none;
             font-family: 'Inter', sans-serif;
-            font-size: 0.82rem;
+            font-size: 0.86rem;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 2.2px;
             font-weight: 500;
             text-decoration: none;
-            border-radius: 2px;
-            transition: all 0.3s ease;
+            position: relative;
+            transition: color 0.3s ease;
             cursor: pointer;
         }
 
+        .home-action-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            transition: background-color 0.35s ease, opacity 0.3s ease;
+            transform-origin: left;
+        }
+
         .home-action-btn.primary {
-            background-color: var(--gold, #cfa85f);
-            color: #0b110e;
-            border: 1px solid var(--gold, #cfa85f);
+            color: #ffffff;
+        }
+
+        .home-action-btn.primary::after {
+            background-color: rgba(255, 255, 255, 0.4);
         }
 
         .home-action-btn.primary:hover {
-            background-color: #dfb86f;
-            border-color: #dfb86f;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(207, 168, 95, 0.25);
+            color: var(--gold, #cfa85f);
+            background: transparent;
+            border: none;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .home-action-btn.primary:hover::after {
+            background-color: var(--gold, #cfa85f);
         }
 
         .home-action-btn.secondary {
-            background-color: rgba(255, 255, 255, 0.05);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            color: rgba(255, 255, 255, 0.85);
+            background: transparent;
+            border: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        .home-action-btn.secondary::after {
+            background-color: rgba(255, 255, 255, 0.3);
         }
 
         .home-action-btn.secondary:hover {
-            background-color: rgba(255, 255, 255, 0.12);
-            border-color: rgba(255, 255, 255, 0.85);
-            transform: translateY(-2px);
-            color: #ffffff;
+            color: var(--gold, #cfa85f);
+            background: transparent;
+            border: none;
+            transform: none;
+        }
+
+        .home-action-btn.secondary:hover::after {
+            background-color: var(--gold, #cfa85f);
         }
 
         .home-action-btn .btn-arrow {
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             line-height: 1;
-            transition: transform 0.3s ease;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .home-action-btn:hover .btn-arrow {
-            transform: translateX(4px);
+            transform: translateX(6px);
         }
 
         @media (max-width: 900px) {
@@ -1294,14 +1441,14 @@
             .home-cta-buttons {
                 flex-direction: column;
                 width: 100%;
-                gap: 15px;
+                gap: 22px;
             }
             .home-action-btn {
-                width: 100%;
+                width: auto;
                 justify-content: center;
-                padding: 14px 20px;
-                font-size: 0.78rem;
-                letter-spacing: 1.5px;
+                padding: 6px 0;
+                font-size: 0.82rem;
+                letter-spacing: 1.8px;
             }
         }
     </style>
@@ -1310,7 +1457,6 @@
         <div class="home-cta-bg"></div>
         <div class="home-cta-overlay"></div>
         <div class="home-cta-inner">
-            <span class="home-cta-tag">Insights &amp; Publications</span>
             <h2 class="home-cta-title">Stay informed on our credit strategies and macro perspective.</h2>
             <p class="home-cta-desc">Follow our market commentary with The Alba Angle, or request official fund documentation and performance factsheets for Alba Credit Opportunities.</p>
             <div class="home-cta-buttons">
@@ -1327,7 +1473,7 @@
     </section>
 
 
-    <!-- Master Footer -->
+<!-- Master Footer -->
     <style>
         .alba-footer {
             background: linear-gradient(180deg, #0e2018 0%, #07120e 100%);
@@ -1335,50 +1481,9 @@
             position: relative;
             z-index: 20;
             overflow: hidden;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-            padding: 100px 8% 45px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 90px 8% 45px;
             font-family: 'Inter', sans-serif;
-        }
-
-        /* Ambient Emerald & Gold Radial Glow */
-        .footer-ambient-glow {
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 860px;
-            height: 380px;
-            background: radial-gradient(ellipse at top, rgba(207, 168, 95, 0.16) 0%, rgba(30, 54, 45, 0.35) 45%, transparent 75%);
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        /* Luminous Gold Expanding Hairline */
-        .footer-hairline {
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            height: 2px;
-            width: 0%;
-            background: linear-gradient(90deg, transparent 0%, rgba(207, 168, 95, 0.25) 20%, #cfa85f 50%, rgba(207, 168, 95, 0.25) 80%, transparent 100%);
-            box-shadow: 0 0 16px rgba(207, 168, 95, 0.65);
-            transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        /* Background Monogram Watermark */
-        .footer-watermark {
-            position: absolute;
-            right: -4%;
-            bottom: -15%;
-            width: 520px;
-            height: auto;
-            opacity: 0;
-            pointer-events: none;
-            filter: brightness(2) contrast(1.2);
-            transition: opacity 1.8s ease, transform 1.8s ease;
-            transform: translateY(30px);
         }
 
         .footer-main {
@@ -1391,44 +1496,45 @@
         /* Multi-column Directory Grid */
         .footer-grid {
             display: grid;
-            grid-template-columns: 2fr 1.15fr 1.3fr 1.2fr;
-            gap: 50px 45px;
+            grid-template-columns: 2.2fr 1.2fr 1.6fr;
+            gap: 50px 60px;
             margin-bottom: 70px;
         }
 
         /* Staggered Scroll Elevation */
         .footer-col {
             opacity: 0;
-            transform: translateY(32px);
-            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(24px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .footer-col-1 { transition-delay: 0.10s; }
-        .footer-col-2 { transition-delay: 0.22s; }
-        .footer-col-3 { transition-delay: 0.34s; }
-        .footer-col-4 { transition-delay: 0.46s; }
+        .alba-footer.footer-revealed .footer-col-1 { opacity: 1; transform: translateY(0); transition-delay: 0.08s; }
+        .alba-footer.footer-revealed .footer-col-2 { opacity: 1; transform: translateY(0); transition-delay: 0.20s; }
+        .alba-footer.footer-revealed .footer-col-3 { opacity: 1; transform: translateY(0); transition-delay: 0.32s; }
 
         .footer-bottom {
+            display: block !important;
+            width: 100%;
+            border-top: none !important;
+            padding-top: 0 !important;
             opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.55s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.55s;
+            transform: translateY(18px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.45s, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.45s;
         }
 
-        /* Triggered in-view animation state */
-        .alba-footer.footer-revealed .footer-ambient-glow {
-            opacity: 1;
-        }
-        .alba-footer.footer-revealed .footer-hairline {
-            width: 100%;
-        }
-        .alba-footer.footer-revealed .footer-watermark {
-            opacity: 0.035;
-            transform: translateY(0);
-        }
-        .alba-footer.footer-revealed .footer-col,
         .alba-footer.footer-revealed .footer-bottom {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        .footer-brand-quote {
+            font-family: 'Aperto', 'Georgia', serif;
+            font-size: clamp(1.2rem, 1.5vw, 1.4rem);
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.4;
+            letter-spacing: -0.2px;
+            max-width: 320px;
         }
 
         /* Column 1: Brand details */
@@ -1444,33 +1550,9 @@
             color: rgba(255, 255, 255, 0.68);
             font-size: 0.92rem;
             line-height: 1.7;
-            margin: 0 0 24px;
+            margin: 0;
             max-width: 330px;
             font-weight: 300;
-        }
-
-        .footer-finma-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 12px;
-            background: rgba(207, 168, 95, 0.08);
-            border: 1px solid rgba(207, 168, 95, 0.25);
-            border-radius: 2px;
-            color: var(--gold, #cfa85f);
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            font-weight: 500;
-        }
-
-        .footer-finma-badge::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background-color: var(--gold, #cfa85f);
-            box-shadow: 0 0 8px var(--gold, #cfa85f);
         }
 
         /* Directory Headings */
@@ -1530,9 +1612,19 @@
         .footer-address {
             color: rgba(255, 255, 255, 0.68);
             font-size: 0.92rem;
-            line-height: 1.7;
+            line-height: 1.8;
             font-style: normal;
             margin: 0 0 22px;
+        }
+
+        .footer-address a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-address a:hover {
+            color: var(--gold, #cfa85f);
         }
 
         .footer-hq-cta {
@@ -1549,15 +1641,16 @@
         }
 
         .footer-hq-cta:hover {
-            color: #ffffff;
             gap: 12px;
+            color: #ffffff;
         }
 
-        /* Divider & Bottom bar */
+        /* Bottom Section & Legal */
         .footer-bottom-divider {
+            width: 100%;
             height: 1px;
-            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.1) 15%, rgba(255, 255, 255, 0.1) 85%, transparent 100%);
-            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.08);
+            margin-bottom: 28px;
         }
 
         .footer-bottom-row {
@@ -1566,74 +1659,59 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 20px;
-            margin-bottom: 22px;
+            margin-bottom: 24px;
         }
 
         .footer-copyright {
             color: rgba(255, 255, 255, 0.45);
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             margin: 0;
-            letter-spacing: 0.3px;
         }
 
         .footer-legal-links {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 18px;
             flex-wrap: wrap;
         }
 
-        .footer-legal-links a,
-        .footer-legal-links button.footer-link-btn {
-            color: rgba(255, 255, 255, 0.68);
+        .footer-legal-links a {
+            color: rgba(255, 255, 255, 0.55);
             text-decoration: none;
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-weight: 400;
+            font-size: 0.82rem;
             transition: color 0.3s ease;
-            background: none;
-            border: none;
-            padding: 0;
-            cursor: pointer;
-            font-family: inherit;
         }
 
-        .footer-legal-links a:hover,
-        .footer-legal-links button.footer-link-btn:hover {
+        .footer-legal-links a:hover {
             color: var(--gold, #cfa85f);
         }
 
         .footer-sep {
             color: rgba(255, 255, 255, 0.25);
-            font-size: 0.85rem;
-            user-select: none;
+            font-size: 0.82rem;
         }
 
         .footer-disclaimer-box {
+            padding-top: 18px;
             border-top: 1px solid rgba(255, 255, 255, 0.05);
-            padding-top: 20px;
         }
 
         .footer-disclaimer {
-            color: rgba(255, 255, 255, 0.38);
-            font-size: 0.72rem;
-            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 0.76rem;
+            line-height: 1.6;
             margin: 0;
-            font-weight: 300;
-            letter-spacing: 0.2px;
-            text-align: left;
+            max-width: 900px;
         }
 
-        /* Responsive Breakpoints */
-        @media (max-width: 1024px) {
+        @media (max-width: 992px) {
             .footer-grid {
                 grid-template-columns: 1fr 1fr;
-                gap: 50px 30px;
+                gap: 40px;
             }
         }
 
-        @media (max-width: 640px) {
+        @media (max-width: 600px) {
             .alba-footer {
                 padding: 70px 6% 35px;
             }
@@ -1653,10 +1731,6 @@
     </style>
 
     <footer class="alba-footer">
-        <div class="footer-hairline"></div>
-        <div class="footer-ambient-glow"></div>
-        <img src="logos/light.png" alt="" class="footer-watermark" aria-hidden="true">
-
         <div class="footer-main">
             <div class="footer-grid">
                 <!-- Column 1: Brand & Regulatory Status -->
@@ -1664,49 +1738,30 @@
                     <a href="index.html" style="text-decoration: none;">
                         <img src="logos/light.png" alt="Alba Investment Partners" class="footer-brand-logo">
                     </a>
-                    <p class="footer-brand-desc">
-                        A Geneva-based independent credit boutique, authorised by FINMA as a Manager of Collective Assets. Dedicated to delivering superior risk-adjusted returns.
-                    </p>
-                    <div class="footer-finma-badge">
-                        Authorised by FINMA
+                    <div class="footer-brand-quote">
+                        Investing with Insight,<br>Partnering with Integrity.
                     </div>
                 </div>
 
-                <!-- Column 2: The Firm Directory -->
+                <!-- Column 2: Navigation Links -->
                 <div class="footer-col footer-col-2">
-                    <h4 class="footer-col-title">The Firm</h4>
                     <ul class="footer-nav-list">
                         <li><a href="index.html" class="footer-nav-link">Home</a></li>
                         <li><a href="about.html" class="footer-nav-link">About Us</a></li>
                         <li><a href="investment-approach.html" class="footer-nav-link">Investment Approach</a></li>
                         <li><a href="our-people.html" class="footer-nav-link">Our People</a></li>
-                        <li><a href="contact.html" class="footer-nav-link">Contact</a></li>
                     </ul>
                 </div>
 
-                <!-- Column 3: Strategies & Insights Directory -->
+                <!-- Column 3: Geneva Headquarters -->
                 <div class="footer-col footer-col-3">
-                    <h4 class="footer-col-title">Strategies &amp; Insights</h4>
-                    <ul class="footer-nav-list">
-                        <li><a href="aco-newsletter-subscription.html" class="footer-nav-link">Alba Credit Opportunities</a></li>
-                        <li><a href="alba-angle-subscription.html" class="footer-nav-link">The Alba Angle</a></li>
-                        <li><a href="insights.html" class="footer-nav-link">Insights &amp; Research</a></li>
-                        <li><a href="contact.html?subject=Data%20Room%20Access" class="footer-nav-link">Institutional Data Room</a></li>
-                    </ul>
-                </div>
-
-                <!-- Column 4: Geneva Headquarters -->
-                <div class="footer-col footer-col-4">
-                    <h4 class="footer-col-title">Geneva Office</h4>
                     <address class="footer-address">
-                        Alba Investment Partners SA<br>
+                        <strong style="color: #ffffff; font-weight: 600;">Alba Investment Partners SA</strong><br>
                         Rue du Perron 1<br>
-                        1204 Geneva, Switzerland
+                        1204 Geneva, Switzerland<br>
+                        <a href="tel:+41225120300">+41 22 512 03 00</a><br>
+                        <a href="mailto:contact@albainvestments.ch">contact@albainvestments.ch</a>
                     </address>
-                    <a href="contact.html" class="footer-hq-cta">
-                        <span>Get in touch</span>
-                        <span>&rarr;</span>
-                    </a>
                 </div>
             </div>
 
@@ -1720,8 +1775,6 @@
                         <a href="privacy-policy.html">Privacy Policy</a>
                         <span class="footer-sep">&middot;</span>
                         <a href="javascript:void(0)" class="cookie-trigger-btn">Cookies</a>
-                        <span class="footer-sep">&middot;</span>
-                        <a href="contact.html">Contact</a>
                     </div>
                 </div>
                 <div class="footer-disclaimer-box">
@@ -1761,8 +1814,152 @@
         })();
     </script>
 
+    <script>
+        // Parallax, Hover Movement & Scroll Reveal for Insights & Publications Section
+        (function() {
+            const ctaSec = document.querySelector('.home-cta-section');
+            const ctaBg = document.querySelector('.home-cta-bg');
+            const ctaTitle = document.querySelector('.home-cta-title');
+            if (!ctaSec || !ctaBg) return;
 
+            let isInView = false;
+            let isHovered = false;
+            let isTitleHovered = false;
+            let scrollYOffset = 0;
+            let scrollScale = 1.05;
 
+            let targetMouseX = 0;
+            let targetMouseY = 0;
+            let curMouseX = 0;
+            let curMouseY = 0;
+
+            let targetHoverScale = 1.0;
+            let curHoverScale = 1.0;
+
+            let targetHoverY = 0;
+            let curHoverY = 0;
+
+            let rafId = null;
+
+            function calculateScrollParallax() {
+                const rect = ctaSec.getBoundingClientRect();
+                const winH = window.innerHeight;
+                if (rect.top <= winH && rect.bottom >= 0) {
+                    const progress = (winH - rect.top) / (winH + rect.height);
+                    scrollYOffset = (progress - 0.5) * 50;
+                    scrollScale = 1.05 + (progress * 0.03);
+                }
+            }
+
+            function update() {
+                if (!isInView) {
+                    rafId = null;
+                    return;
+                }
+
+                // Smooth interpolation (damping factor)
+                const ease = 0.07;
+                curMouseX += (targetMouseX - curMouseX) * ease;
+                curMouseY += (targetMouseY - curMouseY) * ease;
+                curHoverScale += (targetHoverScale - curHoverScale) * ease;
+                curHoverY += (targetHoverY - curHoverY) * ease;
+
+                const totalScale = (scrollScale * curHoverScale).toFixed(4);
+                const totalX = curMouseX.toFixed(2);
+                const totalY = (scrollYOffset + curMouseY + curHoverY).toFixed(2);
+
+                ctaBg.style.transform = `translate3d(${totalX}px, ${totalY}px, 0) scale(${totalScale})`;
+
+                // Continue loop if active or values are still settling
+                const isSettled = !isHovered &&
+                    Math.abs(targetMouseX - curMouseX) < 0.05 &&
+                    Math.abs(targetMouseY - curMouseY) < 0.05 &&
+                    Math.abs(targetHoverScale - curHoverScale) < 0.001 &&
+                    Math.abs(targetHoverY - curHoverY) < 0.05;
+
+                if (!isSettled || isHovered) {
+                    rafId = requestAnimationFrame(update);
+                } else {
+                    rafId = null;
+                }
+            }
+
+            function requestUpdate() {
+                if (!rafId && isInView) {
+                    rafId = requestAnimationFrame(update);
+                }
+            }
+
+            window.addEventListener('scroll', () => {
+                calculateScrollParallax();
+                requestUpdate();
+            }, { passive: true });
+            calculateScrollParallax();
+
+            ctaSec.addEventListener('mouseenter', () => {
+                isHovered = true;
+                targetHoverScale = 1.04;
+                targetHoverY = -8;
+                requestUpdate();
+            });
+
+            ctaSec.addEventListener('mousemove', (e) => {
+                const rect = ctaSec.getBoundingClientRect();
+                const relX = (e.clientX - rect.left) / rect.width - 0.5;
+                const relY = (e.clientY - rect.top) / rect.height - 0.5;
+                
+                // Subtle, elegant movement (+/- 28px horizontally, +/- 18px vertically)
+                targetMouseX = relX * 42;
+                targetMouseY = relY * 28;
+                requestUpdate();
+            });
+
+            ctaSec.addEventListener('mouseleave', () => {
+                isHovered = false;
+                isTitleHovered = false;
+                targetMouseX = 0;
+                targetMouseY = 0;
+                targetHoverScale = 1.0;
+                targetHoverY = 0;
+                requestUpdate();
+            });
+
+            if (ctaTitle) {
+                ctaTitle.addEventListener('mouseenter', () => {
+                    isTitleHovered = true;
+                    targetHoverScale = 1.065;
+                    targetHoverY = -14;
+                    requestUpdate();
+                });
+                ctaTitle.addEventListener('mouseleave', () => {
+                    isTitleHovered = false;
+                    if (isHovered) {
+                        targetHoverScale = 1.04;
+                        targetHoverY = -8;
+                    }
+                    requestUpdate();
+                });
+            }
+
+            if ('IntersectionObserver' in window) {
+                const obs = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        isInView = entry.isIntersecting;
+                        if (entry.isIntersecting) {
+                            ctaSec.classList.add('cta-in-view');
+                            calculateScrollParallax();
+                            requestUpdate();
+                        }
+                    });
+                }, { threshold: 0.1, rootMargin: '50px 0px 50px 0px' });
+                obs.observe(ctaSec);
+            } else {
+                ctaSec.classList.add('cta-in-view');
+                isInView = true;
+                requestUpdate();
+            }
+        })();
+    </script>
 
     <script>
         // Hero animation logic
@@ -2224,18 +2421,38 @@
     </script>
 
     <script>
-        const preloaderStartTime = Date.now();
-        document.addEventListener('DOMContentLoaded', () => {
-            const timePassed = Date.now() - preloaderStartTime;
-            const remainingTime = Math.max(0, 2500 - timePassed);
-            setTimeout(() => {
-                const preloader = document.getElementById('preloader');
-                if(preloader) {
-                    preloader.classList.add('slide-up');
-                    setTimeout(() => preloader.remove(), 1200); // Remove from DOM after slide completes
+        (function() {
+            const preloader = document.getElementById('preloader');
+            if (sessionStorage.getItem('alba_visited')) {
+                document.body.classList.add('page-revealed');
+                if (preloader) {
+                    preloader.style.display = 'none';
+                    preloader.remove();
                 }
-            }, remainingTime);
-        });
+                return;
+            }
+
+            if (!preloader) {
+                document.body.classList.add('page-revealed');
+                sessionStorage.setItem('alba_visited', 'true');
+                return;
+            }
+
+            // At 3150ms the vertical hairline sweeps wide into full viewport width, revealing the page
+            setTimeout(() => {
+                document.body.classList.add('page-revealed');
+            }, 3150);
+
+            // Vuna Partners sequence: quote reveal (1.85s) -> quote fade (0.35s) -> line height (0.65s) -> line sweep (0.75s)
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                    preloader.remove();
+                    sessionStorage.setItem('alba_visited', 'true');
+                }, 450);
+            }, 3750);
+        })();
     </script>
     <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -2361,8 +2578,10 @@
                 if (isVisible) {
                     const scrollable = rect.height - window.innerHeight;
                     if (scrollable > 0) {
-                        // Watercolor starts painting promptly and completes gracefully by 70% of scroll
-                        const rawP = -rect.top / (scrollable * 0.70);
+                        // Watercolor starts painting as soon as the drawing enters the viewport
+                        const entryDistance = window.innerHeight;
+                        const totalTravel = entryDistance + (scrollable * 0.55);
+                        const rawP = (entryDistance - rect.top) / totalTravel;
                         targetJetProgress = Math.max(0, Math.min(1, rawP));
                     }
                 }
@@ -2392,7 +2611,10 @@
                 if (isVisible) {
                     const scrollable = rect.height - window.innerHeight;
                     if (scrollable > 0) {
-                        const rawP = -rect.top / (scrollable * 0.70);
+                        // Watercolor starts painting as soon as the drawing enters the viewport
+                        const entryDistance = window.innerHeight;
+                        const totalTravel = entryDistance + (scrollable * 0.55);
+                        const rawP = (entryDistance - rect.top) / totalTravel;
                         targetCathProgress = Math.max(0, Math.min(1, rawP));
                     }
                 }
