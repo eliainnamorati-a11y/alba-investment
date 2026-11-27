@@ -3,12 +3,32 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=block" rel="stylesheet">
+    <link rel="preconnect" href="https://js-eu1.hsforms.net" crossorigin>
+    <link rel="preconnect" href="https://forms-eu1.hsforms.com" crossorigin>
+    <link rel="dns-prefetch" href="https://forms-eu1.hubspot.com">
+    <link rel="preload" href="https://js-eu1.hsforms.net/forms/embed/139496037.js" as="script">
     <title>Alba Investment Partners - Investment Approach</title>
     <style>
+        .hs-form-frame, .hs-form-frame iframe {
+            width: 100% !important;
+            border: none !important;
+            min-height: 440px;
+        }
+        .hs-form-frame:empty {
+            min-height: 440px;
+            background: linear-gradient(90deg, rgba(0,0,0,0.03) 25%, rgba(0,0,0,0.06) 50%, rgba(0,0,0,0.03) 75%);
+            background-size: 200% 100%;
+            animation: formSkeleton 1.5s infinite;
+            border-radius: 6px;
+        }
+        @keyframes formSkeleton {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
         :root {
             --bg-color: #fcfcfc;
             --text-main: #111111;
@@ -17,6 +37,66 @@
             /* Alba deep green */
             --gold: #cfa85f;
             /* Alba gold */
+        }
+
+        .alba-action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            background: transparent;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.86rem;
+            text-transform: uppercase;
+            letter-spacing: 2.2px;
+            font-weight: 500;
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+        .alba-action-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            transition: background-color 0.35s ease, opacity 0.3s ease;
+            transform-origin: left;
+        }
+        .alba-action-btn.light-theme {
+            color: var(--accent, #1e362d);
+        }
+        .alba-action-btn.light-theme::after {
+            background-color: rgba(30, 54, 45, 0.35);
+        }
+        .alba-action-btn.light-theme:hover {
+            color: var(--gold, #cfa85f);
+        }
+        .alba-action-btn.light-theme:hover::after {
+            background-color: var(--gold, #cfa85f);
+        }
+        .alba-action-btn.dark-theme {
+            color: #ffffff;
+        }
+        .alba-action-btn.dark-theme::after {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+        .alba-action-btn.dark-theme:hover {
+            color: var(--gold, #cfa85f);
+        }
+        .alba-action-btn.dark-theme:hover::after {
+            background-color: var(--gold, #cfa85f);
+        }
+        .alba-action-btn .btn-arrow {
+            font-size: 1.15rem;
+            line-height: 1;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .alba-action-btn:hover .btn-arrow {
+            transform: translateX(6px);
         }
 
         *,
@@ -1280,6 +1360,265 @@
     </style>
 <style> .navbar { border-bottom: 1px solid rgba(255,255,255,0.2) !important; } </style>
     <script>sessionStorage.setItem("alba_visited", "true");</script>
+    <style id="alba-mobile-system">
+        /* Mobile Navigation Toggle & Full-Screen Luxury Drawer */
+        .alba-mobile-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            width: 44px;
+            height: 44px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            z-index: 1001;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .alba-mobile-toggle .toggle-bar {
+            display: block;
+            width: 22px;
+            height: 1.5px;
+            background-color: #ffffff;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, opacity 0.2s ease;
+        }
+
+        .navbar.navbar-scrolled .alba-mobile-toggle .toggle-bar,
+        .navbar[data-light-page="true"] .alba-mobile-toggle .toggle-bar {
+            background-color: var(--accent, #1e362d);
+        }
+
+        .alba-mobile-drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            background: rgba(14, 28, 20, 0.98);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s ease;
+            box-sizing: border-box;
+            padding: max(20px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(25px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .alba-mobile-drawer.is-open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            flex-shrink: 0;
+        }
+
+        .drawer-logo img {
+            height: 34px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .drawer-close {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            color: #ffffff;
+            font-size: 24px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .drawer-close:hover,
+        .drawer-close:active {
+            border-color: var(--gold, #cfa85f);
+            color: var(--gold, #cfa85f);
+        }
+
+        .drawer-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            padding-top: 28px;
+            min-height: 0;
+        }
+
+        .drawer-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .drawer-link {
+            font-family: 'Aperto', 'Georgia', serif;
+            font-size: 1.75rem;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 300;
+            letter-spacing: -0.5px;
+            transition: color 0.25s ease, transform 0.25s ease;
+            display: inline-block;
+        }
+
+        .drawer-link:hover,
+        .drawer-link:active {
+            color: var(--gold, #cfa85f);
+            transform: translateX(6px);
+        }
+
+        .drawer-actions {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .drawer-action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .drawer-action-btn:hover,
+        .drawer-action-btn:active {
+            border-color: var(--gold, #cfa85f);
+            color: var(--gold, #cfa85f);
+            background: rgba(207, 168, 95, 0.08);
+        }
+
+        .drawer-action-btn .btn-arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .drawer-action-btn:hover .btn-arrow {
+            transform: translateX(4px);
+        }
+
+        .drawer-footer {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .drawer-reg {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin: 0 0 6px 0;
+            line-height: 1.4;
+        }
+
+        .drawer-loc {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.35);
+            margin: 0;
+        }
+
+        /* Fluid viewport & anti-horizontal-scroll defaults */
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+
+        @media (max-width: 900px) {
+            .alba-mobile-toggle {
+                display: flex !important;
+            }
+            .navbar {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                padding-left: max(20px, env(safe-area-inset-left)) !important;
+                padding-right: max(20px, env(safe-area-inset-right)) !important;
+            }
+            /* Prevent iOS automatic input zoom */
+            input, textarea, select {
+                font-size: 16px !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .alba-cookie-banner {
+                padding-bottom: max(20px, env(safe-area-inset-bottom)) !important;
+            }
+        }
+    </style>
+    <style id="investment-mobile-compass">
+        @media (max-width: 768px) {
+            .compass-sticky {
+                padding: 70px 5% 15px !important;
+                gap: 12px !important;
+                height: 100vh !important;
+                height: 100dvh !important;
+            }
+            .compass-side h2 {
+                font-size: 1.85rem !important;
+                margin-bottom: 6px !important;
+                line-height: 1.1 !important;
+            }
+            .compass-side > p:last-child {
+                display: none !important;
+            }
+            .compass-main-row {
+                gap: 12px !important;
+            }
+            .compass-container {
+                width: 170px !important;
+                height: 170px !important;
+                flex: 0 0 170px !important;
+            }
+            .compass-title {
+                font-size: 1.15rem !important;
+            }
+            .compass-step {
+                font-size: 0.72rem !important;
+                margin-bottom: 2px !important;
+            }
+            .compass-subitem {
+                font-size: 0.85rem !important;
+                padding: 4px 0 !important;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -1294,7 +1633,45 @@
             <a href="our-people.html">Our People</a>
             <a href="insights.html">Insights</a>
         </div>
+            <button class="alba-mobile-toggle" id="alba-mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span class="toggle-bar"></span>
+            <span class="toggle-bar"></span>
+        </button>
     </nav>
+    <!-- Luxury Full-Screen Mobile Drawer -->
+    <div class="alba-mobile-drawer" id="alba-mobile-drawer" aria-hidden="true">
+        <div class="drawer-header">
+            <a href="index.html" class="drawer-logo">
+                <img src="logos/light.png" alt="Alba Investment Partners">
+            </a>
+            <button class="drawer-close" id="drawer-close" aria-label="Close menu">&times;</button>
+        </div>
+        <div class="drawer-body">
+            <nav class="drawer-nav">
+                <a href="index.html" class="drawer-link">Home</a>
+                <a href="about.html" class="drawer-link">About Us</a>
+                <a href="investment-approach.html" class="drawer-link">Investment Approach</a>
+                <a href="our-people.html" class="drawer-link">Our People</a>
+                <a href="insights.html" class="drawer-link">Insights</a>
+                <a href="contact.html" class="drawer-link">Contact</a>
+            </nav>
+            <div class="drawer-actions">
+                <a href="aco-newsletter-subscription.html" class="drawer-action-btn">
+                    <span>Receive the factsheet</span>
+                    <span class="btn-arrow">&rarr;</span>
+                </a>
+                <a href="request-methodology.html" class="drawer-action-btn secondary">
+                    <span>Request the methodology</span>
+                    <span class="btn-arrow">&rarr;</span>
+                </a>
+            </div>
+            <div class="drawer-footer">
+                <p class="drawer-reg">Alba Investment Partners SA &bull; FINMA Authorised Manager of Collective Assets</p>
+                <p class="drawer-loc">Rue du Perron 1, 1204 Geneva, Switzerland</p>
+            </div>
+        </div>
+    </div>
+
 
     <!-- Static Partial-Height Hero Section -->
 
@@ -1382,7 +1759,7 @@
 
     <div class="cc-hero">
         <div class="cc-hero-left">
-            <h1 class="fade-up delay-1">A disciplined, research-intensive investment process.</h1>
+            <h1 class="fade-up delay-1">A Private-Equity Mindset in Liquid Credit</h1>
         </div>
         <div class="cc-hero-right">
             <p class="cc-label fade-up delay-2">Alba Credit</p>
@@ -1401,11 +1778,11 @@
                 <div class="fade-up delay-1" style="width: 40px; height: 1px; background: var(--gold); margin-top: 30px;"></div>
             </div>
             <div style="flex: 2 1 600px;">
-                <p class="fade-up delay-1" style="font-family: 'Aperto', serif; font-size: 2rem; color: var(--text-main); line-height: 1.35; margin: 0 0 30px 0; font-weight: 300; letter-spacing: -0.5px;">
-                    Our investment process targets differentiated opportunities arising from market inefficiencies, capital structure complexity and issuer-specific catalysts.
-                </p>
+                <h3 class="fade-up delay-1" style="font-family: 'Aperto', serif; font-size: 2rem; color: var(--text-main); line-height: 1.35; margin: 0 0 30px 0; font-weight: 300; letter-spacing: -0.5px;">
+                    We hold few positions, each studied in depth, each held with conviction.
+                </h3>
                 <p class="fade-up delay-2" style="font-family: 'Inter', sans-serif; font-size: 1.15rem; color: var(--text-secondary); line-height: 1.7; margin: 0; max-width: 800px;">
-                    By combining bottom-up credit analysis with top-down macro positioning, we identify mispriced securities while actively managing interest rate, credit and currency risk. This integrated approach seeks to deliver consistent, attractive risk-adjusted returns across market cycles.
+                    What liquid markets add is flexibility: to switch between issuers, to move between cash and synthetic instruments, and to manage rates, currency and credit beta on our own terms. The aim: returns that rest on single-credit stories, not on the direction of the credit cycle.
                 </p>
             </div>
         </div>
@@ -1501,7 +1878,7 @@
         <div class="sa-container">
             <div class="sa-sticky fade-up">
                 <p style="font-family: 'Inter', sans-serif; font-size: 0.9rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 20px;">Methodology</p>
-                <h2 class="sa-title">Investment<br>Approach</h2>
+                <h2 class="sa-title">Our Investment<br>Beliefs</h2>
                 <div style="width: 60px; height: 1px; background: rgba(255,255,255,0.2);"></div>
             </div>
 
@@ -1509,40 +1886,52 @@
                 <div class="sa-item fade-up">
                     <span class="sa-num">01</span>
                     <div class="sa-text-wrapper">
-                        <h3 class="sa-text">Fundamental Research</h3>
-                        <p class="sa-desc">Every investment begins with in-depth analysis of issuers, capital structures and valuation.</p>
+                        <h3 class="sa-text">Data-Driven</h3>
+                        <p class="sa-desc" style="font-weight: 600; color: #ffffff; margin-bottom: 12px; font-size: 1.15rem;">
+                            Proprietary data tools deliver real-time market intelligence, empowering sharper, enhanced human-led investment decisions.
+                        </p>
+                        <p class="sa-desc">
+                            Data opens every investment and follows it throughout. Built in-house, our screeners scan the investment universe for market dislocations and relative-value opportunities as they emerge. Once a position is in the portfolio, the same tools monitor real time information, corporate events and potential RV/Arbitrage opportunities. They show us where to look: the decision is ours.
+                        </p>
                     </div>
                 </div>
 
                 <div class="sa-item fade-up">
                     <span class="sa-num">02</span>
                     <div class="sa-text-wrapper">
-                        <h3 class="sa-text">Catalyst-Driven Investing</h3>
-                        <p class="sa-desc">We focus on events that can unlock value, including refinancing, M&A, deleveraging, liability management and rating transitions.</p>
+                        <h3 class="sa-text">Fundamental Value</h3>
+                        <p class="sa-desc" style="font-weight: 600; color: #ffffff; margin-bottom: 12px; font-size: 1.15rem;">
+                            The basis for any trade is the fundamental evaluation of an asset to identify dislocations, mispricing, or arbitrage opportunities.
+                        </p>
+                        <p class="sa-desc">
+                            Each idea goes through deep due diligence. Using equity research, credit research (IB or independent) the team analyses the issuer's business, its balance sheet, its capital structure until we hold a clear, documented investment thesis. Price alone is never a reason to buy: the underwriting must show why the price steers away from fundamentals.
+                        </p>
                     </div>
                 </div>
 
                 <div class="sa-item fade-up">
                     <span class="sa-num">03</span>
                     <div class="sa-text-wrapper">
-                        <h3 class="sa-text">High-Conviction Portfolios</h3>
-                        <p class="sa-desc">A concentrated portfolio of carefully selected investments balanced by disciplined diversification.</p>
+                        <h3 class="sa-text">Catalyst-Oriented</h3>
+                        <p class="sa-desc" style="font-weight: 600; color: #ffffff; margin-bottom: 12px; font-size: 1.15rem;">
+                            Our focus is on unlocking value through strategic catalyst identification.
+                        </p>
+                        <p class="sa-desc">
+                            A catalyst is the event expected to change an investment's value: a merger, a refinancing, a regulatory change, a rating action. Ex-ante or ex-post, events are the one variable bridging market price and fundamentals. We seek to exploit a gap, on the conviction that it will close.
+                        </p>
                     </div>
                 </div>
 
                 <div class="sa-item fade-up">
                     <span class="sa-num">04</span>
                     <div class="sa-text-wrapper">
-                        <h3 class="sa-text">Active Risk Management</h3>
-                        <p class="sa-desc">Dynamic management of duration, credit exposure and FX through liquid derivatives to protect capital and enhance returns.</p>
-                    </div>
-                </div>
-
-                <div class="sa-item fade-up">
-                    <span class="sa-num">05</span>
-                    <div class="sa-text-wrapper">
-                        <h3 class="sa-text">Data-Driven Insights</h3>
-                        <p class="sa-desc">Proprietary tools complement fundamental research to identify relative value and market dislocations.</p>
+                        <h3 class="sa-text">Diversified Concentration</h3>
+                        <p class="sa-desc" style="font-weight: 600; color: #ffffff; margin-bottom: 12px; font-size: 1.15rem;">
+                            Balancing concentrated, high-conviction investments for alpha generation with mindful diversification for risk mitigation.
+                        </p>
+                        <p class="sa-desc">
+                            Holding a limited number of positions enables us to gain strong insight into each one. These are not speculative bets but well-researched opportunities, spread across issuers and sectors so that no single idea defines the portfolio.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -1552,33 +1941,37 @@
 
 
 
-    <!-- Credit Opportunities Section -->
+    <!-- Where Alpha Comes From Section -->
     <div class="normal-section fade-up delay-1" style="padding: 15vh 10%; background: #ffffff;">
         <div style="display: flex; gap: 80px; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; align-items: flex-start;">
             <div style="flex: 1 1 350px;">
-                <h2 style="font-size: 4rem; font-family: 'Aperto', serif; font-weight: 300; line-height: 1.1; margin: 0; color: var(--accent); letter-spacing: -1px;">Credit<br>Opportunities</h2>
+                <h2 style="font-size: 4rem; font-family: 'Aperto', serif; font-weight: 300; line-height: 1.1; margin: 0; color: var(--accent); letter-spacing: -1px;">Where Alpha<br>Comes From</h2>
                 <div style="width: 40px; height: 1px; background: var(--gold); margin-top: 30px;"></div>
             </div>
             <div style="flex: 2 1 600px;">
-                <p class="section-desc" style="font-family: 'Inter', sans-serif; font-size: 1.15rem; color: var(--text-secondary); line-height: 1.7; margin: 0 0 20px 0; max-width: 800px;">
-                    Alba Credit Opportunities is an event-driven long/short credit strategy investing in liquid corporate and financial credit globally, with a European bias. We focus on performing issuers across investment grade and high yield markets, seeking opportunities where fundamentals and market pricing diverge.
+                <p class="section-desc" style="font-family: 'Aperto', serif; font-size: 1.85rem; color: var(--text-main); line-height: 1.35; margin: 0 0 24px 0; font-weight: 300; letter-spacing: -0.5px;">
+                    Since 2022, higher-for-longer rates have hit balance sheets progressively and unevenly: across ratings, within sectors, between issuers. For a concentrated portfolio, we believe dispersion, not the level of spreads, is what matters. Dispersion creates fertile ground for credit selection.
                 </p>
-
-                <p class="section-desc" style="font-family: 'Aperto', serif; font-size: 1.6rem; color: var(--accent); line-height: 1.35; margin: 0; font-weight: 300; letter-spacing: -0.5px;">
-                    As credit markets become increasingly dispersed, we believe active managers with deep research capabilities are well positioned to identify opportunities that passive approaches cannot.
+                <p class="section-desc" style="font-family: 'Inter', sans-serif; font-size: 1.15rem; color: var(--text-secondary); line-height: 1.7; margin: 0; max-width: 800px;">
+                    Alba Credit Opportunities (ACO), our flagship fund, runs an Event-Driven Credit Long/Short strategy in liquid credit globally, with an emphasis on developed markets. ACO invests exclusively in performing credit across the debt capital structure, in bonds and derivatives, with a sweet spot for BBB to B universe.
                 </p>
+                <div style="margin-top: 36px;">
+                    <a href="aco-newsletter-subscription.html" class="alba-action-btn light-theme">
+                        <span>Receive the factsheet</span>
+                        <span class="btn-arrow">&rarr;</span>
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 
 
-    <!-- Compass Section -->
+    <!-- Compass / Clock Opportunity Set Section -->
     <style>
         .compass-section {
             background-color: var(--accent);
             color: #ffffff;
             position: relative;
-            /* Will be dynamically sized based on scroll */
         }
         .compass-sticky {
             position: sticky;
@@ -1587,122 +1980,189 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 90px 10% 0; /* Add top padding to prevent navbar overlap */
+            padding: 90px 8% 0;
             overflow: hidden;
+            box-sizing: border-box;
+            gap: 50px;
         }
         .compass-side {
-            flex: 1;
-            max-width: 400px;
+            flex: 0 0 320px;
+            max-width: 340px;
             z-index: 5;
         }
         .compass-side h2 {
-            font-size: 4.5rem;
+            font-size: 3.8rem;
             font-weight: 300;
-            margin: 0 0 30px 0;
+            margin: 0 0 24px 0;
             letter-spacing: -1px;
             font-family: 'Aperto', "Georgia", serif;
             line-height: 1.1;
         }
         .compass-side p {
             font-family: 'Inter', sans-serif;
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             line-height: 1.6;
             color: rgba(255,255,255,0.7);
             font-weight: 300;
+            margin: 0;
         }
+
+        .compass-main-row {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            max-width: 860px;
+        }
+
         .compass-container {
-            flex: 1.2;
+            flex: 0 0 320px;
+            width: 320px;
+            height: 320px;
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 100%;
         }
         .compass-svg {
             position: absolute;
             width: 100%;
             height: 100%;
-            max-width: 75vh; /* Responsive max size instead of fixed 700px */
-            max-height: 75vh;
             z-index: 1;
         }
         .tick-line {
-            stroke: rgba(255,255,255,0.15);
-            transition: stroke 0.3s;
+            stroke: rgba(255,255,255,0.18);
+            transition: stroke 0.25s ease;
         }
         .ring-bg {
             fill: none;
             stroke: rgba(255,255,255,0.08); 
-            stroke-width: 1;
+            stroke-width: 1.5;
         }
         .ring-progress {
             fill: none;
             stroke: var(--gold);
-            stroke-width: 2; 
-            stroke-dasharray: 1068;
-            stroke-dashoffset: 1068;
+            stroke-width: 2.5; 
             stroke-linecap: round;
             will-change: stroke-dashoffset;
         }
         .compass-content {
             text-align: center;
-            width: 60%;
+            width: 72%;
             z-index: 2;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            pointer-events: none;
         }
         .compass-step {
-            background: #ffffff;
-            color: #000000;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            margin-bottom: 30px;
+            background: transparent;
+            color: var(--gold);
+            padding: 0;
+            border-radius: 0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 12px;
             font-family: 'Inter', -apple-system, sans-serif;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
         }
         .compass-title {
-            font-size: 2.8rem;
+            font-size: 1.85rem;
             font-weight: 400;
-            margin: 0 0 20px 0;
+            margin: 0;
             font-family: 'Aperto', "Georgia", serif;
             color: #ffffff;
+            line-height: 1.2;
             opacity: 1;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.25s ease, transform 0.25s ease;
         }
-        .compass-desc {
-            font-family: 'Inter', sans-serif;
-            font-size: 1.2rem;
-            color: rgba(255,255,255,0.6);
-            margin: 0;
-            font-weight: 300;
+
+        /* Right side sub-items list (no bubbles) */
+        .compass-subitems-wrap {
+            flex: 1;
+            min-width: 290px;
+            max-width: 380px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            z-index: 2;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .opp-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 4px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 0;
+            backdrop-filter: none;
             opacity: 1;
-            transition: opacity 0.3s ease;
+            transform: translateY(0);
+            transition: all 0.25s ease;
+        }
+        .opp-card:first-child {
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .opp-card:hover {
+            border-bottom-color: var(--gold);
+            padding-left: 8px;
+        }
+        .opp-card-name {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #ffffff;
+            line-height: 1.35;
+        }
+        .opp-card-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            flex-shrink: 0;
+            margin-left: 18px;
+            opacity: 0.9;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .opp-card:hover .opp-card-icon {
+            opacity: 1;
+            transform: scale(1.08);
         }
 
         @media (max-width: 1024px) {
             .compass-sticky {
                 flex-direction: column;
-                justify-content: center;
-                padding: 10% 5%;
+                justify-content: flex-start;
+                padding: 120px 6% 40px;
+                height: auto;
+                min-height: 100vh;
+                gap: 30px;
             }
             .compass-side {
                 width: 100%;
-                text-align: center;
-                margin-bottom: 40px;
+                max-width: 100%;
+                text-align: left;
             }
-            .compass-side h2 { font-size: 2.5rem; }
-            .compass-side p { display: none; }
+            .compass-side h2 { font-size: 2.8rem; margin-bottom: 12px; }
+            .compass-main-row {
+                flex-direction: column;
+                gap: 30px;
+                width: 100%;
+            }
             .compass-container {
-                width: 100vw;
-                height: 100vw;
+                width: 260px;
+                height: 260px;
             }
-            .compass-content { width: 80%; }
-            .compass-title { font-size: 2rem; }
-            .compass-desc { font-size: 1rem; }
+            .compass-title { font-size: 1.5rem; }
+            .compass-subitems-wrap {
+                width: 100%;
+                max-width: 100%;
+            }
         }
     </style>
 
@@ -1711,22 +2171,27 @@
             <div class="compass-side">
                 <p style="font-family: 'Inter', sans-serif; font-size: 0.9rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 15px;">Credit Opportunities</p>
                 <h2>Generating<br>Alpha</h2>
-                <p>Rather than relying on broad market direction, we generate alpha through:</p>
+                <p>We don't wait for the market to move. We look for the events that reprice a single credit:</p>
             </div>
             
-            <div class="compass-container" id="compass-wrapper">
-                <svg class="compass-svg" viewBox="0 0 400 400" id="compass-svg-graphic"></svg>
-                
-                <div class="compass-content">
-                    <div class="compass-step" id="compass-step">1 / 5</div>
-                    <h3 class="compass-title" id="compass-title">Selection</h3>
-                    <p class="compass-desc" id="compass-desc">Fundamental credit selection</p>
+            <div class="compass-main-row">
+                <div class="compass-container" id="compass-wrapper">
+                    <svg class="compass-svg" viewBox="0 0 300 300" id="compass-svg-graphic"></svg>
+                    
+                    <div class="compass-content">
+                        <div class="compass-step" id="compass-step">1 / 4</div>
+                        <h3 class="compass-title" id="compass-title">Corporate Events</h3>
+                    </div>
+                </div>
+
+                <div class="compass-subitems-wrap" id="compass-subitems">
+                    <!-- Populated dynamically via JS -->
                 </div>
             </div>
         </div>
         
-        <!-- 5 items = 500vh height to trigger massive scrub distance mapping seamlessly -->
-        <div style="height: 500vh;"></div>
+        <!-- 4 quadrants scrub distance -->
+        <div style="height: 240vh;"></div>
     </div>
 
     <script>
@@ -1734,92 +2199,213 @@
             const compassSection = document.getElementById("compass-section");
             const svgGraphic = document.getElementById("compass-svg-graphic");
             const titleEl = document.getElementById("compass-title");
-            const descEl = document.getElementById("compass-desc");
             const stepEl = document.getElementById("compass-step");
+            const subitemsEl = document.getElementById("compass-subitems");
             
             if(!compassSection || !svgGraphic) return;
 
-            const characteristics = [
-                { label: "Selection", value: "Fundamental credit selection" },
-                { label: "Relative Value", value: "Capital structure and relative value opportunities" },
-                { label: "Catalysts", value: "Event-driven catalysts" },
-                { label: "Macro", value: "Active macro overlays" },
-                { label: "Construction", value: "Disciplined portfolio construction" }
+            const categories = [
+                {
+                    label: "Corporate Events",
+                    items: [
+                        {
+                            name: "M&A",
+                            icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 0 0 1.4 0l4.3-4.3a1 1 0 0 0 0-1.4l-2.4-2.4a1 1 0 0 0-1.4 0L13.5 12"/><path d="m13 15-1.5-1.5a1 1 0 0 0-1.4 0l-1.8 1.8a1 1 0 0 1-1.4 0L4.2 12.6a1 1 0 0 1 0-1.4L7 8.4a1 1 0 0 1 1.4 0l2.3 2.3"/><path d="M18 11V6a2 2 0 0 0-2-2h-3"/><path d="M6 13v5a2 2 0 0 0 2 2h3"/></svg>`
+                        },
+                        {
+                            name: "Asset Sales",
+                            icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8 8a2 2 0 0 0 2.828 0l7.172-7.172a2 2 0 0 0 0-2.828l-8-8z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/></svg>`
+                        },
+                        {
+                            name: "Equity Raise",
+                            icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-7 7"/><path d="M14 9h5v5"/></svg>`
+                        }
+                    ]
+                },
+                {
+                    label: "Credit Events",
+                    items: [
+                        {
+                            name: "Liability Management",
+                            icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="2" y="17" width="6" height="4" rx="1"/><rect x="16" y="17" width="6" height="4" rx="1"/><path d="M12 7v5"/><path d="M5 12h14"/><path d="M5 12v5"/><path d="M19 12v5"/></svg>`
+                        },
+                        {
+                            name: "Corporate Actions",
+                            icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6"/><path d="M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.19"/><path d="M2.5 22v-6h6"/></svg>`
+                        },
+                        {
+                            name: "Fallen Angels & Rising Stars",
+                            icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
+                        }
+                    ]
+                },
+                {
+                    label: "Fundamental Events",
+                    items: [
+                        {
+                            name: "Deleveraging / Turnaround",
+                            icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/><path d="M3 20h18"/></svg>`
+                        },
+                        {
+                            name: "Relative Value (cross-issuer)",
+                            icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h18"/></svg>`
+                        },
+                        {
+                            name: "Capital Structure Arb (intra-issuer)",
+                            icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`
+                        }
+                    ]
+                },
+                {
+                    label: "Thematic Events",
+                    items: [
+                        {
+                            name: "Technological Disruption",
+                            icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>`
+                        },
+                        {
+                            name: "Regulatory Change",
+                            icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 13-7.5 7.5a2.12 2.12 0 1 1-3-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>`
+                        },
+                        {
+                            name: "Geopolitical Events",
+                            icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`
+                        }
+                    ]
+                }
             ];
-            
-            const cx = 200, cy = 200, rTicks = 160, rProgress = 180;
-            const totalTicks = 84; 
-            
+
+            const cx = 150, cy = 150, rTicks = 118, rProgress = 135;
+            const totalTicks = 60; // 60 clock minutes
+
             let svgHTML = `<circle cx="${cx}" cy="${cy}" r="${rProgress}" class="ring-bg"></circle>`;
             
+            // Generate 60 ticks starting at North (12 o'clock, -90deg)
             for(let i=0; i<totalTicks; i++) {
-                const angle = (i / totalTicks) * Math.PI * 2;
-                const isMajor = (i % 12 === 0);
-                const innerR = isMajor ? rTicks - 16 : rTicks - 6;
+                const angle = -Math.PI / 2 + (i / totalTicks) * Math.PI * 2;
+                const isMajor = (i % 15 === 0);
+                const innerR = isMajor ? rTicks - 12 : (i % 5 === 0 ? rTicks - 8 : rTicks - 4);
                 const x1 = cx + innerR * Math.cos(angle);
                 const y1 = cy + innerR * Math.sin(angle);
                 const x2 = cx + rTicks * Math.cos(angle);
                 const y2 = cy + rTicks * Math.sin(angle);
-                const strokeW = isMajor ? 2 : 1;
+                const strokeW = isMajor ? 2.5 : (i % 5 === 0 ? 1.5 : 1);
                 svgHTML += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="tick-line" id="tick-${i}" stroke-width="${strokeW}"></line>`;
             }
             
             const circumference = 2 * Math.PI * rProgress;
-            svgHTML += `<circle cx="${cx}" cy="${cy}" r="${rProgress}" class="ring-progress" id="compass-progress" style="stroke-dasharray: ${circumference}; stroke-dashoffset: ${circumference};"></circle>`; 
-            
+            // Ring progress starting at 12 o'clock (rotated -90deg)
+            svgHTML += `<circle cx="${cx}" cy="${cy}" r="${rProgress}" class="ring-progress" id="compass-progress" transform="rotate(-90 ${cx} ${cy})" style="stroke-dasharray: ${circumference}; stroke-dashoffset: ${circumference};"></circle>`;
+
             svgGraphic.innerHTML = svgHTML;
             const progressRing = document.getElementById("compass-progress");
             
+            function renderSubitems(items) {
+                if(!subitemsEl) return;
+                subitemsEl.innerHTML = items.map((it, idx) => `
+                    <div class="opp-card" style="transition-delay: ${idx * 50}ms;">
+                        <span class="opp-card-name">${it.name}</span>
+                        <span class="opp-card-icon">${it.icon}</span>
+                    </div>
+                `).join('');
+            }
+
+            // Initial paint: Step 1 (Corporate Events)
+            renderSubitems(categories[0].items);
+
             let lastIndex = -1;
-            
-            window.addEventListener('scroll', () => {
+            let ticking = false;
+
+            function updateCompass() {
                 const rect = compassSection.getBoundingClientRect();
                 const scrollDistance = compassSection.offsetHeight - window.innerHeight;
                 
                 let progress = -rect.top / Math.max(1, scrollDistance);
                 progress = Math.max(0, Math.min(1, progress));
-                if(progress < 0) progress = 0;
                 
+                // Ring progress fill
                 const offset = circumference - (progress * circumference);
                 if(progressRing) progressRing.style.strokeDashoffset = offset;
                 
+                // Light up clock ticks
                 const currentTick = Math.floor(progress * totalTicks);
                 for(let i=0; i<totalTicks; i++) {
                     const tk = document.getElementById(`tick-${i}`);
                     if(tk) {
-                        if (i <= currentTick && progress > 0.01) {
+                        if (i <= currentTick && progress > 0.005) {
                             tk.style.stroke = "var(--gold)";
                         } else {
-                            tk.style.stroke = "rgba(255,255,255,0.15)";
+                            tk.style.stroke = (i % 15 === 0) ? "rgba(255,255,255,0.4)" : "rgba(255,255,255,0.18)";
                         }
                     }
                 }
                 
-                let activeIndex = Math.floor(progress * characteristics.length);
-                if(activeIndex >= characteristics.length) activeIndex = characteristics.length - 1;
+                // 4 equal quadrants: 0-0.25 (1), 0.25-0.50 (2), 0.50-0.75 (3), 0.75-1.00 (4)
+                let activeIndex = Math.floor(progress * categories.length);
+                if(activeIndex >= categories.length) activeIndex = categories.length - 1;
                 if(activeIndex < 0) activeIndex = 0;
                 
                 if(activeIndex !== lastIndex) {
                     titleEl.style.opacity = 0;
-                    descEl.style.opacity = 0;
+                    titleEl.style.transform = "scale(0.95)";
+                    subitemsEl.style.opacity = 0;
+                    subitemsEl.style.transform = "translateY(10px)";
                     
                     setTimeout(() => {
-                        titleEl.innerText = characteristics[activeIndex].label;
-                        descEl.innerText = characteristics[activeIndex].value;
-                        stepEl.innerText = `${activeIndex + 1} / ${characteristics.length}`;
+                        stepEl.innerText = `${activeIndex + 1} / ${categories.length}`;
+                        titleEl.innerText = categories[activeIndex].label;
+                        renderSubitems(categories[activeIndex].items);
+                        
                         titleEl.style.opacity = 1;
-                        descEl.style.opacity = 1;
-                    }, 150);
+                        titleEl.style.transform = "scale(1)";
+                        subitemsEl.style.opacity = 1;
+                        subitemsEl.style.transform = "translateY(0)";
+                    }, 140);
+                    
                     lastIndex = activeIndex;
                 }
-            });
+            }
+
+            window.addEventListener('scroll', () => {
+                if(!ticking) {
+                    requestAnimationFrame(() => {
+                        updateCompass();
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            updateCompass();
         });
     </script>
+
+    <!-- Process & Risk Framework Section -->
+    <div class="normal-section fade-up delay-1" style="padding: 15vh 10%; background: #ffffff;">
+        <div style="display: flex; gap: 80px; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; align-items: flex-start;">
+            <div style="flex: 1 1 350px;">
+                <p style="font-family: 'Inter', sans-serif; font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 20px;">Qualified Investors</p>
+                <h2 style="font-size: 4rem; font-family: 'Aperto', serif; font-weight: 300; line-height: 1.1; margin: 0; color: var(--accent); letter-spacing: -1px;">Process & Risk<br>Framework</h2>
+                <div style="width: 40px; height: 1px; background: var(--gold); margin-top: 30px;"></div>
+            </div>
+            <div style="flex: 2 1 600px;">
+                <p class="section-desc" style="font-family: 'Aperto', serif; font-size: 1.85rem; color: var(--text-main); line-height: 1.35; margin: 0 0 28px 0; font-weight: 300; letter-spacing: -0.5px;">
+                    Our full investment process and risk framework, from the memo every idea must defend before the Investment Committee to the bear-case limits that govern each position, are available to qualified investors.
+                </p>
+                <div style="margin-top: 36px;">
+                    <a href="request-methodology.html" class="alba-action-btn light-theme">
+                        <span>Request the full methodology</span>
+                        <span class="btn-arrow">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 
 <!-- Master Footer -->
     <style>
         .alba-footer {
-            background: linear-gradient(180deg, #0e2018 0%, #07120e 100%);
+            background: linear-gradient(180deg, #1a3622 0%, #122417 100%);
             color: #ffffff;
             position: relative;
             z-index: 20;
@@ -2533,11 +3119,11 @@
     </style>
 
     <div class="alba-cookie-banner" id="alba-cookie-banner">
-        <div class="alba-cookie-tag">Cookies & Privacy</div>
-        <div class="alba-cookie-text">We use cookies to improve your experience and for website functionality. By continuing to use this site, you accept our use of cookies.</div>
+        <div class="alba-cookie-tag">Data Privacy &amp; Cookies &bull; Swiss revFADP</div>
+        <div class="alba-cookie-text">Alba Investment Partners SA uses strictly necessary cookies for website security and operation, and optional analytical cookies to evaluate site engagement in accordance with the Swiss Federal Act on Data Protection (revFADP). You can accept all cookies, continue with essential cookies only, or update your preferences at any time.</div>
         <div class="alba-cookie-buttons">
-            <button class="alba-cookie-btn accept" id="cookie-accept">Accept Cookies</button>
-            <button class="alba-cookie-btn reject" id="cookie-reject">Reject</button>
+            <button class="alba-cookie-btn accept" id="cookie-accept">Accept All</button>
+            <button class="alba-cookie-btn reject" id="cookie-reject">Essential Only</button>
             <a href="privacy-policy.html" class="alba-cookie-link">Privacy Policy</a>
         </div>
     </div>
@@ -2565,12 +3151,14 @@
         if (acceptBtn) {
             acceptBtn.addEventListener('click', () => {
                 localStorage.setItem('alba-cookie-consent', 'accepted');
+                localStorage.setItem('alba-cookie-consent-date', new Date().toISOString());
                 hideBanner();
             });
         }
         if (rejectBtn) {
             rejectBtn.addEventListener('click', () => {
-                localStorage.setItem('alba-cookie-consent', 'rejected');
+                localStorage.setItem('alba-cookie-consent', 'essential-only');
+                localStorage.setItem('alba-cookie-consent-date', new Date().toISOString());
                 hideBanner();
             });
         }
@@ -2586,6 +3174,66 @@
     });
     </script>
 
+    <script id="alba-mobile-script">
+    (function() {
+        const toggleBtn = document.getElementById('alba-mobile-toggle');
+        const drawer = document.getElementById('alba-mobile-drawer');
+        const closeBtn = document.getElementById('drawer-close');
+        if (!toggleBtn || !drawer) return;
+
+        function openDrawer() {
+            drawer.classList.add('is-open');
+            drawer.setAttribute('aria-hidden', 'false');
+            toggleBtn.setAttribute('aria-expanded', 'true');
+            document.documentElement.style.overflow = 'hidden';
+            document.body.style.overflow = 'hidden';
+            document.body.style.touchAction = 'none';
+        }
+
+        function closeDrawer() {
+            drawer.classList.remove('is-open');
+            drawer.setAttribute('aria-hidden', 'true');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            document.documentElement.style.overflow = '';
+            document.body.style.overflow = '';
+            document.body.style.touchAction = '';
+        }
+
+        toggleBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (drawer.classList.contains('is-open')) {
+                closeDrawer();
+            } else {
+                openDrawer();
+            }
+        });
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                closeDrawer();
+            });
+        }
+
+        drawer.querySelectorAll('a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                closeDrawer();
+            });
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+                closeDrawer();
+            }
+        });
+
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 900 && drawer.classList.contains('is-open')) {
+                closeDrawer();
+            }
+        });
+    })();
+    </script>
 </body>
 
 </html>
