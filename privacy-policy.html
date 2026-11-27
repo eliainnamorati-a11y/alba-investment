@@ -113,6 +113,16 @@
         }
         .nav-links a:hover { color: var(--gold); }
         .nav-links a:hover::after { transform: scaleX(1); }
+        
+        @media (min-width: 901px) {
+            .alba-mobile-drawer {
+                display: none !important;
+            }
+            .alba-mobile-toggle {
+                display: none !important;
+            }
+        }
+
         @media (max-width: 900px) {
             .nav-links { display: none; }
         .navbar { padding: 15px 20px; height: 70px; }
@@ -184,6 +194,7 @@
         }
 
         .alba-mobile-drawer {
+            display: none;
             position: fixed;
             top: 0;
             left: 0;
@@ -346,9 +357,8 @@
         }
 
         /* Fluid viewport & anti-horizontal-scroll defaults */
-        html, body {
+        body {
             overflow-x: hidden;
-            max-width: 100vw;
         }
 
         @media (max-width: 900px) {
@@ -475,8 +485,11 @@
     <!-- Master Footer -->
     <style>
         .alba-footer {
-            background: linear-gradient(180deg, #1a3622 0%, #122417 100%);
-            color: #ffffff;
+            background: #1a3622 !important;
+            background-color: #1a3622 !important;
+            color: #ffffff !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+
             position: relative;
             z-index: 20;
             overflow: hidden;
@@ -500,30 +513,26 @@
             margin-bottom: 70px;
         }
 
-        /* Staggered Scroll Elevation */
+                /* Always Visible Master Footer */
         .footer-col {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 1 !important;
+            transform: none !important;
         }
 
-        .alba-footer.footer-revealed .footer-col-1 { opacity: 1; transform: translateY(0); transition-delay: 0.08s; }
-        .alba-footer.footer-revealed .footer-col-2 { opacity: 1; transform: translateY(0); transition-delay: 0.20s; }
-        .alba-footer.footer-revealed .footer-col-3 { opacity: 1; transform: translateY(0); transition-delay: 0.32s; }
+        .alba-footer .footer-col-1,
+        .alba-footer .footer-col-2,
+        .alba-footer .footer-col-3 {
+            opacity: 1 !important;
+            transform: none !important;
+        }
 
         .footer-bottom {
             display: block !important;
             width: 100%;
             border-top: none !important;
             padding-top: 0 !important;
-            opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.45s, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.45s;
-        }
-
-        .alba-footer.footer-revealed .footer-bottom {
-            opacity: 1;
-            transform: translateY(0);
+            opacity: 1 !important;
+            transform: none !important;
         }
 
         .footer-brand-quote {
@@ -729,7 +738,7 @@
         }
     </style>
 
-    <footer class="alba-footer">
+    <footer class="alba-footer" id="alba-footer">
         <div class="footer-main">
             <div class="footer-grid">
                 <!-- Column 1: Brand & Regulatory Status -->
