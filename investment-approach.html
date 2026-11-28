@@ -1676,12 +1676,12 @@
                 letter-spacing: -0.6px !important;
             }
             .cc-hero-right { padding-top: 0; }
-            .specialist-title {
+            .specialist-title, .approach-section-title, .compass-side h2 {
                 font-size: clamp(1.5rem, 5.0vw, 1.85rem) !important;
                 line-height: 1.15 !important;
                 letter-spacing: -0.5px !important;
             }
-            .specialist-subtitle {
+            .specialist-subtitle, .approach-section-lead {
                 font-size: clamp(1.15rem, 3.8vw, 1.35rem) !important;
                 line-height: 1.4 !important;
                 margin-bottom: 16px !important;
@@ -1706,7 +1706,7 @@
     <div class="normal-section" style="padding: 10vh 10% 12vh; background: #ffffff;">
         <div style="display: flex; gap: 80px; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; align-items: flex-start;">
             <div style="flex: 1 1 350px;">
-                <h2 class="fade-up specialist-title" style="font-size: 3.1rem; font-family: 'Aperto', serif; font-weight: 300; line-height: 1.1; margin: 0; color: var(--accent); letter-spacing: -1px;">A Specialist Approach<br>to Global Credit</h2>
+                <h2 class="fade-up specialist-title" style="font-size: clamp(2.1rem, 2.9vw, 3.3rem); font-family: 'Aperto', serif; font-weight: 300; line-height: 1.15; margin: 0; color: var(--accent); letter-spacing: -0.6px;">A Specialist Approach<br>to Global Credit</h2>
                 <div class="fade-up delay-1" style="width: 40px; height: 1px; background: var(--gold); margin-top: 30px;"></div>
             </div>
             <div style="flex: 2 1 600px;">
@@ -1725,93 +1725,123 @@
         .scroll-approach-section {
             background-color: var(--accent); /* Alba dark green */
             color: #ffffff;
-            padding: 20vh 10%;
+            padding: 100px 10%;
             position: relative;
+            z-index: 10;
         }
         .sa-container {
             max-width: 1400px;
             margin: 0 auto;
             display: flex;
-            gap: 100px;
+            gap: 80px;
             align-items: flex-start;
         }
         .sa-sticky {
-            flex: 1 1 400px;
+            flex: 1 1 350px;
             position: sticky;
-            top: 25vh;
+            top: 120px;
         }
         .sa-title {
-            font-size: 4.5rem;
+            font-size: clamp(2.1rem, 2.9vw, 3.3rem);
             font-weight: 300;
-            margin: 0 0 40px 0;
-            letter-spacing: -1px;
+            margin: 0 0 24px 0;
+            letter-spacing: -0.6px;
             font-family: 'Aperto', serif;
-            line-height: 1.1;
+            line-height: 1.15;
+            color: #ffffff;
         }
         .sa-list {
-            flex: 1.5 1 600px;
+            flex: 2 1 600px;
             display: flex;
             flex-direction: column;
-            gap: 20vh; /* Massive spacing to force scroll engagement */
-            padding-top: 15vh;
-            padding-bottom: 25vh;
+            gap: 50px;
+            padding-top: 10px;
+            padding-bottom: 20px;
         }
         .sa-item {
             display: flex;
-            gap: 40px;
+            gap: 28px;
             align-items: flex-start;
         }
         .sa-num {
             font-family: 'Inter', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 600;
+            font-size: 0.85rem;
+            font-weight: 500;
             color: var(--gold);
             letter-spacing: 2px;
-            margin-top: 10px;
+            margin-top: 6px;
             flex-shrink: 0;
-            width: 40px;
+            width: 32px;
         }
         .sa-text-wrapper {
-            border-left: 1px solid rgba(255,255,255,0.15);
-            padding-left: 45px;
-            transition: border-color 0.4s ease;
+            border-left: 1px solid rgba(255, 255, 255, 0.15);
+            padding-left: 32px;
+            transition: border-color 0.35s ease;
         }
         .sa-item:hover .sa-text-wrapper {
             border-left-color: var(--gold);
         }
         .sa-text {
-            margin: 0 0 25px 0;
+            margin: 0 0 12px 0;
             font-family: 'Aperto', serif;
-            font-size: 3.2rem;
+            font-size: 1.85rem;
             font-weight: 300;
-            line-height: 1.15;
-            letter-spacing: -0.5px;
+            line-height: 1.25;
+            letter-spacing: -0.4px;
+            color: #ffffff;
+        }
+        .sa-lead {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #ffffff;
+            line-height: 1.55;
+            margin: 0 0 10px 0;
         }
         .sa-desc {
             font-family: 'Inter', sans-serif;
-            color: rgba(255,255,255,0.6);
-            font-size: 1.25rem;
-            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.98rem;
+            line-height: 1.68;
             margin: 0;
-            max-width: 550px;
+            max-width: 600px;
             font-weight: 300;
         }
-        @media (max-width: 1024px) {
-            .sa-container { flex-direction: column; gap: 60px; }
-            .sa-sticky { position: static; }
-            .sa-list { gap: 100px; padding-top: 0; padding-bottom: 0; }
-            .sa-text { font-size: 2.2rem; }
-            .sa-text-wrapper { padding-left: 25px; }
-            .sa-item { gap: 20px; }
+        @media (max-width: 900px) {
+            .scroll-approach-section { padding: 45px 6% 35px 6% !important; }
+            .sa-container { flex-direction: column !important; gap: 24px !important; }
+            .sa-sticky { position: static !important; }
+            .sa-title {
+                font-size: clamp(1.5rem, 5.0vw, 1.85rem) !important;
+                line-height: 1.15 !important;
+                letter-spacing: -0.5px !important;
+                margin-bottom: 16px !important;
+            }
+            .sa-list { gap: 28px !important; padding: 0 !important; }
+            .sa-item { gap: 16px !important; }
+            .sa-num { font-size: 0.8rem !important; width: 24px !important; margin-top: 3px !important; }
+            .sa-text-wrapper { padding-left: 18px !important; }
+            .sa-text {
+                font-size: clamp(1.25rem, 4.2vw, 1.45rem) !important;
+                line-height: 1.2 !important;
+                margin-bottom: 8px !important;
+                letter-spacing: -0.3px !important;
+            }
+            .sa-lead { font-size: 0.95rem !important; line-height: 1.5 !important; margin-bottom: 8px !important; }
+            .sa-desc {
+                font-size: 0.92rem !important;
+                line-height: 1.62 !important;
+                color: rgba(255, 255, 255, 0.7) !important;
+            }
         }
     </style>
 
     <div class="scroll-approach-section">
         <div class="sa-container">
             <div class="sa-sticky fade-up">
-                <p style="font-family: 'Inter', sans-serif; font-size: 0.9rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 20px;">Methodology</p>
+                <p style="font-family: 'Inter', sans-serif; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 18px;">Methodology</p>
                 <h2 class="sa-title">Our Investment<br>Beliefs</h2>
-                <div style="width: 60px; height: 1px; background: rgba(255,255,255,0.2);"></div>
+                <div style="width: 40px; height: 1px; background: rgba(207, 168, 95, 0.4); margin-top: 24px;"></div>
             </div>
 
             <div class="sa-list">
@@ -1819,7 +1849,7 @@
                     <span class="sa-num">01</span>
                     <div class="sa-text-wrapper">
                         <h3 class="sa-text">Data-Driven</h3>
-                        <p class="sa-desc" style="font-weight: 600; color: #ffffff; margin-bottom: 12px; font-size: 1.15rem;">
+                        <p class="sa-lead">
                             Proprietary data tools deliver real-time market intelligence, empowering sharper, enhanced human-led investment decisions.
                         </p>
                         <p class="sa-desc">
@@ -1832,7 +1862,7 @@
                     <span class="sa-num">02</span>
                     <div class="sa-text-wrapper">
                         <h3 class="sa-text">Fundamental Value</h3>
-                        <p class="sa-desc" style="font-weight: 600; color: #ffffff; margin-bottom: 12px; font-size: 1.15rem;">
+                        <p class="sa-lead">
                             The basis for any trade is the fundamental evaluation of an asset to identify dislocations, mispricing, or arbitrage opportunities.
                         </p>
                         <p class="sa-desc">
@@ -1845,7 +1875,7 @@
                     <span class="sa-num">03</span>
                     <div class="sa-text-wrapper">
                         <h3 class="sa-text">Catalyst-Oriented</h3>
-                        <p class="sa-desc" style="font-weight: 600; color: #ffffff; margin-bottom: 12px; font-size: 1.15rem;">
+                        <p class="sa-lead">
                             Our focus is on unlocking value through strategic catalyst identification.
                         </p>
                         <p class="sa-desc">
@@ -1858,7 +1888,7 @@
                     <span class="sa-num">04</span>
                     <div class="sa-text-wrapper">
                         <h3 class="sa-text">Diversified Concentration</h3>
-                        <p class="sa-desc" style="font-weight: 600; color: #ffffff; margin-bottom: 12px; font-size: 1.15rem;">
+                        <p class="sa-lead">
                             Balancing concentrated, high-conviction investments for alpha generation with mindful diversification for risk mitigation.
                         </p>
                         <p class="sa-desc">
@@ -1877,7 +1907,7 @@
     <div class="normal-section fade-up delay-1" style="padding: 15vh 10%; background: #ffffff;">
         <div style="display: flex; gap: 80px; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; align-items: flex-start;">
             <div style="flex: 1 1 350px;">
-                <h2 style="font-size: 4rem; font-family: 'Aperto', serif; font-weight: 300; line-height: 1.1; margin: 0; color: var(--accent); letter-spacing: -1px;">Where Alpha<br>Comes From</h2>
+                <h2 class="approach-section-title" style="font-size: clamp(2.1rem, 2.9vw, 3.3rem); font-family: 'Aperto', serif; font-weight: 300; line-height: 1.15; margin: 0; color: var(--accent); letter-spacing: -0.6px;">Where Alpha<br>Comes From</h2>
                 <div style="width: 40px; height: 1px; background: var(--gold); margin-top: 30px;"></div>
             </div>
             <div style="flex: 2 1 600px;">
@@ -1923,12 +1953,12 @@
             z-index: 5;
         }
         .compass-side h2 {
-            font-size: 3.8rem;
+            font-size: clamp(2.1rem, 2.9vw, 3.3rem);
             font-weight: 300;
             margin: 0 0 24px 0;
-            letter-spacing: -1px;
+            letter-spacing: -0.6px;
             font-family: 'Aperto', "Georgia", serif;
-            line-height: 1.1;
+            line-height: 1.15;
         }
         .compass-side p {
             font-family: 'Inter', sans-serif;
@@ -2316,8 +2346,8 @@
     <div class="normal-section fade-up delay-1" style="padding: 15vh 10%; background: #ffffff;">
         <div style="display: flex; gap: 80px; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; align-items: flex-start;">
             <div style="flex: 1 1 350px;">
-                <p style="font-family: 'Inter', sans-serif; font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 20px;">Qualified Investors</p>
-                <h2 style="font-size: 4rem; font-family: 'Aperto', serif; font-weight: 300; line-height: 1.1; margin: 0; color: var(--accent); letter-spacing: -1px;">Process & Risk<br>Framework</h2>
+                <p style="font-family: 'Inter', sans-serif; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 18px;">Qualified Investors</p>
+                <h2 class="approach-section-title" style="font-size: clamp(2.1rem, 2.9vw, 3.3rem); font-family: 'Aperto', serif; font-weight: 300; line-height: 1.15; margin: 0; color: var(--accent); letter-spacing: -0.6px;">Process & Risk<br>Framework</h2>
                 <div style="width: 40px; height: 1px; background: var(--gold); margin-top: 30px;"></div>
             </div>
             <div style="flex: 2 1 600px;">
@@ -2698,241 +2728,7 @@
 
 
     <script>
-        // Background canvas sequencers have been removed to reduce payload overhead on the About page
 
-        // Hero animation logic
-        const heroSection = document.getElementById('hero-section');
-        const heroInitial = document.getElementById('hero-initial');
-
-        const animatedElements = [
-            document.querySelector('.founder-img-placeholder'),
-            document.querySelector('.intro-text'),
-            ...document.querySelectorAll('.hero-stat')
-        ];
-
-        function interpolate(progress, start, end, startVal, endVal) {
-            if (progress <= start) return startVal;
-            if (progress >= end) return endVal;
-            return startVal + ((progress - start) / (end - start)) * (endVal - startVal);
-        }
-
-        window.addEventListener('scroll', () => {
-            
-            const heroRect = heroSection.getBoundingClientRect();
-            const scrollDistance = heroSection.offsetHeight - window.innerHeight;
-            let progress = -heroRect.top / Math.max(1, scrollDistance);
-            progress = Math.max(0, Math.min(1, progress));
-
-            const isMobile = window.innerWidth <= 900;
-
-            // Execute the precise layout math pushing the h1 explicitly out of the way
-            const targetY = isMobile ? -5 : -32;
-            const initialY = interpolate(progress, 0, 0.4, 0, targetY);
-
-            // Exit crossfade for the massive title at the very end of the hero sequence (0.7 to 0.95)
-            const exitTitleOp = interpolate(progress, 0.7, 0.95, 1, 0);
-
-            // Pure elegant vertical crossfade on mobile natively, Kenslow exit fade on desktop
-            const initialOp = isMobile ? interpolate(progress, 0, 0.25, 1, 0) : exitTitleOp;
-
-            heroInitial.style.transform = `translateY(${initialY}vh)`;
-            heroInitial.style.opacity = initialOp;
-
-            // Animate secondary elements progressively + Kenslow exit styling
-            animatedElements.forEach((el, index) => {
-                if (!el) return;
-                const startP = 0.15 + (index * 0.12);
-                const endP = startP + 0.25;
-
-                let elemOpacity = interpolate(progress, startP, endP, 0, 1);
-                const elemY = interpolate(progress, startP, endP, 40, 0);
-                let elemScale = 1;
-
-                // Apply the Kenslow-style unified exit mechanism
-                if (progress > 0.7) {
-                    elemOpacity = interpolate(progress, 0.7, 0.95, 1, 0); // Text washes out smoothly
-
-                    // Specifically target the founder image to actively shrink natively
-                    if (el.classList.contains('founder-img-placeholder')) {
-                        elemScale = interpolate(progress, 0.7, 0.95, 1, 0.85);
-                    }
-                }
-
-                el.style.opacity = elemOpacity;
-                el.style.transform = `translateY(${elemY}px) scale(${elemScale})`;
-            });
-
-            // Update the scroll progress bar
-            const heroProgressFill = document.getElementById('hero-progress');
-            if (heroProgressFill) {
-                heroProgressFill.style.width = `${progress * 100}%`;
-            }
-        });
-
-        // Setup Mission text scrub
-        const missionTextElem = document.getElementById('mission-text');
-        if (missionTextElem) {
-            const words = missionTextElem.innerText.split(' ');
-            missionTextElem.innerHTML = '';
-            words.forEach(word => {
-                const span = document.createElement('span');
-                span.className = 'mission-word';
-                span.innerText = word + ' ';
-                missionTextElem.appendChild(span);
-            });
-        }
-
-        window.addEventListener('scroll', () => {
-            const missionSection = document.getElementById('mission-scroll-section');
-            if (missionSection && missionTextElem) {
-                const rect = missionSection.getBoundingClientRect();
-                const scrollable = missionSection.offsetHeight - window.innerHeight;
-                let progress = -rect.top / Math.max(1, scrollable);
-
-                // Add a small buffer so it starts filling after 10% scroll and fully fills by 90%
-                let fillProgress = (progress - 0.1) / 0.8;
-                fillProgress = Math.max(0, Math.min(1, fillProgress));
-
-                const spans = missionTextElem.querySelectorAll('.mission-word');
-                const revealCount = Math.floor(fillProgress * spans.length);
-
-                spans.forEach((span, i) => {
-                    if (i < revealCount) {
-                        span.classList.add('active');
-                    } else {
-                        span.classList.remove('active');
-                    }
-                });
-
-                // Apply graceful upwards scroll to text as section is scrubbed
-                const clampedProgress = Math.max(0, Math.min(1, progress));
-                if (window.innerWidth > 900) {
-                    const textY = 100 - (200 * clampedProgress); // Moves from 100px to -100px
-                    missionTextElem.style.transform = `translateY(${textY}px)`;
-                } else {
-                    missionTextElem.style.transform = 'none'; // Prevent text overlapping the H2 label on mobile viewports
-                }
-            }
-        });
-
-        // Built on Principles - Arc Section Logic
-        const arcSection = document.getElementById('arc-section');
-        const arcCircle = document.getElementById('arc-circle');
-        const arcWord = document.getElementById('arc-word');
-        const arcDesc = document.getElementById('arc-desc');
-        const arcSpokes = document.querySelectorAll('.arc-spoke');
-
-        const arcData = [
-            { title: "People", desc: "Our diverse backgrounds and skillsets bring unique insights, fostering innovative solutions and creative problem-solving while sharing a commitment to hard work and excellence." },
-            { title: "Credentials", desc: "A proven history of consistently delivering superior risk-adjusted returns across fixed income and credit asset classes, demonstrating resilience through all economic environments." },
-            { title: "Deep Research", desc: "Combining data, technology and deep-rooted experience in financial markets, we uncover opportunities that others often overlook." },
-            { title: "Agility", desc: "With lean teams and niche, size-constrained strategies, we foster agility and adaptability — key attributes for delivering superior returns." }
-        ];
-
-        // Initialize values
-        if (arcSpokes.length > 0) {
-            arcSpokes.forEach(spoke => {
-                const angle = parseFloat(spoke.getAttribute('data-angle'));
-                spoke.style.transform = `rotate(${angle}deg)`;
-            });
-            const firstNode = arcSpokes[0].querySelector('.arc-node');
-            if (firstNode) {
-                firstNode.style.borderColor = 'var(--gold)';
-                firstNode.style.color = 'var(--gold)';
-            }
-        }
-
-        window.addEventListener('scroll', () => {
-            if (arcSection && arcCircle) {
-                const rect = arcSection.getBoundingClientRect();
-
-                // 1. Dynamic scrub expansion when scrolling INTO the section
-                const containerElem = document.querySelector('.arc-circle-container');
-                const contentElem = document.querySelector('.arc-content-wrapper');
-
-                if (rect.top > 0 && rect.top <= window.innerHeight) {
-                    let entryProgress = 1 - (rect.top / window.innerHeight);
-                    entryProgress = Math.max(0, Math.min(1, entryProgress));
-
-                    const circleScale = 0.5 + (0.5 * entryProgress);
-                    if (containerElem) {
-                        containerElem.style.transform = `translateX(-50%) scale(${circleScale})`;
-                        containerElem.style.opacity = entryProgress;
-                    }
-
-                    const contentScale = 0.8 + (0.2 * entryProgress);
-                    if (contentElem) {
-                        contentElem.style.transform = `translateX(-50%) scale(${contentScale})`;
-                        contentElem.style.opacity = entryProgress;
-                    }
-                } else if (rect.top <= 0) {
-                    // Fully visible
-                    if (containerElem) {
-                        containerElem.style.transform = `translateX(-50%) scale(1)`;
-                        containerElem.style.opacity = 1;
-                    }
-                    if (contentElem) {
-                        contentElem.style.transform = `translateX(-50%) scale(1)`;
-                        contentElem.style.opacity = 1;
-                    }
-                }
-
-                // 2. Wheel rotation logic
-                const scrollDistance = arcSection.offsetHeight - window.innerHeight;
-                let progress = -rect.top / Math.max(1, scrollDistance);
-                progress = Math.max(0, Math.min(1, progress));
-
-                // Determine active index based on scroll position safely snapped explicitly to 0, 1, 2, 3
-                let activeIndex = Math.floor(progress * 3.99);
-
-                // Directly snap only to exact milestone node angles (1, 2, 3, 4)
-                const targetAngles = [45, 15, -15, -45];
-                const arcRotation = targetAngles[activeIndex];
-
-                // Since the wheel element has `transition`, it spins smoothly to snap exactly into place natively
-                arcCircle.style.transform = `rotate(${arcRotation}deg)`;
-
-                // Counter-rotate the inner digits safely
-                arcSpokes.forEach(spoke => {
-                    const angle = parseFloat(spoke.getAttribute('data-angle'));
-                    const inner = spoke.querySelector('.arc-node-inner');
-                    const totalAngle = angle + arcRotation;
-                    if (inner) {
-                        inner.style.transform = `rotate(${-totalAngle}deg)`;
-                    }
-                });
-
-                // Update Text Content natively using existing activeIndex
-
-                if (arcWord.dataset.current !== activeIndex.toString()) {
-                    arcWord.style.opacity = '0';
-                    arcDesc.style.opacity = '0';
-
-                    setTimeout(() => {
-                        arcWord.innerText = arcData[activeIndex].title;
-                        arcDesc.innerText = arcData[activeIndex].desc;
-                        arcWord.style.opacity = '1';
-                        arcDesc.style.opacity = '1';
-                    }, 200);
-
-                    arcWord.dataset.current = activeIndex;
-
-                    // Highlight the active node's border
-                    arcSpokes.forEach((spoke, idx) => {
-                        const node = spoke.querySelector('.arc-node');
-                        if (node) {
-                            if (idx === activeIndex) {
-                                node.style.borderColor = 'var(--gold)';
-                                node.style.color = 'var(--gold)';
-                            } else {
-                                node.style.borderColor = 'rgba(255,255,255,0.2)';
-                                node.style.color = 'rgba(255,255,255,0.8)';
-                            }
-                        }
-                    });
-                }
-            }
-        });
 
         // Intersection Observer for fade-up animations
         const observer = new IntersectionObserver((entries) => {
