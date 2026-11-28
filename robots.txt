@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://www.albainvestments.ch/sitemap.xml
+Sitemap: https://eliainnamorati-a11y.github.io/alba-investment-v2/sitemap.xml
