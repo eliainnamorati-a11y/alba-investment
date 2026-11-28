@@ -1578,28 +1578,113 @@
     </style>
     <style id="about-mobile-timeline">
         @media (max-width: 900px) {
+            /* Alba's Story Timeline on Mobile */
             #story-timeline-section {
-                padding: 60px 6% 80px !important;
+                padding: 40px 6% 25px 6% !important;
             }
             #story-timeline-section > div {
-                gap: 25px !important;
+                gap: 18px !important;
             }
-            #story-timeline-section h2 {
+            #story-timeline-section h2, .story-lead-title {
                 position: static !important;
-                font-size: 2.4rem !important;
+                font-size: clamp(1.45rem, 4.8vw, 1.7rem) !important;
                 top: auto !important;
+                margin: 0 0 12px 0 !important;
+                letter-spacing: -0.4px !important;
             }
             .timeline-container {
-                padding-left: 36px !important;
+                padding-left: 32px !important;
                 min-width: 0 !important;
                 width: 100% !important;
             }
             .timeline-node {
                 padding-right: 0 !important;
-                margin-bottom: 35px !important;
+                margin-bottom: 26px !important;
             }
             .timeline-track {
-                left: 10px !important;
+                left: 8px !important;
+            }
+            .node-dot {
+                left: -28px !important;
+            }
+            .node-year {
+                font-size: 0.78rem !important;
+                letter-spacing: 2.2px !important;
+                margin-bottom: 6px !important;
+            }
+            .node-content .section-desc {
+                font-family: 'Inter', sans-serif !important;
+                font-size: 0.98rem !important;
+                line-height: 1.62 !important;
+                font-weight: 300 !important;
+                color: var(--text-secondary) !important;
+                letter-spacing: normal !important;
+            }
+
+            /* Map Section - Tighter height eliminating dead void */
+            .sketch-zoom-wrapper, .sketch-zoom-sticky {
+                height: 240px !important;
+                min-height: 240px !important;
+            }
+
+            /* Our Mission Section on Mobile */
+            #mission-section {
+                padding: 45px 6% 35px 6% !important;
+            }
+            #mission-section > div {
+                gap: 22px !important;
+            }
+            #mission-section h2 {
+                font-size: clamp(1.5rem, 5.0vw, 1.85rem) !important;
+                line-height: 1.15 !important;
+                letter-spacing: -0.5px !important;
+            }
+            #mission-section .fade-up.delay-1[style*="width: 40px"] {
+                margin-top: 14px !important;
+                margin-bottom: 18px !important;
+            }
+            #mission-section p.delay-1 {
+                font-size: clamp(1.22rem, 4.0vw, 1.45rem) !important;
+                line-height: 1.45 !important;
+                margin: 0 0 16px 0 !important;
+                letter-spacing: -0.3px !important;
+            }
+            #mission-section p.delay-2 {
+                font-size: 0.95rem !important;
+                line-height: 1.65 !important;
+            }
+
+            /* Our Values Section on Mobile */
+            .arc-section {
+                padding: 55px 0 45px !important;
+                min-height: auto !important;
+            }
+            .arc-sticky {
+                padding: 0 6% !important;
+            }
+            .arc-title {
+                font-size: clamp(1.5rem, 5.0vw, 1.85rem) !important;
+                margin-bottom: 24px !important;
+                line-height: 1.15 !important;
+            }
+            .arc-mobile-list {
+                gap: 14px !important;
+            }
+            .arc-mobile-item {
+                padding: 16px 14px !important;
+            }
+            .arc-mobile-num {
+                flex: 0 0 30px !important;
+                height: 30px !important;
+                font-size: 0.85rem !important;
+            }
+            .arc-mobile-text h3 {
+                font-size: 1.18rem !important;
+                margin-bottom: 5px !important;
+            }
+            .arc-mobile-text p {
+                font-size: 0.88rem !important;
+                line-height: 1.55 !important;
             }
         }
     </style>
@@ -1703,9 +1788,18 @@
 
         @media(max-width: 900px) {
             .cc-hero { padding: 110px 24px 35px 24px; }
-            .cc-hero-left h1 { font-size: clamp(1.65rem, 5.2vw, 2.05rem) !important; line-height: 1.2 !important; letter-spacing: -0.5px; }
+            .cc-hero-left h1 {
+                font-size: clamp(2.1rem, 6.8vw, 2.65rem) !important;
+                line-height: 1.18 !important;
+                letter-spacing: -0.6px !important;
+            }
             .cc-hero-media { aspect-ratio: 16 / 9; height: auto; }
-            .story-lead-title { font-size: 2.2rem !important; position: static !important; }
+            .story-lead-title {
+                font-size: clamp(1.45rem, 4.8vw, 1.7rem) !important;
+                position: static !important;
+                margin-bottom: 16px !important;
+                letter-spacing: -0.4px !important;
+            }
         }
     </style>
 
@@ -2306,7 +2400,8 @@
             
             if (timelineSection && timelineTrack && timelineFill && nodes[0]) {
                 const tlRect = timelineTrack.getBoundingClientRect();
-                const viewportCenter = window.innerHeight * 0.65; 
+                const isMobile = window.innerWidth <= 900;
+                const viewportCenter = isMobile ? window.innerHeight * 0.88 : window.innerHeight * 0.65; 
                 
                 if (tlRect.top <= viewportCenter) {
                     const trackHeight = tlRect.height;

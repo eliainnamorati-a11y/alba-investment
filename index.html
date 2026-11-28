@@ -435,6 +435,10 @@
             background-color: #ffffff; /* White line */
         }
 
+        .mobile-scroll-cue {
+            display: none;
+        }
+
         /* Scrollytelling Section */
         .scrollytelling-wrapper {
             display: flex;
@@ -813,16 +817,28 @@
             .logo { height: 40px; }
 
             /* Hero section on Mobile */
-            .hero-container { height: 180vh; } 
+            .hero-container {
+                height: 100vh !important;
+                height: 100dvh !important;
+                min-height: 100dvh !important;
+                position: relative !important;
+            } 
+            .hero-sticky {
+                position: relative !important;
+                height: 100% !important;
+                min-height: 100dvh !important;
+                top: 0 !important;
+            }
             .hero-content {
-                height: 100vh;
+                height: 100% !important;
+                min-height: 100dvh !important;
                 top: 0;
                 left: 0;
                 width: 100%;
                 display: flex !important;
                 flex-direction: column;
                 justify-content: flex-end;
-                padding-bottom: max(38px, env(safe-area-inset-bottom));
+                padding-bottom: max(74px, calc(env(safe-area-inset-bottom) + 54px));
                 box-sizing: border-box;
             }
             .initial-content {
@@ -836,10 +852,10 @@
                 opacity: 1 !important;
             }
             .initial-content h1 {
-                font-size: clamp(1.6rem, 5.2vw, 1.95rem) !important;
-                line-height: 1.15 !important;
+                font-size: clamp(1.95rem, 6.4vw, 2.35rem) !important;
+                line-height: 1.16 !important;
                 text-align: left;
-                letter-spacing: -0.4px;
+                letter-spacing: -0.5px;
                 margin: 0;
             }
             .hero-title-line {
@@ -868,11 +884,60 @@
                 opacity: 1 !important;
                 transform: none !important;
             }
+            .hero-text-phase2 {
+                display: none !important;
+            }
             .hero-cta-wrapper {
                 opacity: 1 !important;
                 transform: none !important;
             }
             .hero-bottom-bar { display: none; }
+
+            /* Mobile Luxury Scroll Indicator */
+            .mobile-scroll-cue {
+                position: absolute;
+                bottom: max(14px, env(safe-area-inset-bottom));
+                left: 50%;
+                transform: translateX(-50%);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 5px;
+                z-index: 25;
+                opacity: 0.85;
+                transition: opacity 0.35s ease, transform 0.35s ease;
+                pointer-events: none;
+            }
+            .mobile-scroll-label {
+                font-family: 'Inter', sans-serif;
+                font-size: 0.62rem;
+                font-weight: 500;
+                letter-spacing: 2.8px;
+                text-transform: uppercase;
+                color: rgba(255, 255, 255, 0.75);
+            }
+            .mobile-scroll-indicator {
+                width: 1px;
+                height: 22px;
+                background: rgba(255, 255, 255, 0.2);
+                position: relative;
+                overflow: hidden;
+            }
+            .mobile-scroll-dot {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 45%;
+                background: var(--gold, #cfa85f);
+                animation: scrollCueMove 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+            }
+            @keyframes scrollCueMove {
+                0% { transform: translateY(-100%); opacity: 0; }
+                30% { opacity: 1; }
+                70% { opacity: 1; }
+                100% { transform: translateY(220%); opacity: 0; }
+            }
 
             /* Scrollytelling Bridge on Mobile - Larger Watercolors & Zero Dead Space */
             .scrollytelling-wrapper, .scrollytelling-wrapper.scrolly-reverse {
@@ -1491,6 +1556,14 @@
             <div class="hero-bottom-bar">
                 <div class="progress-track">
                     <div class="progress-fill" id="hero-progress"></div>
+                </div>
+            </div>
+
+            <!-- Mobile Luxury Scroll Indicator -->
+            <div class="mobile-scroll-cue" id="mobile-scroll-cue">
+                <span class="mobile-scroll-label">SCROLL</span>
+                <div class="mobile-scroll-indicator">
+                    <div class="mobile-scroll-dot"></div>
                 </div>
             </div>
         </div>
@@ -2389,37 +2462,28 @@
 
             const isMobile = window.innerWidth <= 900;
             if (isMobile) {
-                // Mobile behavior: title, phase 1 intro text, and CTA are visible immediately on load
-                const mInitialOp = progress > 0.45 ? interpolate(progress, 0.45, 0.70, 1, 0) : 1;
+                // Mobile behavior: fluid unpinned flow, immediate touch response
                 if (heroInitial) {
-                    heroInitial.style.opacity = mInitialOp;
+                    heroInitial.style.opacity = '1';
                     heroInitial.style.transform = 'none';
                 }
-
                 if (phase1Text) {
-                    let p1Op = progress > 0.40 ? interpolate(progress, 0.40, 0.55, 1, 0) : 1;
-                    phase1Text.style.opacity = p1Op;
+                    phase1Text.style.opacity = '1';
                     phase1Text.style.transform = 'none';
-                    phase1Text.style.pointerEvents = (p1Op > 0.3) ? 'auto' : 'none';
+                    phase1Text.style.pointerEvents = 'auto';
                 }
-
                 if (phase2Text) {
-                    let p2Op = 0;
-                    if (progress > 0.50 && progress <= 0.82) {
-                        p2Op = interpolate(progress, 0.50, 0.62, 0, 1);
-                    } else if (progress > 0.82) {
-                        p2Op = interpolate(progress, 0.82, 0.95, 1, 0);
-                    }
-                    phase2Text.style.opacity = p2Op;
-                    phase2Text.style.transform = 'none';
-                    phase2Text.style.pointerEvents = (p2Op > 0.3) ? 'auto' : 'none';
+                    phase2Text.style.display = 'none';
                 }
-
                 if (heroCta) {
-                    let ctaOp = progress > 0.82 ? interpolate(progress, 0.82, 0.95, 1, 0) : 1;
-                    heroCta.style.opacity = ctaOp;
+                    heroCta.style.opacity = '1';
                     heroCta.style.transform = 'none';
-                    heroCta.style.pointerEvents = (ctaOp > 0.1) ? 'auto' : 'none';
+                    heroCta.style.pointerEvents = 'auto';
+                }
+                const scrollCue = document.getElementById('mobile-scroll-cue');
+                if (scrollCue) {
+                    const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+                    scrollCue.style.opacity = scrollY > 20 ? '0' : '0.85';
                 }
                 return;
             }
