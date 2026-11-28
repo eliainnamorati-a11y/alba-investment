@@ -1648,7 +1648,6 @@
                 <a href="investment-approach.html" class="drawer-link">Investment Approach</a>
                 <a href="our-people.html" class="drawer-link">Our People</a>
                 <a href="insights.html" class="drawer-link">Insights</a>
-                <a href="contact.html" class="drawer-link">Contact</a>
             </nav>
             <div class="drawer-actions">
                 <a href="aco-newsletter-subscription.html" class="drawer-action-btn">
@@ -1674,16 +1673,42 @@
         .navbar .nav-links a { color: #ffffff !important; }
         .navbar.navbar-scrolled .nav-links a { color: #ffffff !important; }
         .navbar.navbar-scrolled .nav-links a::after { background-color: var(--gold) !important; }
+        
+        .contact-hero-section {
+            background-color: var(--accent);
+            padding-top: 180px;
+            padding-bottom: 120px;
+            padding-left: 5%;
+            padding-right: 5%;
+        }
+        .contact-main-title {
+            font-family: 'Aperto', 'Georgia', serif;
+            font-size: 5.2rem;
+            color: #ffffff;
+            margin: 0;
+            font-weight: 300;
+            letter-spacing: -1px;
+        }
+        @media(max-width: 900px) {
+            .contact-hero-section {
+                padding-top: 110px !important;
+                padding-bottom: 60px !important;
+            }
+            .contact-main-title {
+                font-size: clamp(2.1rem, 6.5vw, 2.75rem) !important;
+                line-height: 1.15 !important;
+            }
+        }
     </style>
 
     <!-- Contact Section -->
-    <div class="normal-section" style="background-color: var(--accent); padding-top: 180px; padding-bottom: 120px; padding-left: 5%; padding-right: 5%;">
+    <div class="normal-section contact-hero-section">
         
         <div style="max-width: 1400px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 80px;">
             
             <!-- Top Text Section -->
             <div style="display: flex; flex-direction: column; gap: 60px;">
-                <h1 class="fade-up delay-1" style="font-family: 'Aperto', 'Georgia', serif; font-size: 5.5rem; color: #ffffff; margin: 0; font-weight: 300; letter-spacing: -1px;">Where to find us</h1>
+                <h1 class="fade-up delay-1 contact-main-title">Where to find us</h1>
                 
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 60px;">
                     <!-- Column 1: Contact Info -->
@@ -1819,18 +1844,36 @@
             margin-bottom: 70px;
         }
 
-        /* Always Visible Master Footer */
+        /* Scroll Loading Reveal Effect on Footer */
         .footer-col {
-            opacity: 1 !important;
-            transform: none !important;
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
         }
 
-        .alba-footer .footer-col-1,
-        .alba-footer .footer-col-2,
-        .alba-footer .footer-col-3,
-        .alba-footer .footer-col-4 {
+        .alba-footer.footer-revealed .footer-col-1 {
             opacity: 1 !important;
-            transform: none !important;
+            transform: translateY(0) !important;
+            transition-delay: 0.08s;
+        }
+
+        .alba-footer.footer-revealed .footer-col-2 {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            transition-delay: 0.2s;
+        }
+
+        .alba-footer.footer-revealed .footer-col-3 {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            transition-delay: 0.32s;
+        }
+
+        .alba-footer.footer-revealed .footer-col-4 {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            transition-delay: 0.44s;
         }
 
         .footer-bottom {
@@ -1838,8 +1881,15 @@
             width: 100%;
             border-top: none !important;
             padding-top: 0 !important;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.54s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.54s;
+            will-change: opacity, transform;
+        }
+
+        .alba-footer.footer-revealed .footer-bottom {
             opacity: 1 !important;
-            transform: none !important;
+            transform: translateY(0) !important;
         }
 
         /* Column 1: Brand details */

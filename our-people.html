@@ -1328,9 +1328,23 @@
         }
         
         @media (max-width: 900px) {
+            .team-hero-main-text {
+                font-size: clamp(1.65rem, 5.2vw, 2.05rem) !important;
+                line-height: 1.22 !important;
+                max-width: 100% !important;
+            }
+            .team-initial-content {
+                left: 24px;
+                width: calc(100% - 48px);
+                bottom: 10vh;
+            }
             .team-secondary-content {
-                left: 30px;
-                width: calc(100% - 60px);
+                left: 24px;
+                width: calc(100% - 48px);
+                bottom: 10vh;
+            }
+            .team-hero-sub-text {
+                font-size: 1.05rem !important;
             }
         }
     </style>
@@ -1592,7 +1606,6 @@
                 <a href="investment-approach.html" class="drawer-link">Investment Approach</a>
                 <a href="our-people.html" class="drawer-link">Our People</a>
                 <a href="insights.html" class="drawer-link">Insights</a>
-                <a href="contact.html" class="drawer-link">Contact</a>
             </nav>
             <div class="drawer-actions">
                 <a href="aco-newsletter-subscription.html" class="drawer-action-btn">
@@ -1826,17 +1839,30 @@
             margin-bottom: 70px;
         }
 
-                /* Always Visible Master Footer */
+                        /* Scroll Loading Reveal Effect on Footer */
         .footer-col {
-            opacity: 1 !important;
-            transform: none !important;
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
         }
 
-        .alba-footer .footer-col-1,
-        .alba-footer .footer-col-2,
-        .alba-footer .footer-col-3 {
+        .alba-footer.footer-revealed .footer-col-1 {
             opacity: 1 !important;
-            transform: none !important;
+            transform: translateY(0) !important;
+            transition-delay: 0.08s;
+        }
+
+        .alba-footer.footer-revealed .footer-col-2 {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            transition-delay: 0.22s;
+        }
+
+        .alba-footer.footer-revealed .footer-col-3 {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            transition-delay: 0.36s;
         }
 
         .footer-bottom {
@@ -1844,8 +1870,15 @@
             width: 100%;
             border-top: none !important;
             padding-top: 0 !important;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.48s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.48s;
+            will-change: opacity, transform;
+        }
+
+        .alba-footer.footer-revealed .footer-bottom {
             opacity: 1 !important;
-            transform: none !important;
+            transform: translateY(0) !important;
         }
 
         .footer-brand-quote {

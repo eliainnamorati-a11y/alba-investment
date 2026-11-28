@@ -812,65 +812,160 @@
         }
             .logo { height: 40px; }
 
-            /* Hero section */
-            .hero-container { height: 280vh; } 
+            /* Hero section on Mobile */
+            .hero-container { height: 180vh; } 
             .hero-content {
-                height: 100vh; top: 0; left: 0; width: 100%; display: block;
+                height: 100vh;
+                top: 0;
+                left: 0;
+                width: 100%;
+                display: flex !important;
+                flex-direction: column;
+                justify-content: flex-end;
+                padding-bottom: max(38px, env(safe-area-inset-bottom));
+                box-sizing: border-box;
             }
             .initial-content {
-                position: absolute; bottom: 8vh; width: 90%; left: 5%; text-align: left; transform-origin: left center;
+                position: relative !important;
+                bottom: auto !important;
+                left: auto !important;
+                width: 90% !important;
+                margin: 0 auto 16px auto !important;
+                text-align: left;
+                transform: none !important;
+                opacity: 1 !important;
             }
-            .initial-content h1 { font-size: 2.45rem; line-height: 1.05; text-align: left; }
+            .initial-content h1 {
+                font-size: clamp(1.6rem, 5.2vw, 1.95rem) !important;
+                line-height: 1.15 !important;
+                text-align: left;
+                letter-spacing: -0.4px;
+                margin: 0;
+            }
+            .hero-title-line {
+                display: block !important;
+                white-space: nowrap !important;
+            }
             .secondary-content {
-                position: absolute; bottom: 8vh; width: 90%; left: 5%;
+                position: relative !important;
+                bottom: auto !important;
+                left: auto !important;
+                width: 90% !important;
+                margin: 0 auto !important;
             }
-            .secondary-inner { flex-direction: column; gap: 20px; align-items: flex-start; }
+            .secondary-inner { flex-direction: column; gap: 14px; align-items: flex-start; }
             .secondary-left { display: none !important; }
             .founder-img-placeholder { display: none !important; }
-            .hero-intro-wrapper { margin-bottom: 20px; }
-            .intro-text { font-size: 0.95rem; margin-bottom: 0; text-align: left; line-height: 1.55; }
-            .hero-cta-btn { padding: 4px 0; font-size: 0.78rem; letter-spacing: 2px; }
-            .hero-bottom-bar { display: none; } /* Clear screen clutter on load */
+            .hero-intro-wrapper { margin-bottom: 16px !important; }
+            .intro-text {
+                font-size: 0.92rem !important;
+                margin-bottom: 0 !important;
+                text-align: left;
+                line-height: 1.55 !important;
+                color: rgba(255, 255, 255, 0.9) !important;
+            }
+            .hero-text-phase1 {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .hero-cta-wrapper {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .hero-bottom-bar { display: none; }
 
-            /* Scrollytelling Bridge */
+            /* Scrollytelling Bridge on Mobile - Larger Watercolors & Zero Dead Space */
             .scrollytelling-wrapper, .scrollytelling-wrapper.scrolly-reverse {
-                display: block; position: relative;
+                display: block !important;
+                position: relative !important;
+                height: auto !important;
+                min-height: unset !important;
+                padding-bottom: 0 !important;
+                margin-bottom: 0 !important;
             }
             .canvas-column {
-                position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-                z-index: 10; pointer-events: none; padding: 0; overflow: hidden;
+                position: relative !important;
+                top: auto !important;
+                left: auto !important;
+                width: 100% !important;
+                height: 340px !important;
+                z-index: 10;
+                padding: 0;
+                overflow: hidden;
             }
             .canvas-sticky {
-                position: sticky; top: 0; height: 45vh; border: none; align-items: stretch; justify-content: center; background: linear-gradient(to bottom, #ffffff 85%, rgba(255,255,255,0)); display: flex;
+                position: relative !important;
+                top: auto !important;
+                height: 100% !important;
+                border: none;
+                align-items: center;
+                justify-content: center;
+                background: #ffffff;
+                display: flex;
             }
-            canvas { max-width: 90%; max-height: 90%; mix-blend-mode: normal; margin-top: 5vh; }
+            canvas {
+                width: 100% !important;
+                max-width: 100% !important;
+                mix-blend-mode: normal;
+                margin-top: 0 !important;
+                transform: scale(1.18) !important;
+            }
             .text-column {
-                position: relative; z-index: 5; width: 100%; padding: 45vh 5% 5vh; /* Prevents text colliding mathematically with top sticky container */
+                position: relative !important;
+                z-index: 5;
+                width: 100% !important;
+                padding: 20px 6% 35px !important;
+                box-sizing: border-box;
             }
             .step {
-                min-height: 70vh; justify-content: center; padding-bottom: 15vh; text-align: left;
+                height: auto !important;
+                min-height: auto !important;
+                position: relative !important;
+                top: auto !important;
+                justify-content: flex-start !important;
+                padding-top: 0 !important;
+                padding-bottom: 20px !important;
+                text-align: left;
+            }
+            #scroll-section-2 {
+                display: flex !important;
+                flex-direction: column !important;
+            }
+            #scroll-section-2 .canvas-column {
+                order: 1 !important;
+            }
+            #scroll-section-2 .text-column {
+                order: 2 !important;
             }
 
             .normal-section { padding: 60px 8%; text-align: left; }
-            .normal-section h2, .step h2 { font-size: 2.4rem; letter-spacing: -1px; }
-            .section-desc { font-size: 1.1rem; margin: 0 0 30px 0; }
+            .normal-section h2, .step h2 { font-size: 2.2rem; letter-spacing: -1px; }
+            .section-desc { font-size: 1.05rem; margin: 0 0 25px 0; }
             .stats-grid, .features-grid { grid-template-columns: 1fr; gap: 30px; }
-            .stat-item h4 { font-size: 3.5rem; letter-spacing: -2px; }
+            .stat-item h4 { font-size: 3.2rem; letter-spacing: -2px; }
 
-            /* Arc "Built on Principles" - Brutally Simplified for Mobile */
+            /* Arc "Built on Principles" - Simplified for Mobile */
             .arc-section { height: auto !important; min-height: 100vh; padding: 100px 0 80px; }
             .arc-snap-markers { display: none !important; }
             .arc-sticky { position: relative !important; height: auto !important; padding: 0 8%; overflow: visible; align-items: flex-start; justify-content: flex-start; }
             
-            .arc-title { position: relative; top: 0; left: 0; width: 100%; padding: 0; margin-bottom: 50px; font-size: 2.8rem; text-align: left; }
+            .arc-title { position: relative; top: 0; left: 0; width: 100%; padding: 0; margin-bottom: 40px; font-size: 2.6rem; text-align: left; }
             
             .arc-content-wrapper, .arc-circle-container { display: none !important; }
             
-            .arc-mobile-list { display: flex; flex-direction: column; gap: 40px; width: 100%; }
-            .arc-mobile-item { display: flex; gap: 20px; align-items: flex-start; }
-            .arc-mobile-num { flex: 0 0 36px; height: 36px; border-radius: 50%; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1rem; font-family: sans-serif; }
-            .arc-mobile-text h3 { margin: 0 0 10px 0; font-size: 1.6rem; color: #ffffff; font-family: 'Aperto', "Georgia", serif; font-weight: 400; letter-spacing: -0.5px; }
-            .arc-mobile-text p { margin: 0; font-size: 1rem; color: rgba(255,255,255,0.6); line-height: 1.5; font-family: sans-serif; }
+            .arc-mobile-list { display: flex; flex-direction: column; gap: 24px; width: 100%; }
+            .arc-mobile-item {
+                display: flex;
+                gap: 18px;
+                align-items: flex-start;
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 4px;
+                padding: 22px 18px;
+            }
+            .arc-mobile-num { flex: 0 0 34px; height: 34px; border-radius: 50%; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 0.95rem; font-family: sans-serif; }
+            .arc-mobile-text h3 { margin: 0 0 8px 0; font-size: 1.45rem; color: #ffffff; font-family: 'Aperto', "Georgia", serif; font-weight: 400; letter-spacing: -0.5px; }
+            .arc-mobile-text p { margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.7); line-height: 1.55; font-family: sans-serif; font-weight: 300; }
 
             /* Footer */
             .footer-top { flex-direction: column; gap: 40px; text-align: left; align-items: flex-start; }
@@ -1334,7 +1429,6 @@
                 <a href="investment-approach.html" class="drawer-link">Investment Approach</a>
                 <a href="our-people.html" class="drawer-link">Our People</a>
                 <a href="insights.html" class="drawer-link">Insights</a>
-                <a href="contact.html" class="drawer-link">Contact</a>
             </nav>
             <div class="drawer-actions">
                 <a href="aco-newsletter-subscription.html" class="drawer-action-btn">
@@ -1728,14 +1822,18 @@
             .home-cta-buttons {
                 flex-direction: column;
                 width: 100%;
-                gap: 22px;
+                gap: 18px;
             }
             .home-action-btn {
                 width: auto;
                 justify-content: center;
                 padding: 6px 0;
-                font-size: 0.82rem;
-                letter-spacing: 1.8px;
+                font-size: 0.72rem;
+                letter-spacing: 1.1px;
+                white-space: nowrap;
+            }
+            .home-cta-buttons .home-action-btn span:first-child {
+                white-space: nowrap;
             }
         }
     </style>
@@ -1791,17 +1889,30 @@
             margin-bottom: 70px;
         }
 
-                /* Always Visible Master Footer */
+        /* Scroll Loading Reveal Effect on Footer */
         .footer-col {
-            opacity: 1 !important;
-            transform: none !important;
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
         }
 
-        .alba-footer .footer-col-1,
-        .alba-footer .footer-col-2,
-        .alba-footer .footer-col-3 {
+        .alba-footer.footer-revealed .footer-col-1 {
             opacity: 1 !important;
-            transform: none !important;
+            transform: translateY(0) !important;
+            transition-delay: 0.08s;
+        }
+
+        .alba-footer.footer-revealed .footer-col-2 {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            transition-delay: 0.22s;
+        }
+
+        .alba-footer.footer-revealed .footer-col-3 {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            transition-delay: 0.36s;
         }
 
         .footer-bottom {
@@ -1809,8 +1920,15 @@
             width: 100%;
             border-top: none !important;
             padding-top: 0 !important;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.48s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.48s;
+            will-change: opacity, transform;
+        }
+
+        .alba-footer.footer-revealed .footer-bottom {
             opacity: 1 !important;
-            transform: none !important;
+            transform: translateY(0) !important;
         }
 
         .footer-brand-quote {
@@ -2270,16 +2388,47 @@
             progress = Math.max(0, Math.min(1, progress));
 
             const isMobile = window.innerWidth <= 900;
+            if (isMobile) {
+                // Mobile behavior: title, phase 1 intro text, and CTA are visible immediately on load
+                const mInitialOp = progress > 0.45 ? interpolate(progress, 0.45, 0.70, 1, 0) : 1;
+                if (heroInitial) {
+                    heroInitial.style.opacity = mInitialOp;
+                    heroInitial.style.transform = 'none';
+                }
+
+                if (phase1Text) {
+                    let p1Op = progress > 0.40 ? interpolate(progress, 0.40, 0.55, 1, 0) : 1;
+                    phase1Text.style.opacity = p1Op;
+                    phase1Text.style.transform = 'none';
+                    phase1Text.style.pointerEvents = (p1Op > 0.3) ? 'auto' : 'none';
+                }
+
+                if (phase2Text) {
+                    let p2Op = 0;
+                    if (progress > 0.50 && progress <= 0.82) {
+                        p2Op = interpolate(progress, 0.50, 0.62, 0, 1);
+                    } else if (progress > 0.82) {
+                        p2Op = interpolate(progress, 0.82, 0.95, 1, 0);
+                    }
+                    phase2Text.style.opacity = p2Op;
+                    phase2Text.style.transform = 'none';
+                    phase2Text.style.pointerEvents = (p2Op > 0.3) ? 'auto' : 'none';
+                }
+
+                if (heroCta) {
+                    let ctaOp = progress > 0.82 ? interpolate(progress, 0.82, 0.95, 1, 0) : 1;
+                    heroCta.style.opacity = ctaOp;
+                    heroCta.style.transform = 'none';
+                    heroCta.style.pointerEvents = (ctaOp > 0.1) ? 'auto' : 'none';
+                }
+                return;
+            }
             
-            // Execute the precise layout math pushing the h1 explicitly out of the way
-            const targetY = isMobile ? -5 : -32; 
+            // Desktop animation logic
+            const targetY = -32; 
             const initialY = interpolate(progress, 0, 0.35, 0, targetY); 
-            
-            // Exit crossfade for the massive title at the very end of the hero sequence
             const exitTitleOp = interpolate(progress, 0.82, 0.95, 1, 0);
-            
-            // Pure elegant vertical crossfade on mobile natively, Kenslow exit fade on desktop
-            const initialOp = isMobile ? interpolate(progress, 0, 0.20, 1, 0) : exitTitleOp; 
+            const initialOp = exitTitleOp; 
             
             if (heroInitial) {
                 heroInitial.style.transform = `translateY(${initialY}vh)`;
@@ -2855,18 +3004,27 @@
 
         // Smooth physics-damped animation loop (LERP)
         function updateCanvases() {
+            const isMobile = window.innerWidth <= 900;
+
             // Section 1: Our Approach (Jet d'Eau)
             if (sectionJet && ctxJet) {
                 const rect = sectionJet.getBoundingClientRect();
                 const isVisible = rect.bottom >= 0 && rect.top <= window.innerHeight;
                 if (isVisible) {
-                    const scrollable = rect.height - window.innerHeight;
-                    if (scrollable > 0) {
-                        // Watercolor starts painting as soon as the drawing enters the viewport
-                        const entryDistance = window.innerHeight;
-                        const totalTravel = entryDistance + (scrollable * 0.55);
-                        const rawP = (entryDistance - rect.top) / totalTravel;
+                    if (isMobile) {
+                        const c1 = document.getElementById('jet-deau-canvas');
+                        const cRect = c1 ? c1.getBoundingClientRect() : rect;
+                        const rawP = (window.innerHeight - cRect.top) / (window.innerHeight * 0.7);
                         targetJetProgress = Math.max(0, Math.min(1, rawP));
+                    } else {
+                        const scrollable = rect.height - window.innerHeight;
+                        if (scrollable > 0) {
+                            // Watercolor starts painting as soon as the drawing enters the viewport
+                            const entryDistance = window.innerHeight;
+                            const totalTravel = entryDistance + (scrollable * 0.55);
+                            const rawP = (entryDistance - rect.top) / totalTravel;
+                            targetJetProgress = Math.max(0, Math.min(1, rawP));
+                        }
                     }
                 }
 
@@ -2893,13 +3051,20 @@
                 const rect = sectionCath.getBoundingClientRect();
                 const isVisible = rect.bottom >= 0 && rect.top <= window.innerHeight;
                 if (isVisible) {
-                    const scrollable = rect.height - window.innerHeight;
-                    if (scrollable > 0) {
-                        // Watercolor starts painting as soon as the drawing enters the viewport
-                        const entryDistance = window.innerHeight;
-                        const totalTravel = entryDistance + (scrollable * 0.55);
-                        const rawP = (entryDistance - rect.top) / totalTravel;
+                    if (isMobile) {
+                        const c2 = document.getElementById('cathedral-canvas');
+                        const cRect = c2 ? c2.getBoundingClientRect() : rect;
+                        const rawP = (window.innerHeight - cRect.top) / (window.innerHeight * 0.7);
                         targetCathProgress = Math.max(0, Math.min(1, rawP));
+                    } else {
+                        const scrollable = rect.height - window.innerHeight;
+                        if (scrollable > 0) {
+                            // Watercolor starts painting as soon as the drawing enters the viewport
+                            const entryDistance = window.innerHeight;
+                            const totalTravel = entryDistance + (scrollable * 0.55);
+                            const rawP = (entryDistance - rect.top) / totalTravel;
+                            targetCathProgress = Math.max(0, Math.min(1, rawP));
+                        }
                     }
                 }
 

@@ -695,7 +695,7 @@
 
         .arc-title {
             position: absolute;
-            top: 10vh;
+            top: clamp(115px, 14vh, 150px);
             left: 10%;
             font-size: 4rem;
             /* Matched to .normal-section h2 perfectly */
@@ -714,7 +714,7 @@
 
         .arc-content-wrapper {
             position: absolute;
-            top: 35vh;
+            top: 47vh;
             left: 50%;
             text-align: center;
             z-index: 20;
@@ -747,7 +747,7 @@
 
         .arc-circle-container {
             position: absolute;
-            top: 28vh;
+            top: 37vh;
             left: 50%;
             width: 140vw;
             height: 140vw;
@@ -827,7 +827,7 @@
 
         .apex-line {
             width: 1px;
-            height: 12vh;
+            height: 8vh;
             background: linear-gradient(to bottom, var(--gold), transparent);
         }
 
@@ -1060,8 +1060,8 @@
                 left: 0;
                 width: 100%;
                 padding: 0;
-                margin-bottom: 50px;
-                font-size: 2.8rem;
+                margin-bottom: 35px;
+                font-size: 2.3rem;
                 text-align: left;
             }
 
@@ -1073,32 +1073,38 @@
             .arc-mobile-list {
                 display: flex;
                 flex-direction: column;
-                gap: 40px;
+                gap: 20px;
                 width: 100%;
             }
 
             .arc-mobile-item {
                 display: flex;
-                gap: 20px;
+                gap: 18px;
                 align-items: flex-start;
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 4px;
+                padding: 22px 18px;
+                transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
             }
 
             .arc-mobile-num {
-                flex: 0 0 36px;
-                height: 36px;
+                flex: 0 0 34px;
+                height: 34px;
                 border-radius: 50%;
                 border: 1px solid var(--gold);
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 color: var(--gold);
-                font-size: 1rem;
-                font-family: sans-serif;
+                font-size: 0.95rem;
+                font-family: 'Aperto', serif;
+                background: rgba(207, 168, 95, 0.08);
             }
 
             .arc-mobile-text h3 {
-                margin: 0 0 10px 0;
-                font-size: 1.6rem;
+                margin: 0 0 8px 0;
+                font-size: 1.45rem;
                 color: #ffffff;
                 font-family: 'Aperto', "Georgia", serif;
                 font-weight: 400;
@@ -1107,10 +1113,11 @@
 
             .arc-mobile-text p {
                 margin: 0;
-                font-size: 1rem;
-                color: rgba(255, 255, 255, 0.6);
-                line-height: 1.5;
-                font-family: sans-serif;
+                font-size: 0.95rem;
+                color: rgba(255, 255, 255, 0.75);
+                line-height: 1.6;
+                font-family: 'Inter', sans-serif;
+                font-weight: 300;
             }
 
             /* Footer mobile styles handled in master footer */
@@ -1631,7 +1638,6 @@
                 <a href="investment-approach.html" class="drawer-link">Investment Approach</a>
                 <a href="our-people.html" class="drawer-link">Our People</a>
                 <a href="insights.html" class="drawer-link">Insights</a>
-                <a href="contact.html" class="drawer-link">Contact</a>
             </nav>
             <div class="drawer-actions">
                 <a href="aco-newsletter-subscription.html" class="drawer-action-btn">
@@ -1697,9 +1703,10 @@
         .nav-links a::after { background-color: var(--accent) !important; }
 
         @media(max-width: 900px) {
-            .cc-hero { padding: 130px 30px 50px 30px; }
-            .cc-hero-left h1 { font-size: 2.5rem; }
+            .cc-hero { padding: 110px 24px 35px 24px; }
+            .cc-hero-left h1 { font-size: clamp(1.65rem, 5.2vw, 2.05rem) !important; line-height: 1.2 !important; letter-spacing: -0.5px; }
             .cc-hero-media { aspect-ratio: 16 / 9; height: auto; }
+            .story-lead-title { font-size: 2.2rem !important; position: static !important; }
         }
     </style>
 
@@ -1716,7 +1723,7 @@
     <div class="normal-section" id="story-timeline-section" style="padding: 8vh 10% 4vh 10%;">
         <div style="display: flex; flex-direction: row; gap: 80px; align-items: flex-start; flex-wrap: wrap;">
             <div style="flex: 1 1 30%; min-width: 300px;">
-                <h2 style="font-size: 3.5rem; position: sticky; top: 35vh; color: var(--accent); margin: 0;">Alba's<br>Story</h2>
+                <h2 class="story-lead-title" style="font-size: 3.5rem; position: sticky; top: 35vh; color: var(--accent); margin: 0;">Alba's<br>Story</h2>
             </div>
             
             <div class="timeline-container" style="flex: 2 1 60%; min-width: 300px;">
@@ -1781,17 +1788,17 @@
     </div>
 
     <!-- Our Mission Section -->
-    <div class="normal-section" id="mission-section" style="padding: 8vh 10% 6vh 10%; background: #ffffff;">
-        <div style="display: flex; gap: 80px; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; align-items: flex-start;">
+    <div class="normal-section" id="mission-section" style="padding: clamp(120px, 16vh, 180px) 10%; background: #ffffff;">
+        <div style="display: flex; gap: 90px; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; align-items: flex-start;">
             <div style="flex: 1 1 350px;">
                 <h2 class="fade-up" style="font-size: 3.8rem; font-family: 'Aperto', serif; font-weight: 300; line-height: 1.1; margin: 0; color: var(--accent); letter-spacing: -1px;">Our<br>Mission</h2>
                 <div class="fade-up delay-1" style="width: 40px; height: 1px; background: var(--gold); margin-top: 30px;"></div>
             </div>
             <div style="flex: 2 1 600px;">
-                <p class="fade-up delay-1" style="font-family: 'Aperto', serif; font-size: 2.1rem; color: var(--accent); line-height: 1.35; margin: 0 0 30px 0; font-weight: 300; font-style: normal; letter-spacing: -0.5px;">
+                <p class="fade-up delay-1" style="font-family: 'Aperto', serif; font-size: 2.15rem; color: var(--accent); line-height: 1.4; margin: 0 0 34px 0; font-weight: 300; font-style: normal; letter-spacing: -0.5px;">
                     Independent in judgment. Rigorous in research. Prudent with risk. Invested alongside our clients.
                 </p>
-                <p class="fade-up delay-2" style="font-family: 'Inter', sans-serif; font-size: 1.15rem; color: var(--text-secondary); line-height: 1.8; margin: 0; max-width: 800px; font-weight: 300;">
+                <p class="fade-up delay-2" style="font-family: 'Inter', sans-serif; font-size: 1.15rem; color: var(--text-secondary); line-height: 1.85; margin: 0; max-width: 800px; font-weight: 300;">
                     We build credit solutions around each investor’s needs, and back our judgment with our own capital. Skin in the game matters more than words.
                 </p>
             </div>
@@ -1817,37 +1824,37 @@
                 <p class="arc-active-desc" id="arc-desc">We foster a culture of transparency and honesty, building strong relationships with colleagues, clients and partners through open communication.</p>
             </div>
 
-            <!-- Simplified Mobile List Fallback -->
+            <!-- Simplified Mobile List Fallback with Staggered Fade-Up -->
             <div class="arc-mobile-list">
-                <div class="arc-mobile-item">
+                <div class="arc-mobile-item fade-up delay-1">
                     <div class="arc-mobile-num">1</div>
                     <div class="arc-mobile-text">
                         <h3>Trust</h3>
                         <p>We foster a culture of transparency and honesty, building strong relationships with colleagues, clients and partners through open communication.</p>
                     </div>
                 </div>
-                <div class="arc-mobile-item">
+                <div class="arc-mobile-item fade-up delay-2">
                     <div class="arc-mobile-num">2</div>
                     <div class="arc-mobile-text">
                         <h3>Excellence</h3>
                         <p>We strive for continuous improvement and set high standards in everything we do.</p>
                     </div>
                 </div>
-                <div class="arc-mobile-item">
+                <div class="arc-mobile-item fade-up delay-3">
                     <div class="arc-mobile-num">3</div>
                     <div class="arc-mobile-text">
                         <h3>Integrity</h3>
                         <p>We uphold high ethical standards, act fairly and honestly with all our stakeholders, and deliver on our commitments.</p>
                     </div>
                 </div>
-                <div class="arc-mobile-item">
+                <div class="arc-mobile-item fade-up delay-4">
                     <div class="arc-mobile-num">4</div>
                     <div class="arc-mobile-text">
                         <h3>Curiosity</h3>
                         <p>We embrace a growth mindset: seeking new knowledge, staying open to new ideas and challenging the status quo.</p>
                     </div>
                 </div>
-                <div class="arc-mobile-item">
+                <div class="arc-mobile-item fade-up delay-5">
                     <div class="arc-mobile-num">5</div>
                     <div class="arc-mobile-text">
                         <h3>Passion</h3>
@@ -1926,17 +1933,30 @@
             margin-bottom: 70px;
         }
 
-        /* Always Visible Footer Content */
+        /* Scroll Loading Reveal Effect on Footer */
         .footer-col {
-            opacity: 1 !important;
-            transform: none !important;
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
         }
 
-        .alba-footer .footer-col-1,
-        .alba-footer .footer-col-2,
-        .alba-footer .footer-col-3 {
+        .alba-footer.footer-revealed .footer-col-1 {
             opacity: 1 !important;
-            transform: none !important;
+            transform: translateY(0) !important;
+            transition-delay: 0.08s;
+        }
+
+        .alba-footer.footer-revealed .footer-col-2 {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            transition-delay: 0.22s;
+        }
+
+        .alba-footer.footer-revealed .footer-col-3 {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            transition-delay: 0.36s;
         }
 
         .footer-bottom {
@@ -1944,8 +1964,15 @@
             width: 100%;
             border-top: none !important;
             padding-top: 0 !important;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.48s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.48s;
+            will-change: opacity, transform;
+        }
+
+        .alba-footer.footer-revealed .footer-bottom {
             opacity: 1 !important;
-            transform: none !important;
+            transform: translateY(0) !important;
         }
 
         .footer-brand-quote {

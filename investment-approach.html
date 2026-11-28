@@ -1576,7 +1576,6 @@
                 <a href="investment-approach.html" class="drawer-link">Investment Approach</a>
                 <a href="our-people.html" class="drawer-link">Our People</a>
                 <a href="insights.html" class="drawer-link">Insights</a>
-                <a href="contact.html" class="drawer-link">Contact</a>
             </nav>
             <div class="drawer-actions">
                 <a href="aco-newsletter-subscription.html" class="drawer-action-btn">
@@ -1674,9 +1673,11 @@
         
 
         @media(max-width: 900px) {
-            .cc-hero { flex-direction: column; padding: 160px 30px 60px 30px; gap: 40px; }
-            .cc-hero-left h1 { font-size: 2.8rem; }
+            .cc-hero { flex-direction: column; padding: 110px 24px 35px 24px; gap: 24px; }
+            .cc-hero-left h1 { font-size: clamp(1.65rem, 5.2vw, 2.05rem) !important; line-height: 1.2 !important; letter-spacing: -0.5px; }
             .cc-hero-right { padding-top: 0; }
+            .specialist-title { font-size: 2.1rem !important; line-height: 1.18 !important; }
+            .specialist-subtitle { font-size: 1.25rem !important; line-height: 1.4 !important; margin-bottom: 20px !important; }
         }
     </style>
 
@@ -1697,11 +1698,11 @@
     <div class="normal-section" style="padding: 10vh 10% 12vh; background: #ffffff;">
         <div style="display: flex; gap: 80px; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; align-items: flex-start;">
             <div style="flex: 1 1 350px;">
-                <h2 class="fade-up" style="font-size: 4rem; font-family: 'Aperto', serif; font-weight: 300; line-height: 1.1; margin: 0; color: var(--accent); letter-spacing: -1px;">A Specialist Approach<br>to Global Credit</h2>
+                <h2 class="fade-up specialist-title" style="font-size: 3.8rem; font-family: 'Aperto', serif; font-weight: 300; line-height: 1.1; margin: 0; color: var(--accent); letter-spacing: -1px;">A Specialist Approach<br>to Global Credit</h2>
                 <div class="fade-up delay-1" style="width: 40px; height: 1px; background: var(--gold); margin-top: 30px;"></div>
             </div>
             <div style="flex: 2 1 600px;">
-                <h3 class="fade-up delay-1" style="font-family: 'Aperto', serif; font-size: 2rem; color: var(--text-main); line-height: 1.35; margin: 0 0 30px 0; font-weight: 300; letter-spacing: -0.5px;">
+                <h3 class="fade-up delay-1 specialist-subtitle" style="font-family: 'Aperto', serif; font-size: 1.9rem; color: var(--text-main); line-height: 1.35; margin: 0 0 30px 0; font-weight: 300; letter-spacing: -0.5px;">
                     We hold few positions, each studied in depth, each held with conviction.
                 </h3>
                 <p class="fade-up delay-2" style="font-family: 'Inter', sans-serif; font-size: 1.15rem; color: var(--text-secondary); line-height: 1.7; margin: 0; max-width: 800px;">
@@ -2356,17 +2357,30 @@
             margin-bottom: 70px;
         }
 
-                /* Always Visible Master Footer */
+                        /* Scroll Loading Reveal Effect on Footer */
         .footer-col {
-            opacity: 1 !important;
-            transform: none !important;
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
         }
 
-        .alba-footer .footer-col-1,
-        .alba-footer .footer-col-2,
-        .alba-footer .footer-col-3 {
+        .alba-footer.footer-revealed .footer-col-1 {
             opacity: 1 !important;
-            transform: none !important;
+            transform: translateY(0) !important;
+            transition-delay: 0.08s;
+        }
+
+        .alba-footer.footer-revealed .footer-col-2 {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            transition-delay: 0.22s;
+        }
+
+        .alba-footer.footer-revealed .footer-col-3 {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            transition-delay: 0.36s;
         }
 
         .footer-bottom {
@@ -2374,8 +2388,15 @@
             width: 100%;
             border-top: none !important;
             padding-top: 0 !important;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.48s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.48s;
+            will-change: opacity, transform;
+        }
+
+        .alba-footer.footer-revealed .footer-bottom {
             opacity: 1 !important;
-            transform: none !important;
+            transform: translateY(0) !important;
         }
 
         .footer-brand-quote {
