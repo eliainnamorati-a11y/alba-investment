@@ -452,6 +452,77 @@
                 padding-bottom: max(20px, env(safe-area-inset-bottom)) !important;
             }
         }
+
+        .form-hero-section {
+            background-color: var(--accent);
+            color: #ffffff;
+            padding-top: 155px;
+            padding-bottom: 50px;
+            padding-left: 6%;
+            padding-right: 6%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .form-hero-title {
+            font-family: 'Aperto', 'Georgia', serif;
+            font-size: clamp(2.3rem, 3.4vw, 3.3rem);
+            color: #ffffff;
+            margin: 0 0 12px 0;
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: -0.6px;
+            line-height: 1.15;
+        }
+        .form-hero-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(0.92rem, 1.8vw, 1.05rem);
+            color: rgba(255, 255, 255, 0.78);
+            margin: 0;
+            text-align: center;
+            max-width: 620px;
+            padding: 0 16px;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+        .form-card-title {
+            font-family: 'Aperto', serif;
+            font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+            color: var(--accent);
+            margin: 0 0 12px 0;
+            font-weight: 400;
+            line-height: 1.2;
+            letter-spacing: -0.4px;
+        }
+        @media(max-width: 900px) {
+            .form-hero-section {
+                padding-top: 110px !important;
+                padding-bottom: 35px !important;
+            }
+            .form-hero-title {
+                font-size: clamp(1.85rem, 6.2vw, 2.35rem) !important;
+                line-height: 1.18 !important;
+                letter-spacing: -0.5px !important;
+                margin-bottom: 8px !important;
+            }
+            .form-hero-subtitle {
+                font-size: 0.9rem !important;
+                line-height: 1.45 !important;
+                padding: 0 !important;
+            }
+            .content-container {
+                margin: 30px auto 60px !important;
+                padding: 0 16px !important;
+            }
+            .form-card {
+                padding: 32px 20px !important;
+            }
+            .form-card-title {
+                font-size: clamp(1.4rem, 4.6vw, 1.7rem) !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -500,10 +571,10 @@
     </div>
 
 
-    <div class="normal-section" style="min-height: 35vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding-top: 60px; padding-bottom: 50px; background-color: var(--accent); color: #fff;">
-        <h1 style="font-family: 'Aperto', 'Georgia', serif; font-size: 4rem; color: #fff; margin-bottom: 0.5rem; text-align: center; letter-spacing: -1px;">Investment Methodology</h1>
-        <p style="font-family: 'Inter', sans-serif; font-size: 1.05rem; color: rgba(255,255,255,0.8); margin: 0; text-align: center; max-width: 620px; padding: 0 20px; line-height: 1.5;">
-            Process & Risk Framework for Qualified Investors
+    <div class="normal-section form-hero-section">
+        <h1 class="form-hero-title">Investment Methodology</h1>
+        <p class="form-hero-subtitle">
+            Process &amp; Risk Framework for Qualified Investors
         </p>
     </div>
 
@@ -513,7 +584,7 @@
                 <div style="font-family: 'Inter', sans-serif; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); font-weight: 600; margin-bottom: 10px;">
                     Qualified Investors
                 </div>
-                <h2 style="font-family: 'Aperto', serif; font-size: 2.2rem; color: var(--accent); margin: 0 0 12px 0; font-weight: 400;">
+                <h2 class="form-card-title">
                     Request the Full Methodology
                 </h2>
                 <p style="font-family: 'Inter', sans-serif; font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin: 0;">
@@ -737,7 +808,8 @@
 
         .footer-copyright {
             color: rgba(255, 255, 255, 0.45);
-            font-size: 0.82rem;
+            font-size: clamp(0.68rem, 3.1vw, 0.82rem);
+            white-space: nowrap;
             margin: 0;
         }
 

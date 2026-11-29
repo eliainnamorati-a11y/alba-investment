@@ -1566,7 +1566,7 @@
     </div>
 
     <!-- Scrollytelling Section 1 (Image Left) -->
-    <div class="scrollytelling-wrapper scrolly-reverse" id="scroll-section-1" style="height: 210vh;">
+    <div class="scrollytelling-wrapper scrolly-reverse" id="scroll-section-1" style="height: 140vh;">
         <div class="canvas-column">
             <div class="canvas-sticky" style="display: flex; align-items: center; justify-content: center; background-color: #ffffff;">
                 <canvas id="jet-deau-canvas" width="1920" height="1080" style="width: 100%; height: auto; max-height: 90vh; object-fit: contain; border-radius: 4px; transform: scale(1.15); transform-origin: center;"></canvas>
@@ -1606,7 +1606,7 @@
     </div>
 
     <!-- Scrollytelling Section 2 (Image Right) -->
-    <div class="scrollytelling-wrapper" id="scroll-section-2" style="background-color: #ffffff; height: 210vh;">
+    <div class="scrollytelling-wrapper" id="scroll-section-2" style="background-color: #ffffff; height: 140vh;">
         <div class="text-column">
             <div class="step" style="position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 100px;">
                 <h2 class="fade-up">Our Flagship Strategy</h2>
@@ -2137,7 +2137,8 @@
 
         .footer-copyright {
             color: rgba(255, 255, 255, 0.45);
-            font-size: 0.82rem;
+            font-size: clamp(0.68rem, 3.1vw, 0.82rem);
+            white-space: nowrap;
             margin: 0;
         }
 
@@ -3079,19 +3080,19 @@
                     } else {
                         const scrollable = rect.height - window.innerHeight;
                         if (scrollable > 0) {
-                            // Watercolor starts painting as soon as the drawing enters the viewport
-                            const entryDistance = window.innerHeight;
-                            const totalTravel = entryDistance + (scrollable * 0.55);
+                            // Natural fluid travel: starts gracefully as section enters viewport, completes as sticky dwell ends
+                            const entryDistance = window.innerHeight * 0.55;
+                            const totalTravel = entryDistance + scrollable;
                             const rawP = (entryDistance - rect.top) / totalTravel;
                             targetJetProgress = Math.max(0, Math.min(1, rawP));
                         }
                     }
                 }
 
-                // Fluid momentum damping: 0.28 gives immediate snappy response with silky-smooth frame transitions
+                // Fluid momentum damping: 0.25 gives silky-smooth frame transitions and responsive physics
                 const diffJet = targetJetProgress - currentJetProgress;
                 if (Math.abs(diffJet) > 0.0005) {
-                    currentJetProgress += diffJet * 0.28;
+                    currentJetProgress += diffJet * 0.25;
                 } else {
                     currentJetProgress = targetJetProgress;
                 }
@@ -3119,9 +3120,9 @@
                     } else {
                         const scrollable = rect.height - window.innerHeight;
                         if (scrollable > 0) {
-                            // Watercolor starts painting as soon as the drawing enters the viewport
-                            const entryDistance = window.innerHeight;
-                            const totalTravel = entryDistance + (scrollable * 0.55);
+                            // Natural fluid travel: starts gracefully as section enters viewport, completes as sticky dwell ends
+                            const entryDistance = window.innerHeight * 0.55;
+                            const totalTravel = entryDistance + scrollable;
                             const rawP = (entryDistance - rect.top) / totalTravel;
                             targetCathProgress = Math.max(0, Math.min(1, rawP));
                         }
@@ -3130,7 +3131,7 @@
 
                 const diffCath = targetCathProgress - currentCathProgress;
                 if (Math.abs(diffCath) > 0.0005) {
-                    currentCathProgress += diffCath * 0.28;
+                    currentCathProgress += diffCath * 0.25;
                 } else {
                     currentCathProgress = targetCathProgress;
                 }

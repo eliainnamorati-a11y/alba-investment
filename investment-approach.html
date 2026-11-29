@@ -1505,43 +1505,6 @@
             }
         }
     </style>
-    <style id="investment-mobile-compass">
-        @media (max-width: 768px) {
-            .compass-sticky {
-                padding: 70px 5% 15px !important;
-                gap: 12px !important;
-                height: 100vh !important;
-                height: 100dvh !important;
-            }
-            .compass-side h2 {
-                font-size: 1.85rem !important;
-                margin-bottom: 6px !important;
-                line-height: 1.1 !important;
-            }
-            .compass-side > p:last-child {
-                display: none !important;
-            }
-            .compass-main-row {
-                gap: 12px !important;
-            }
-            .compass-container {
-                width: 170px !important;
-                height: 170px !important;
-                flex: 0 0 170px !important;
-            }
-            .compass-title {
-                font-size: 1.15rem !important;
-            }
-            .compass-step {
-                font-size: 0.72rem !important;
-                margin-bottom: 2px !important;
-            }
-            .compass-subitem {
-                font-size: 0.85rem !important;
-                padding: 4px 0 !important;
-            }
-        }
-    </style>
 </head>
 
 <body>
@@ -1606,11 +1569,11 @@
         .cc-hero-left { flex: 0 0 65%; }
         .cc-hero-left h1 {
             font-family: 'Aperto', serif;
-            font-size: clamp(2.1rem, 2.9vw, 3.3rem);
+            font-size: clamp(2.55rem, 3.5vw, 3.95rem);
             font-weight: 300;
             color: var(--accent);
             margin: 0;
-            line-height: 1.2;
+            line-height: 1.15;
             letter-spacing: -0.6px;
         }
         .cc-hero-right {
@@ -1676,15 +1639,26 @@
                 letter-spacing: -0.6px !important;
             }
             .cc-hero-right { padding-top: 0; }
-            .specialist-title, .approach-section-title, .compass-side h2 {
-                font-size: clamp(1.5rem, 5.0vw, 1.85rem) !important;
-                line-height: 1.15 !important;
-                letter-spacing: -0.5px !important;
+            .normal-section {
+                padding: 48px 6% 36px !important;
+            }
+            .normal-section > div {
+                gap: 24px !important;
+            }
+            .specialist-title, .approach-section-title, .sa-title {
+                font-size: clamp(1.45rem, 4.8vw, 1.7rem) !important;
+                line-height: 1.18 !important;
+                letter-spacing: -0.4px !important;
+                margin-bottom: 14px !important;
             }
             .specialist-subtitle, .approach-section-lead {
                 font-size: clamp(1.15rem, 3.8vw, 1.35rem) !important;
-                line-height: 1.4 !important;
+                line-height: 1.35 !important;
                 margin-bottom: 16px !important;
+            }
+            .normal-section p.section-desc {
+                font-size: 0.95rem !important;
+                line-height: 1.6 !important;
             }
         }
     </style>
@@ -2098,32 +2072,84 @@
 
         @media (max-width: 1024px) {
             .compass-sticky {
-                flex-direction: column;
-                justify-content: flex-start;
-                padding: 120px 6% 40px;
-                height: auto;
-                min-height: 100vh;
-                gap: 30px;
+                position: sticky !important;
+                top: 0 !important;
+                height: 100vh !important;
+                height: 100dvh !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: center !important;
+                align-items: center !important;
+                padding: 70px 6% 20px !important;
+                box-sizing: border-box !important;
+                gap: 12px !important;
+                overflow: hidden !important;
             }
             .compass-side {
-                width: 100%;
-                max-width: 100%;
-                text-align: left;
+                flex: none !important;
+                width: 100% !important;
+                max-width: 480px !important;
+                text-align: left !important;
+                margin: 0 auto !important;
             }
-            .compass-side h2 { font-size: 2.8rem; margin-bottom: 12px; }
+            .compass-side p:first-child {
+                font-size: 0.72rem !important;
+                letter-spacing: 2px !important;
+                margin-bottom: 4px !important;
+            }
+            .compass-side h2 {
+                font-size: clamp(1.45rem, 4.8vw, 1.7rem) !important;
+                line-height: 1.15 !important;
+                letter-spacing: -0.4px !important;
+                margin: 0 0 6px 0 !important;
+            }
+            .compass-side h2 br {
+                display: none !important;
+            }
+            .compass-side > p:last-child {
+                font-size: 0.88rem !important;
+                line-height: 1.4 !important;
+                color: rgba(255,255,255,0.7) !important;
+                margin: 0 0 4px 0 !important;
+                display: block !important;
+            }
             .compass-main-row {
-                flex-direction: column;
-                gap: 30px;
-                width: 100%;
+                flex-direction: column !important;
+                align-items: center !important;
+                gap: 12px !important;
+                width: 100% !important;
+                max-width: 480px !important;
+                flex: none !important;
+                margin: 0 auto !important;
             }
             .compass-container {
-                width: 260px;
-                height: 260px;
+                width: 165px !important;
+                height: 165px !important;
+                flex: 0 0 165px !important;
+                margin: 0 auto !important;
             }
-            .compass-title { font-size: 1.5rem; }
+            .compass-title {
+                font-size: 1.12rem !important;
+            }
+            .compass-step {
+                font-size: 0.7rem !important;
+                margin-bottom: 2px !important;
+            }
             .compass-subitems-wrap {
-                width: 100%;
-                max-width: 100%;
+                width: 100% !important;
+                max-width: 380px !important;
+                margin: 0 auto !important;
+                gap: 2px !important;
+            }
+            .opp-card {
+                padding: 9px 4px !important;
+            }
+            .opp-card-name {
+                font-size: 0.9rem !important;
+            }
+            .opp-card-icon svg {
+                width: 17px !important;
+                height: 17px !important;
             }
         }
     </style>
@@ -2132,7 +2158,7 @@
         <div class="compass-sticky">
             <div class="compass-side">
                 <p style="font-family: 'Inter', sans-serif; font-size: 0.9rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 15px;">Credit Opportunities</p>
-                <h2>Generating<br>Alpha</h2>
+                <h2>Generating <br>Alpha</h2>
                 <p>We don't wait for the market to move. We look for the events that reprice a single credit:</p>
             </div>
             
@@ -2574,7 +2600,8 @@
 
         .footer-copyright {
             color: rgba(255, 255, 255, 0.45);
-            font-size: 0.82rem;
+            font-size: clamp(0.68rem, 3.1vw, 0.82rem);
+            white-space: nowrap;
             margin: 0;
         }
 
