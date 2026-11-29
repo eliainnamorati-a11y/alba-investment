@@ -1783,13 +1783,20 @@
         }
         @media (max-width: 900px) {
             .scroll-approach-section { padding: 45px 6% 35px 6% !important; }
-            .sa-container { flex-direction: column !important; gap: 24px !important; }
-            .sa-sticky { position: static !important; }
+            .sa-container { flex-direction: column !important; gap: 28px !important; }
+            .sa-sticky {
+                position: static !important;
+                flex: none !important;
+                width: 100% !important;
+            }
+            .sa-sticky div {
+                margin-top: 18px !important;
+            }
             .sa-title {
                 font-size: clamp(1.5rem, 5.0vw, 1.85rem) !important;
                 line-height: 1.15 !important;
                 letter-spacing: -0.5px !important;
-                margin-bottom: 16px !important;
+                margin-bottom: 0 !important;
             }
             .sa-list { gap: 28px !important; padding: 0 !important; }
             .sa-item { gap: 16px !important; }
