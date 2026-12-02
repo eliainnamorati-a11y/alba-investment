@@ -1797,7 +1797,165 @@
         </div>
     </div>
 
-    <!-- Newsletter Section -->
+    <!-- The Alba Edge Section -->
+    <style>
+        .alba-edge-section {
+            background-color: #ffffff;
+            color: var(--text-main);
+            padding: 110px 10%;
+            position: relative;
+            z-index: 10;
+        }
+        .edge-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 80px;
+            align-items: flex-start;
+        }
+        .edge-sticky {
+            flex: 1 1 320px;
+            position: sticky;
+            top: 120px;
+        }
+        .edge-eyebrow {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+            margin: 0 0 18px 0;
+        }
+        .edge-title {
+            font-size: clamp(2.1rem, 2.9vw, 3.3rem);
+            font-weight: 300;
+            margin: 0;
+            letter-spacing: -0.6px;
+            font-family: 'Aperto', serif;
+            line-height: 1.15;
+            color: var(--accent);
+        }
+        .edge-rule {
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+            margin-top: 24px;
+        }
+        .edge-grid {
+            flex: 2 1 640px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px 52px;
+        }
+        .edge-card {
+            border-top: 1px solid rgba(30, 54, 45, 0.16);
+            padding-top: 26px;
+            transition: border-color 0.35s ease;
+        }
+        .edge-card:hover {
+            border-top-color: var(--gold);
+        }
+        .edge-card-title {
+            margin: 0 0 14px 0;
+            font-family: 'Aperto', serif;
+            font-size: 1.75rem;
+            font-weight: 300;
+            line-height: 1.25;
+            letter-spacing: -0.4px;
+            color: var(--accent);
+        }
+        .edge-card-desc {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            line-height: 1.72;
+            margin: 0;
+            font-weight: 300;
+        }
+        @media (max-width: 900px) {
+            .alba-edge-section {
+                padding: 50px 6% 45px 6% !important;
+            }
+            .edge-container {
+                flex-direction: column !important;
+                gap: 32px !important;
+            }
+            .edge-sticky {
+                position: static !important;
+                flex: none !important;
+                width: 100% !important;
+            }
+            .edge-title {
+                font-size: clamp(1.5rem, 5.0vw, 1.85rem) !important;
+                line-height: 1.15 !important;
+                letter-spacing: -0.5px !important;
+            }
+            .edge-title br {
+                display: none !important;
+            }
+            .edge-rule {
+                margin-top: 18px !important;
+            }
+            .edge-grid {
+                grid-template-columns: 1fr !important;
+                gap: 28px !important;
+                flex: none !important;
+                width: 100% !important;
+            }
+            .edge-card {
+                padding-top: 20px !important;
+            }
+            .edge-card-title {
+                font-size: clamp(1.25rem, 4.2vw, 1.45rem) !important;
+                margin-bottom: 8px !important;
+            }
+            .edge-card-desc {
+                font-size: 0.94rem !important;
+                line-height: 1.65 !important;
+            }
+        }
+    </style>
+
+    <section class="alba-edge-section" id="alba-edge-section">
+        <div class="edge-container">
+            <div class="edge-sticky fade-up">
+                <p class="edge-eyebrow">Differentiation</p>
+                <h2 class="edge-title">The Alba<br>Edge</h2>
+                <div class="edge-rule"></div>
+            </div>
+
+            <div class="edge-grid">
+                <div class="edge-card fade-up">
+                    <h3 class="edge-card-title">People</h3>
+                    <p class="edge-card-desc">
+                        Our team members differ in profile, nationality and generation, spanning portfolio management, proprietary trading, quantitative research and risk management. Their skill sets are complementary; what unites them is the same capacity for hard work. Varied backgrounds, a shared core: sharper judgment and more innovative solutions, not just more opinions.
+                    </p>
+                </div>
+
+                <div class="edge-card fade-up delay-1">
+                    <h3 class="edge-card-title">Credentials</h3>
+                    <p class="edge-card-desc">
+                        Alba's founders have a long history of managing fixed income and credit portfolios, and together they developed a disciplined, differentiated approach to portfolio construction. That approach has proven resilient in both supportive and challenging economic environments. Each partner is a CFA charterholder.
+                    </p>
+                </div>
+
+                <div class="edge-card fade-up">
+                    <h3 class="edge-card-title">Deep Research</h3>
+                    <p class="edge-card-desc">
+                        We are as passionate about developing our own research as we are about learning from the insights of others. By combining data, technology and deep-rooted experience in financial markets, we seek to uncover opportunities that others often overlook. That research feeds a portfolio built on Diversified Concentration: high-conviction positions, mindfully diversified for risk.
+                    </p>
+                </div>
+
+                <div class="edge-card fade-up delay-1">
+                    <h3 class="edge-card-title">Agility</h3>
+                    <p class="edge-card-desc">
+                        Alba positions itself as a high-quality boutique in the investment landscape. Its niche, size-constrained strategies foster agility and adaptability. Built from the start without legacy systems, the firm combines best-in-class external software with proprietary tools, which keeps it leaner than more established competitors.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
 
 <!-- Master Footer -->
     <style>
