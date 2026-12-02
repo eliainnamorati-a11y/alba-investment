@@ -6,7 +6,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=block" rel="stylesheet">
-    <link rel="preload" href="compressed.mp4" as="video" type="video/mp4">
+    <link rel="preload" href="assets/video/hero-background.mp4" as="video" type="video/mp4">
     <title>Stefano Tittarelli, CFA | Chief Executive Officer | Alba Investment Partners</title>
     <meta name="description" content="Biography and background of Stefano Tittarelli, CFA, Chief Executive Officer at Alba Investment Partners SA.">
     <meta name="keywords" content="Stefano Tittarelli, CFA, Chief Executive Officer, Alba Investment Partners">
@@ -69,7 +69,7 @@
 
         @font-face {
             font-family: 'Aperto';
-            src: url('LinotypeAperto-Roman.ttf') format('truetype');
+            src: url('assets/fonts/LinotypeAperto-Roman.ttf') format('truetype');
             font-weight: normal;
             font-style: normal;
             font-display: block;
@@ -287,7 +287,7 @@
         .founder-img-placeholder {
             width: 100%;
             height: 200px;
-            background: url('team-sketch.webp') center/cover;
+            background: url('assets/images/team-sketch.webp') center/cover;
             border-radius: 4px;
         }
 
@@ -1300,7 +1300,7 @@
     
     <div class="bio-container">
         <div class="bio-banner">
-            <img src="virtual-background-mountains.webp" alt="Alba Investment Partners Mountains">
+            <img src="assets/images/mountains-banner.webp" alt="Alba Investment Partners Mountains">
         </div>
         <div class="bio-content-col">
             <a href="our-people.html" class="bio-back">
@@ -1679,339 +1679,6 @@
 
 
     <script>
-        const bridgeFrameCount = 192;
-        const lighthouseFrameCount = 192;
-        const currentBridgeFrame = index => `new%20bridge/${index.toString().padStart(5, '0')}.png`;
-        const currentLighthouseFrame = index => `lighthouse/${index.toString().padStart(5, '0')}.png`;
-
-        const bridgeImages = [];
-        const lighthouseImages = [];
-
-        // Setup both canvases
-        const canvas1 = document.getElementById('bridge-canvas-1');
-        const ctx1 = canvas1.getContext('2d');
-        const scroll1 = document.getElementById('scroll-section-1');
-
-        const canvas2 = document.getElementById('bridge-canvas-2');
-        const ctx2 = canvas2.getContext('2d');
-        const scroll2 = document.getElementById('scroll-section-2');
-
-        // Load Bridge First Image
-        const firstBridge = new Image();
-        firstBridge.src = currentBridgeFrame(1);
-        firstBridge.onload = () => {
-            canvas1.width = firstBridge.naturalWidth;
-            canvas1.height = firstBridge.naturalHeight;
-            ctx1.drawImage(firstBridge, 0, 0);
-        };
-        bridgeImages[1] = firstBridge;
-
-        // Load Lighthouse First Image
-        const firstLighthouse = new Image();
-        firstLighthouse.src = currentLighthouseFrame(1);
-        firstLighthouse.onload = () => {
-            canvas2.width = firstLighthouse.naturalWidth;
-            canvas2.height = firstLighthouse.naturalHeight;
-            ctx2.drawImage(firstLighthouse, 0, 0);
-        };
-        lighthouseImages[1] = firstLighthouse;
-
-        // Preload rest of images
-        for (let i = 2; i <= bridgeFrameCount; i++) {
-            const img = new Image();
-            img.src = currentBridgeFrame(i);
-            bridgeImages[i] = img;
-        }
-        for (let i = 2; i <= lighthouseFrameCount; i++) {
-            const img = new Image();
-            img.src = currentLighthouseFrame(i);
-            lighthouseImages[i] = img;
-        }
-
-        function handleCanvasScroll(scrollElem, canvasElem, ctx, imgArray, fCount) {
-            if (!scrollElem || !canvasElem || !ctx) return;
-            if (window.innerWidth <= 900) return; // Disabled on mobile to favor auto-playing GIF mode
-            const sectionTop = scrollElem.offsetTop;
-            const scrollableDistance = scrollElem.scrollHeight - window.innerHeight;
-            let fraction = (window.scrollY - sectionTop) / scrollableDistance;
-            fraction = Math.max(0, Math.min(1, fraction));
-            const frameIndex = Math.min(fCount, Math.max(1, Math.ceil(fraction * fCount)));
-            
-            requestAnimationFrame(() => {
-                if (imgArray[frameIndex] && imgArray[frameIndex].complete) {
-                    ctx.clearRect(0, 0, canvasElem.width, canvasElem.height);
-                    ctx.drawImage(imgArray[frameIndex], 0, 0);
-                }
-            });
-        }
-
-        function playAsGifOnMobile(canvasElem, ctx, imgArray, fCount) {
-            let currentFrame = 1;
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting && window.innerWidth <= 900) {
-                        // Automatically play sequence once like a non-looping GIF
-                        const interval = setInterval(() => {
-                            if (currentFrame > fCount) {
-                                clearInterval(interval);
-                                return;
-                            }
-                            if (imgArray[currentFrame] && imgArray[currentFrame].complete) {
-                                ctx.clearRect(0, 0, canvasElem.width, canvasElem.height);
-                                ctx.drawImage(imgArray[currentFrame], 0, 0);
-                                currentFrame += 2; // Faster sequential playback for mobile
-                            }
-                        }, 50); // ~20fps + skipping frames feels like 40fps snappy loader
-                        observer.unobserve(canvasElem); 
-                    }
-                });
-            }, { threshold: 0.25 });
-            observer.observe(canvasElem);
-        }
-
-        playAsGifOnMobile(canvas1, ctx1, bridgeImages, bridgeFrameCount);
-        playAsGifOnMobile(canvas2, ctx2, lighthouseImages, lighthouseFrameCount);
-
-
-        window.addEventListener('scroll', () => {
-            handleCanvasScroll(scroll1, canvas1, ctx1, bridgeImages, bridgeFrameCount);
-            handleCanvasScroll(scroll2, canvas2, ctx2, lighthouseImages, lighthouseFrameCount);
-        });
-
-        // Hero animation logic
-        const heroSection = document.getElementById('hero-section');
-        const heroInitial = document.getElementById('hero-initial');
-        
-        const animatedElements = [
-            document.querySelector('.founder-img-placeholder'),
-            document.querySelector('.intro-text'),
-            ...document.querySelectorAll('.hero-stat')
-        ];
-
-        function interpolate(progress, start, end, startVal, endVal) {
-            if (progress <= start) return startVal;
-            if (progress >= end) return endVal;
-            return startVal + ((progress - start) / (end - start)) * (endVal - startVal);
-        }
-
-        window.addEventListener('scroll', () => {
-            
-            const heroRect = heroSection.getBoundingClientRect();
-            const scrollDistance = heroSection.offsetHeight - window.innerHeight;
-            let progress = -heroRect.top / Math.max(1, scrollDistance);
-            progress = Math.max(0, Math.min(1, progress));
-
-            const isMobile = window.innerWidth <= 900;
-            
-            // Execute the precise layout math pushing the h1 explicitly out of the way
-            const targetY = isMobile ? -5 : -32; 
-            const initialY = interpolate(progress, 0, 0.4, 0, targetY); 
-            
-            // Exit crossfade for the massive title at the very end of the hero sequence (0.7 to 0.95)
-            const exitTitleOp = interpolate(progress, 0.7, 0.95, 1, 0);
-            
-            // Pure elegant vertical crossfade on mobile natively, Kenslow exit fade on desktop
-            const initialOp = isMobile ? interpolate(progress, 0, 0.25, 1, 0) : exitTitleOp; 
-            
-            heroInitial.style.transform = `translateY(${initialY}vh)`;
-            heroInitial.style.opacity = initialOp;
-
-            // Animate secondary elements progressively + Kenslow exit styling
-            animatedElements.forEach((el, index) => {
-                if (!el) return;
-                const startP = 0.15 + (index * 0.12); 
-                const endP = startP + 0.25;
-                
-                let elemOpacity = interpolate(progress, startP, endP, 0, 1);
-                const elemY = interpolate(progress, startP, endP, 40, 0);
-                let elemScale = 1;
-                
-                // Apply the Kenslow-style unified exit mechanism
-                if (progress > 0.7) {
-                    elemOpacity = interpolate(progress, 0.7, 0.95, 1, 0); // Text washes out smoothly
-                    
-                    // Specifically target the founder image to actively shrink natively
-                    if (el.classList.contains('founder-img-placeholder')) {
-                        elemScale = interpolate(progress, 0.7, 0.95, 1, 0.85); 
-                    }
-                }
-                
-                el.style.opacity = elemOpacity;
-                el.style.transform = `translateY(${elemY}px) scale(${elemScale})`;
-            });
-
-            // Update the scroll progress bar
-            const heroProgressFill = document.getElementById('hero-progress');
-            if (heroProgressFill) {
-                heroProgressFill.style.width = `${progress * 100}%`;
-            }
-        });
-
-        // Setup Mission text scrub
-        const missionTextElem = document.getElementById('mission-text');
-        if (missionTextElem) {
-            const words = missionTextElem.innerText.split(' ');
-            missionTextElem.innerHTML = '';
-            words.forEach(word => {
-                const span = document.createElement('span');
-                span.className = 'mission-word';
-                span.innerText = word + ' ';
-                missionTextElem.appendChild(span);
-            });
-        }
-
-        window.addEventListener('scroll', () => {
-            const missionSection = document.getElementById('mission-scroll-section');
-            if (missionSection && missionTextElem) {
-                const rect = missionSection.getBoundingClientRect();
-                const scrollable = missionSection.offsetHeight - window.innerHeight;
-                let progress = -rect.top / Math.max(1, scrollable);
-                
-                // Add a small buffer so it starts filling after 10% scroll and fully fills by 90%
-                let fillProgress = (progress - 0.1) / 0.8;
-                fillProgress = Math.max(0, Math.min(1, fillProgress));
-                
-                const spans = missionTextElem.querySelectorAll('.mission-word');
-                const revealCount = Math.floor(fillProgress * spans.length);
-                
-                spans.forEach((span, i) => {
-                    if (i < revealCount) {
-                        span.classList.add('active');
-                    } else {
-                        span.classList.remove('active');
-                    }
-                });
-
-                // Apply graceful upwards scroll to text as section is scrubbed
-                const clampedProgress = Math.max(0, Math.min(1, progress));
-                if (window.innerWidth > 900) {
-                    const textY = 100 - (200 * clampedProgress); // Moves from 100px to -100px
-                    missionTextElem.style.transform = `translateY(${textY}px)`;
-                } else {
-                    missionTextElem.style.transform = 'none'; // Prevent text overlapping the H2 label on mobile viewports
-                }
-            }
-        });
-
-        // Built on Principles - Arc Section Logic
-        const arcSection = document.getElementById('arc-section');
-        const arcCircle = document.getElementById('arc-circle');
-        const arcWord = document.getElementById('arc-word');
-        const arcDesc = document.getElementById('arc-desc');
-        const arcSpokes = document.querySelectorAll('.arc-spoke');
-        
-        const arcData = [
-            { title: "Analytical Rigour", desc: "We believe deep due diligence is the cornerstone of sustainable credit performance." },
-            { title: "Independence", desc: "Long-term relationships built on reliability and complete objectivity." },
-            { title: "Alignment", desc: "Founder capital is continually invested securely alongside yours." },
-            { title: "Long-Term Focus", desc: "Tailored market strategies designed to perform steadily through entire cycles." }
-        ];
-
-        // Initialize values
-        if (arcSpokes.length > 0) {
-            arcSpokes.forEach(spoke => {
-                const angle = parseFloat(spoke.getAttribute('data-angle'));
-                spoke.style.transform = `rotate(${angle}deg)`;
-            });
-            const firstNode = arcSpokes[0].querySelector('.arc-node');
-            if (firstNode) {
-                firstNode.style.borderColor = 'var(--gold)';
-                firstNode.style.color = 'var(--gold)';
-            }
-        }
-
-        window.addEventListener('scroll', () => {
-            if (arcSection && arcCircle) {
-                const rect = arcSection.getBoundingClientRect();
-                
-                // 1. Dynamic scrub expansion when scrolling INTO the section
-                const containerElem = document.querySelector('.arc-circle-container');
-                const contentElem = document.querySelector('.arc-content-wrapper');
-                
-                if (rect.top > 0 && rect.top <= window.innerHeight) {
-                    let entryProgress = 1 - (rect.top / window.innerHeight);
-                    entryProgress = Math.max(0, Math.min(1, entryProgress));
-                    
-                    const circleScale = 0.5 + (0.5 * entryProgress);
-                    if (containerElem) {
-                        containerElem.style.transform = `translateX(-50%) scale(${circleScale})`;
-                        containerElem.style.opacity = entryProgress;
-                    }
-                    
-                    const contentScale = 0.8 + (0.2 * entryProgress);
-                    if (contentElem) {
-                        contentElem.style.transform = `translateX(-50%) scale(${contentScale})`;
-                        contentElem.style.opacity = entryProgress;
-                    }
-                } else if (rect.top <= 0) {
-                    // Fully visible
-                    if (containerElem) {
-                        containerElem.style.transform = `translateX(-50%) scale(1)`;
-                        containerElem.style.opacity = 1;
-                    }
-                    if (contentElem) {
-                        contentElem.style.transform = `translateX(-50%) scale(1)`;
-                        contentElem.style.opacity = 1;
-                    }
-                }
-                
-                // 2. Wheel rotation logic
-                const scrollDistance = arcSection.offsetHeight - window.innerHeight;
-                let progress = -rect.top / Math.max(1, scrollDistance);
-                progress = Math.max(0, Math.min(1, progress));
-                
-                // Determine active index based on scroll position safely snapped explicitly to 0, 1, 2, 3
-                let activeIndex = Math.floor(progress * 3.99); 
-                
-                // Directly snap only to exact milestone node angles (1, 2, 3, 4)
-                const targetAngles = [45, 15, -15, -45];
-                const arcRotation = targetAngles[activeIndex];
-                
-                // Since the wheel element has `transition`, it spins smoothly to snap exactly into place natively
-                arcCircle.style.transform = `rotate(${arcRotation}deg)`;
-                
-                // Counter-rotate the inner digits safely
-                arcSpokes.forEach(spoke => {
-                    const angle = parseFloat(spoke.getAttribute('data-angle'));
-                    const inner = spoke.querySelector('.arc-node-inner');
-                    const totalAngle = angle + arcRotation;
-                    if (inner) {
-                        inner.style.transform = `rotate(${-totalAngle}deg)`;
-                    }
-                });
-
-                // Update Text Content natively using existing activeIndex
-                
-                if (arcWord.dataset.current !== activeIndex.toString()) {
-                    arcWord.style.opacity = '0';
-                    arcDesc.style.opacity = '0';
-                    
-                    setTimeout(() => {
-                        arcWord.innerText = arcData[activeIndex].title;
-                        arcDesc.innerText = arcData[activeIndex].desc;
-                        arcWord.style.opacity = '1';
-                        arcDesc.style.opacity = '1';
-                    }, 200);
-                    
-                    arcWord.dataset.current = activeIndex;
-
-                    // Highlight the active node's border
-                    arcSpokes.forEach((spoke, idx) => {
-                        const node = spoke.querySelector('.arc-node');
-                        if (node) {
-                            if (idx === activeIndex) {
-                                node.style.borderColor = 'var(--gold)';
-                                node.style.color = 'var(--gold)';
-                            } else {
-                                node.style.borderColor = 'rgba(255,255,255,0.2)';
-                                node.style.color = 'rgba(255,255,255,0.8)';
-                            }
-                        }
-                    });
-                }
-            }
-        });
-
         // Intersection Observer for fade-up animations
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
