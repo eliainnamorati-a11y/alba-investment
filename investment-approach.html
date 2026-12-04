@@ -1886,7 +1886,7 @@
 
 
     <!-- Where Alpha Comes From Section -->
-    <div class="normal-section fade-up delay-1" style="padding: 15vh 10%; background: #ffffff;">
+    <div class="normal-section fade-up delay-1" style="padding: clamp(72px, 10vh, 110px) 10% clamp(56px, 7vh, 84px); background: #ffffff;">
         <div style="display: flex; gap: 80px; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; align-items: flex-start;">
             <div style="flex: 1 1 350px;">
                 <h2 class="approach-section-title" style="font-size: clamp(2.1rem, 2.9vw, 3.3rem); font-family: 'Aperto', serif; font-weight: 300; line-height: 1.15; margin: 0; color: var(--accent); letter-spacing: -0.6px;">Where Alpha<br>Comes From</h2>
@@ -1913,13 +1913,13 @@
         }
         .compass-sticky {
             position: sticky;
-            top: 0;
-            height: 100vh;
+            top: 80px;
+            height: clamp(460px, 60vh, 540px);
             display: grid;
             grid-template-columns: 1fr auto 1fr;
             align-items: center;
             gap: clamp(36px, 4.5vw, 84px);
-            padding: 80px clamp(40px, 6%, 100px) 0;
+            padding: 36px clamp(40px, 6%, 100px);
             max-width: 1520px;
             margin: 0 auto;
             overflow: hidden;
@@ -2097,17 +2097,17 @@
         @media (max-width: 1024px) {
             .compass-sticky {
                 position: sticky !important;
-                top: 0 !important;
-                height: 100vh !important;
-                height: 100dvh !important;
+                top: 70px !important;
+                height: auto !important;
+                min-height: 0 !important;
                 display: flex !important;
                 flex-direction: column !important;
-                justify-content: center !important;
+                justify-content: flex-start !important;
                 align-items: center !important;
-                padding: 70px 6% 20px !important;
+                padding: 36px 6% 36px !important;
                 max-width: none !important;
                 box-sizing: border-box !important;
-                gap: 12px !important;
+                gap: 14px !important;
                 overflow: hidden !important;
             }
             .compass-side {
@@ -2341,8 +2341,11 @@
 
             function getScrollProgress() {
                 const rect = compassSection.getBoundingClientRect();
-                const scrollDistance = compassSection.offsetHeight - window.innerHeight;
-                const raw = -rect.top / Math.max(1, scrollDistance);
+                const stickyEl = compassSection.querySelector('.compass-sticky');
+                const stickyTop = stickyEl ? (parseFloat(getComputedStyle(stickyEl).top) || 0) : 0;
+                const stickyHeight = stickyEl ? stickyEl.offsetHeight : window.innerHeight;
+                const scrollDistance = Math.max(1, compassSection.offsetHeight - stickyHeight);
+                const raw = (stickyTop - rect.top) / scrollDistance;
                 return Math.max(0, Math.min(1, raw));
             }
 

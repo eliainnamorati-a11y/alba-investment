@@ -691,11 +691,32 @@
             gap: 50px;
             padding-top: 10px;
             padding-bottom: 20px;
+            position: relative;
+        }
+        .va-scroll-track {
+            position: absolute;
+            left: 0;
+            top: 10px;
+            bottom: 20px;
+            width: 2px;
+            background: rgba(255, 255, 255, 0.14);
+            pointer-events: none;
+        }
+        .va-scroll-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: var(--gold);
+            box-shadow: 0 0 10px rgba(207, 168, 95, 0.35);
+            will-change: height;
         }
         .va-item {
             display: flex;
             gap: 28px;
             align-items: flex-start;
+            position: relative;
         }
         .va-num {
             font-family: 'Inter', sans-serif;
@@ -708,12 +729,12 @@
             width: 32px;
         }
         .va-text-wrapper {
-            border-left: 1px solid rgba(255, 255, 255, 0.15);
+            border-left: 2px solid transparent;
             padding-left: 32px;
             transition: border-color 0.35s ease;
         }
         .va-item:hover .va-text-wrapper {
-            border-left-color: var(--gold);
+            border-left-color: rgba(207, 168, 95, 0.7);
         }
         .va-text {
             margin: 0 0 12px 0;
@@ -722,16 +743,25 @@
             font-weight: 300;
             line-height: 1.25;
             letter-spacing: -0.4px;
+            color: rgba(255, 255, 255, 0.72);
+            transition: color 0.35s ease;
+        }
+        .va-item.va-active .va-text,
+        .va-item:hover .va-text {
             color: #ffffff;
         }
         .va-desc {
             font-family: 'Inter', sans-serif;
-            color: rgba(255, 255, 255, 0.72);
+            color: rgba(255, 255, 255, 0.62);
             font-size: 0.98rem;
             line-height: 1.68;
             margin: 0;
             max-width: 600px;
             font-weight: 300;
+            transition: color 0.35s ease;
+        }
+        .va-item.va-active .va-desc {
+            color: rgba(255, 255, 255, 0.82);
         }
 
 
@@ -1504,6 +1534,10 @@
                 gap: 28px !important;
                 padding: 0 !important;
             }
+            .va-scroll-track {
+                top: 0 !important;
+                bottom: 0 !important;
+            }
             .va-item {
                 gap: 16px !important;
             }
@@ -1748,7 +1782,10 @@
                 <div style="width: 40px; height: 1px; background: rgba(207, 168, 95, 0.4); margin-top: 24px;"></div>
             </div>
 
-            <div class="va-list">
+            <div class="va-list" id="va-list">
+                <div class="va-scroll-track" id="va-scroll-track">
+                    <div class="va-scroll-fill" id="va-scroll-fill"></div>
+                </div>
                 <div class="va-item fade-up">
                     <div class="va-text-wrapper">
                         <h3 class="va-text">Trust</h3>
@@ -2413,7 +2450,26 @@
                     });
                 }
             }
-            
+
+            // Our Values: Gold Vertical Line Follows Scroll
+            const vaTrack = document.getElementById('va-scroll-track');
+            const vaFill = document.getElementById('va-scroll-fill');
+            if (vaTrack && vaFill) {
+                const vaRect = vaTrack.getBoundingClientRect();
+                const isMobileVa = window.innerWidth <= 900;
+                const vaTrigger = isMobileVa ? window.innerHeight * 0.68 : window.innerHeight * 0.60;
+                const vaFillAmt = Math.max(0, Math.min(vaRect.height, vaTrigger - vaRect.top));
+                vaFill.style.height = `${vaFillAmt}px`;
+
+                document.querySelectorAll('#values-section .va-item').forEach((item) => {
+                    const itemTopRel = item.getBoundingClientRect().top - vaRect.top;
+                    if (vaFillAmt >= itemTopRel + 10) {
+                        item.classList.add('va-active');
+                    } else {
+                        item.classList.remove('va-active');
+                    }
+                });
+            }
             
             if (heroSection && heroInitial) {
                 const heroRect = heroSection.getBoundingClientRect();

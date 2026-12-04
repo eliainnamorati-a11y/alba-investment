@@ -234,7 +234,7 @@
 
         /* Sticky Hero Section */
         .hero-container {
-            height: 350vh;
+            height: 200vh;
             position: relative;
             background-color: #0b110e;
             color: #ffffff;
@@ -305,7 +305,7 @@
 
         .secondary-content {
             position: absolute;
-            bottom: 12vh; /* Same geometric baseline as title */
+            bottom: 10vh; /* Same geometric baseline as title */
             left: 60px; /* Exactly matches navbar padding */
             width: calc(100% - 120px);
             pointer-events: auto;
@@ -344,15 +344,16 @@
         }
 
         .hero-intro-wrapper {
-            display: grid;
-            grid-template-areas: "stack";
-            align-items: start;
-            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: flex-start;
+            margin-bottom: 24px;
         }
 
         .intro-text {
-            font-size: 1.15rem;
-            line-height: 1.6;
+            font-size: 1.12rem;
+            line-height: 1.58;
             margin: 0;
             font-weight: 300;
             color: #ffffff;
@@ -361,7 +362,6 @@
 
         .hero-text-phase1,
         .hero-text-phase2 {
-            grid-area: stack;
             opacity: 0;
             will-change: opacity, transform;
         }
@@ -2486,10 +2486,10 @@
                 return;
             }
             
-            // Desktop animation logic
-            const targetY = -32; 
-            const initialY = interpolate(progress, 0, 0.35, 0, targetY); 
-            const exitTitleOp = interpolate(progress, 0.82, 0.95, 1, 0);
+            // Desktop animation logic (combined intro paragraphs in a single smooth phase)
+            const targetY = -36; 
+            const initialY = interpolate(progress, 0, 0.36, 0, targetY); 
+            const exitTitleOp = interpolate(progress, 0.78, 0.96, 1, 0);
             const initialOp = exitTitleOp; 
             
             if (heroInitial) {
@@ -2499,61 +2499,40 @@
 
             // Animate Founder image
             if (founderImg) {
-                let imgOp = interpolate(progress, 0.15, 0.32, 0, 1);
-                let imgY = interpolate(progress, 0.15, 0.32, 40, 0);
+                let imgOp = interpolate(progress, 0.14, 0.36, 0, 1);
+                let imgY = interpolate(progress, 0.14, 0.36, 36, 0);
                 let imgScale = 1;
                 
-                if (progress > 0.82) {
-                    imgOp = interpolate(progress, 0.82, 0.95, 1, 0);
-                    imgScale = interpolate(progress, 0.82, 0.95, 1, 0.85);
+                if (progress > 0.78) {
+                    imgOp = interpolate(progress, 0.78, 0.96, 1, 0);
+                    imgScale = interpolate(progress, 0.78, 0.96, 1, 0.88);
                 }
                 
                 founderImg.style.opacity = imgOp;
                 founderImg.style.transform = `translateY(${imgY}px) scale(${imgScale})`;
             }
 
-            // Text Phase 1 & Phase 2 transitions:
-            // Phase 1 appears from 0.18 -> 0.32, holds until 0.48, then transitions into Phase 2
-            if (phase1Text) {
-                let p1Op = 0;
-                let p1Y = 30;
-                if (progress <= 0.48) {
-                    p1Op = interpolate(progress, 0.18, 0.32, 0, 1);
-                    p1Y = interpolate(progress, 0.18, 0.32, 30, 0);
-                } else {
-                    p1Op = interpolate(progress, 0.48, 0.58, 1, 0);
-                    p1Y = interpolate(progress, 0.48, 0.58, 0, -20);
-                }
-                phase1Text.style.opacity = p1Op;
-                phase1Text.style.transform = `translateY(${p1Y}px)`;
-                phase1Text.style.pointerEvents = (p1Op > 0.5) ? 'auto' : 'none';
+            // Combined intro text (both paragraphs reveal and hold together)
+            let textOp = interpolate(progress, 0.16, 0.38, 0, 1);
+            let textY = interpolate(progress, 0.16, 0.38, 28, 0);
+            if (progress > 0.78) {
+                textOp = interpolate(progress, 0.78, 0.96, 1, 0);
+                textY = 0;
             }
-
-            // Phase 2 appears from 0.52 -> 0.62, holds until 0.82, then fades out on exit
-            if (phase2Text) {
-                let p2Op = 0;
-                let p2Y = 20;
-                if (progress < 0.52) {
-                    p2Op = 0;
-                    p2Y = 20;
-                } else if (progress <= 0.82) {
-                    p2Op = interpolate(progress, 0.52, 0.62, 0, 1);
-                    p2Y = interpolate(progress, 0.52, 0.62, 20, 0);
-                } else {
-                    p2Op = interpolate(progress, 0.82, 0.95, 1, 0);
-                    p2Y = 0;
-                }
-                phase2Text.style.opacity = p2Op;
-                phase2Text.style.transform = `translateY(${p2Y}px)`;
-                phase2Text.style.pointerEvents = (p2Op > 0.5) ? 'auto' : 'none';
-            }
+            [phase1Text, phase2Text].forEach((el) => {
+                if (!el) return;
+                el.style.display = '';
+                el.style.opacity = textOp;
+                el.style.transform = `translateY(${textY}px)`;
+                el.style.pointerEvents = (textOp > 0.5) ? 'auto' : 'none';
+            });
 
             // Animate CTA Button
             if (heroCta) {
-                let ctaOp = interpolate(progress, 0.20, 0.35, 0, 1);
-                let ctaY = interpolate(progress, 0.20, 0.35, 30, 0);
-                if (progress > 0.82) {
-                    ctaOp = interpolate(progress, 0.82, 0.95, 1, 0);
+                let ctaOp = interpolate(progress, 0.22, 0.42, 0, 1);
+                let ctaY = interpolate(progress, 0.22, 0.42, 24, 0);
+                if (progress > 0.78) {
+                    ctaOp = interpolate(progress, 0.78, 0.96, 1, 0);
                 }
                 heroCta.style.opacity = ctaOp;
                 heroCta.style.transform = `translateY(${ctaY}px)`;

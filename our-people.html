@@ -1752,6 +1752,7 @@
             .team-card {
                 display: flex;
                 flex-direction: column;
+                height: 100%;
                 cursor: pointer;
                 text-decoration: none;
                 color: inherit;
@@ -1762,6 +1763,7 @@
                 aspect-ratio: 3 / 4;
                 overflow: hidden;
                 margin-bottom: 12px;
+                flex-shrink: 0;
             }
             .team-portrait-img {
                 width: 100%;
@@ -1795,7 +1797,7 @@
             }
             .team-card-name {
                 font-family: 'Aperto', 'Georgia', serif;
-                font-size: 1.2rem;
+                font-size: clamp(1.02rem, 1.12vw, 1.14rem);
                 font-weight: 400;
                 line-height: 1.25;
                 margin: 2px 0 6px 0;
@@ -1815,13 +1817,13 @@
             @media (min-width: 901px) {
                 .people-layout {
                     display: flex;
-                    gap: 8%;
+                    gap: 5%;
                     width: 100%;
                     padding: 80px 60px 120px 60px;
                     box-sizing: border-box;
                 }
                 .people-sidebar {
-                    flex: 0 0 22%;
+                    flex: 0 0 18%;
                 }
                 .people-content {
                     flex: 1;
@@ -1829,14 +1831,19 @@
                 .people-grid {
                     flex: 1;
                     display: grid;
-                    grid-template-columns: repeat(4, minmax(0, 200px));
-                    gap: 44px 28px;
+                    grid-template-columns: repeat(4, minmax(0, 232px));
+                    gap: 44px 24px;
                     align-items: start;
+                }
+            }
+            @media (max-width: 1180px) {
+                .team-card-name {
+                    min-height: 2.5em;
                 }
             }
             @media (max-width: 1180px) and (min-width: 901px) {
                 .people-grid {
-                    grid-template-columns: repeat(3, minmax(0, 200px));
+                    grid-template-columns: repeat(3, minmax(0, 220px));
                     gap: 36px 24px;
                 }
             }
