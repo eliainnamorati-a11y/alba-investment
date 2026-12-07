@@ -66,7 +66,7 @@
             --bg-color: #fcfcfc;
             --text-main: #111111;
             --text-secondary: #555555;
-            --accent: #1e362d;
+            --accent: #14301c;
             /* Alba deep green */
             --gold: #cfa85f;
             /* Alba gold */
@@ -657,7 +657,7 @@
 
         /* Our Values Section (Harmonized with Investment Beliefs format) */
         .values-approach-section {
-            background-color: var(--accent); /* Alba dark green #1a3622 */
+            background-color: var(--accent); /* Alba dark green #14301c */
             color: #ffffff;
             padding: 100px 10%;
             position: relative;
@@ -693,25 +693,6 @@
             padding-bottom: 20px;
             position: relative;
         }
-        .va-scroll-track {
-            position: absolute;
-            left: 0;
-            top: 10px;
-            bottom: 20px;
-            width: 2px;
-            background: rgba(255, 255, 255, 0.14);
-            pointer-events: none;
-        }
-        .va-scroll-fill {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 0;
-            background: var(--gold);
-            box-shadow: 0 0 10px rgba(207, 168, 95, 0.35);
-            will-change: height;
-        }
         .va-item {
             display: flex;
             gap: 28px;
@@ -729,12 +710,25 @@
             width: 32px;
         }
         .va-text-wrapper {
-            border-left: 2px solid transparent;
+            position: relative;
+            border-left: 2px solid rgba(255, 255, 255, 0.16);
             padding-left: 32px;
             transition: border-color 0.35s ease;
         }
-        .va-item:hover .va-text-wrapper {
-            border-left-color: rgba(207, 168, 95, 0.7);
+        .va-text-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -2px;
+            width: 2px;
+            height: var(--va-fill, 0%);
+            background: var(--gold);
+            box-shadow: 0 0 10px rgba(207, 168, 95, 0.4);
+            transition: height 0.25s ease-out, opacity 0.35s ease;
+            pointer-events: none;
+        }
+        .va-item:hover .va-text-wrapper::before {
+            height: 100%;
         }
         .va-text {
             margin: 0 0 12px 0;
@@ -743,7 +737,7 @@
             font-weight: 300;
             line-height: 1.25;
             letter-spacing: -0.4px;
-            color: rgba(255, 255, 255, 0.72);
+            color: rgba(255, 255, 255, 0.58);
             transition: color 0.35s ease;
         }
         .va-item.va-active .va-text,
@@ -752,7 +746,7 @@
         }
         .va-desc {
             font-family: 'Inter', sans-serif;
-            color: rgba(255, 255, 255, 0.62);
+            color: rgba(255, 255, 255, 0.54);
             font-size: 0.98rem;
             line-height: 1.68;
             margin: 0;
@@ -760,8 +754,9 @@
             font-weight: 300;
             transition: color 0.35s ease;
         }
-        .va-item.va-active .va-desc {
-            color: rgba(255, 255, 255, 0.82);
+        .va-item.va-active .va-desc,
+        .va-item:hover .va-desc {
+            color: rgba(255, 255, 255, 0.88);
         }
 
 
@@ -1071,12 +1066,12 @@
             left: 0;
             width: 100%;
             height: 1px;
-            background-color: rgba(30, 54, 45, 0.35);
+            background-color: rgba(20, 48, 28, 0.35);
             transition: background-color 0.35s ease, opacity 0.3s ease;
             transform-origin: left;
         }
         .alba-action-btn.light-theme, .timeline-cta-btn {
-            color: var(--accent, #1e362d);
+            color: var(--accent, #14301c);
         }
         .alba-action-btn:hover, .timeline-cta-btn:hover {
             color: var(--gold, #cfa85f);
@@ -1223,7 +1218,7 @@
 
         .navbar.navbar-scrolled .alba-mobile-toggle .toggle-bar,
         .navbar[data-light-page="true"] .alba-mobile-toggle .toggle-bar {
-            background-color: var(--accent, #1e362d);
+            background-color: var(--accent, #14301c);
         }
 
         .alba-mobile-drawer {
@@ -1430,7 +1425,7 @@
         @media (max-width: 900px) {
             /* Alba's Story Timeline on Mobile */
             #story-timeline-section {
-                padding: 40px 6% 25px 6% !important;
+                padding: 40px 6% 45px 6% !important;
             }
             #story-timeline-section > div {
                 gap: 18px !important;
@@ -1475,39 +1470,6 @@
                 letter-spacing: normal !important;
             }
 
-            /* Map Section - Tighter height eliminating dead void */
-            .sketch-zoom-wrapper, .sketch-zoom-sticky {
-                height: 240px !important;
-                min-height: 240px !important;
-            }
-
-            /* Our Mission Section on Mobile */
-            #mission-section {
-                padding: 45px 6% 35px 6% !important;
-            }
-            #mission-section > div {
-                gap: 22px !important;
-            }
-            #mission-section h2 {
-                font-size: clamp(1.5rem, 5.0vw, 1.85rem) !important;
-                line-height: 1.15 !important;
-                letter-spacing: -0.5px !important;
-            }
-            #mission-section .fade-up.delay-1[style*="width: 40px"] {
-                margin-top: 14px !important;
-                margin-bottom: 18px !important;
-            }
-            #mission-section p.delay-1 {
-                font-size: clamp(1.22rem, 4.0vw, 1.45rem) !important;
-                line-height: 1.45 !important;
-                margin: 0 0 16px 0 !important;
-                letter-spacing: -0.3px !important;
-            }
-            #mission-section p.delay-2 {
-                font-size: 0.95rem !important;
-                line-height: 1.65 !important;
-            }
-
             /* Our Values Section on Mobile (Harmonized with Investment Beliefs) */
             .values-approach-section {
                 padding: 45px 6% 35px 6% !important;
@@ -1534,10 +1496,6 @@
                 gap: 28px !important;
                 padding: 0 !important;
             }
-            .va-scroll-track {
-                top: 0 !important;
-                bottom: 0 !important;
-            }
             .va-item {
                 gap: 16px !important;
             }
@@ -1558,7 +1516,10 @@
             .va-desc {
                 font-size: 0.92rem !important;
                 line-height: 1.62 !important;
-                color: rgba(255, 255, 255, 0.7) !important;
+                color: rgba(255, 255, 255, 0.58) !important;
+            }
+            .va-item.va-active .va-desc {
+                color: rgba(255, 255, 255, 0.88) !important;
             }
         }
     </style>
@@ -1688,7 +1649,7 @@
     </div>
 
     <!-- Alba's Timeline Section -->
-    <div class="normal-section" id="story-timeline-section" style="padding: 8vh 10% 4vh 10%;">
+    <div class="normal-section" id="story-timeline-section" style="padding: 8vh 10% 10vh 10%;">
         <div style="display: flex; flex-direction: row; gap: 80px; align-items: flex-start; flex-wrap: wrap;">
             <div style="flex: 1 1 30%; min-width: 300px;">
                 <h2 class="story-lead-title" style="font-size: 2.85rem; position: sticky; top: 35vh; color: var(--accent); margin: 0;">Alba's <br class="story-desktop-br">Story</h2>
@@ -1748,31 +1709,6 @@
         </div>
     </div>
 
-    <!-- Map Parallax Zoom Section -->
-    <div class="sketch-zoom-wrapper" id="sketch-zoom-section" style="overflow: hidden;">
-        <div class="sketch-zoom-sticky">
-            <div class="sketch-bg-img zoom-in" id="sketch-bg-img" style="background: url('assets/images/alba-village.webp') center/cover no-repeat; transform-origin: center;"></div>
-        </div>
-    </div>
-
-    <!-- Our Mission Section -->
-    <div class="normal-section" id="mission-section" style="padding: clamp(120px, 16vh, 180px) 10%; background: #ffffff;">
-        <div style="display: flex; gap: 90px; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; align-items: flex-start;">
-            <div style="flex: 1 1 350px;">
-                <h2 class="fade-up" style="font-size: 3.1rem; font-family: 'Aperto', serif; font-weight: 300; line-height: 1.1; margin: 0; color: var(--accent); letter-spacing: -1px;">Our<br>Mission</h2>
-                <div class="fade-up delay-1" style="width: 40px; height: 1px; background: var(--gold); margin-top: 30px;"></div>
-            </div>
-            <div style="flex: 2 1 600px;">
-                <p class="fade-up delay-1" style="font-family: 'Aperto', serif; font-size: 2.15rem; color: var(--accent); line-height: 1.4; margin: 0 0 34px 0; font-weight: 300; font-style: normal; letter-spacing: -0.5px;">
-                    Independent in judgment. Rigorous in research. Prudent with risk. Invested alongside our clients.
-                </p>
-                <p class="fade-up delay-2" style="font-family: 'Inter', sans-serif; font-size: 1.15rem; color: var(--text-secondary); line-height: 1.85; margin: 0; max-width: 800px; font-weight: 300;">
-                    We build credit solutions around each investor’s needs, and back our judgment with our own capital. Skin in the game matters more than words.
-                </p>
-            </div>
-        </div>
-    </div>
-
     <!-- Our Values Section (Harmonized with Investment Beliefs format) -->
     <div class="values-approach-section" id="values-section">
         <div class="va-container">
@@ -1783,9 +1719,6 @@
             </div>
 
             <div class="va-list" id="va-list">
-                <div class="va-scroll-track" id="va-scroll-track">
-                    <div class="va-scroll-fill" id="va-scroll-fill"></div>
-                </div>
                 <div class="va-item fade-up">
                     <div class="va-text-wrapper">
                         <h3 class="va-text">Trust</h3>
@@ -1834,26 +1767,44 @@
         </div>
     </div>
 
-    <!-- The Alba Edge Section -->
+    <!-- The Alba Edge Section (Interactive Rotating Half-Circle Arc) -->
     <style>
         .alba-edge-section {
+            height: 380vh;
             background-color: #ffffff;
-            color: var(--text-main);
-            padding: 110px 10%;
+            color: var(--accent);
             position: relative;
             z-index: 10;
         }
-        .edge-container {
-            max-width: 1400px;
-            margin: 0 auto;
+        .edge-arc-snap-markers {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             display: flex;
-            gap: 80px;
-            align-items: flex-start;
+            flex-direction: column;
+            pointer-events: none;
         }
-        .edge-sticky {
-            flex: 1 1 320px;
+        .edge-arc-snap-target {
+            flex: 1;
+            scroll-snap-align: start;
+        }
+        .edge-arc-sticky {
             position: sticky;
-            top: 120px;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .edge-arc-header {
+            position: absolute;
+            top: clamp(108px, 13vh, 145px);
+            left: 10%;
+            z-index: 30;
         }
         .edge-eyebrow {
             font-family: 'Inter', sans-serif;
@@ -1862,7 +1813,7 @@
             text-transform: uppercase;
             color: var(--gold);
             font-weight: 500;
-            margin: 0 0 18px 0;
+            margin: 0 0 14px 0;
         }
         .edge-title {
             font-size: clamp(2.1rem, 2.9vw, 3.3rem);
@@ -1877,51 +1828,153 @@
             width: 40px;
             height: 1px;
             background: var(--gold);
-            margin-top: 24px;
+            margin-top: 22px;
         }
-        .edge-grid {
-            flex: 2 1 640px;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 48px 52px;
+        .edge-arc-content-wrapper {
+            position: absolute;
+            top: 47vh;
+            left: 50%;
+            text-align: center;
+            z-index: 20;
+            width: 86%;
+            max-width: 760px;
+            opacity: 1;
+            transform: translateX(-50%);
+            will-change: opacity, transform;
         }
-        .edge-card {
-            border-top: 1px solid rgba(30, 54, 45, 0.16);
-            padding-top: 26px;
-            transition: border-color 0.35s ease;
-        }
-        .edge-card:hover {
-            border-top-color: var(--gold);
-        }
-        .edge-card-title {
-            margin: 0 0 14px 0;
-            font-family: 'Aperto', serif;
-            font-size: 1.75rem;
+        .edge-arc-word {
+            font-family: 'Aperto', 'Georgia', serif;
+            font-size: clamp(2.2rem, 3.2vw, 3.1rem);
             font-weight: 300;
-            line-height: 1.25;
-            letter-spacing: -0.4px;
             color: var(--accent);
+            margin: 0 0 1rem 0;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+            letter-spacing: -0.5px;
+            line-height: 1.15;
         }
-        .edge-card-desc {
+        .edge-arc-desc {
             font-family: 'Inter', sans-serif;
+            font-size: 1.05rem;
             color: var(--text-secondary);
-            font-size: 0.98rem;
             line-height: 1.72;
-            margin: 0;
+            transition: opacity 0.5s ease;
+            max-width: 680px;
+            margin: 0 auto;
             font-weight: 300;
+        }
+        .edge-arc-circle-container {
+            position: absolute;
+            top: 37vh;
+            left: 50%;
+            width: 140vw;
+            height: 140vw;
+            pointer-events: none;
+            opacity: 1;
+            transform: translateX(-50%);
+            will-change: opacity, transform;
+        }
+        .edge-arc-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 1px solid rgba(20, 48, 28, 0.16);
+            position: relative;
+            will-change: transform;
+            transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .edge-arc-spoke {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform-origin: center center;
+            will-change: transform;
+            pointer-events: none;
+        }
+        .edge-arc-node {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            width: 44px;
+            height: 44px;
+            margin-left: -22px;
+            border-radius: 50%;
+            border: 1px solid rgba(20, 48, 28, 0.25);
+            background: #ffffff;
+            color: rgba(20, 48, 28, 0.72);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: color 0.4s ease, border-color 0.4s ease, background-color 0.4s ease;
+        }
+        .edge-arc-node:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        .edge-arc-node.is-active {
+            border-color: var(--gold);
+            background-color: var(--accent);
+            color: var(--gold);
+        }
+        .edge-arc-node-inner {
+            will-change: transform;
+            transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .edge-arc-apex-indicator {
+            position: absolute;
+            top: 36px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 5;
+            pointer-events: none;
+        }
+        .edge-apex-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--gold);
+        }
+        .edge-apex-line {
+            width: 1px;
+            height: 10vh;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+        }
+        .edge-arc-mobile-list {
+            display: none;
         }
         @media (max-width: 900px) {
             .alba-edge-section {
+                height: auto !important;
+                min-height: auto !important;
                 padding: 50px 6% 45px 6% !important;
             }
-            .edge-container {
-                flex-direction: column !important;
-                gap: 32px !important;
+            .edge-arc-snap-markers,
+            .edge-arc-content-wrapper,
+            .edge-arc-circle-container {
+                display: none !important;
             }
-            .edge-sticky {
-                position: static !important;
-                flex: none !important;
-                width: 100% !important;
+            .edge-arc-sticky {
+                position: relative !important;
+                height: auto !important;
+                overflow: visible !important;
+                align-items: flex-start !important;
+                justify-content: flex-start !important;
+            }
+            .edge-arc-header {
+                position: relative !important;
+                top: auto !important;
+                left: auto !important;
+                margin-bottom: 30px !important;
             }
             .edge-title {
                 font-size: clamp(1.5rem, 5.0vw, 1.85rem) !important;
@@ -1934,71 +1987,249 @@
             .edge-rule {
                 margin-top: 18px !important;
             }
-            .edge-grid {
-                grid-template-columns: 1fr !important;
-                gap: 28px !important;
-                flex: none !important;
-                width: 100% !important;
+            .edge-arc-mobile-list {
+                display: flex !important;
+                flex-direction: column;
+                gap: 24px;
+                width: 100%;
             }
-            .edge-card {
-                padding-top: 20px !important;
+            .edge-arc-mobile-item {
+                display: flex;
+                gap: 16px;
+                align-items: flex-start;
+                border-top: 1px solid rgba(20, 48, 28, 0.14);
+                padding-top: 20px;
             }
-            .edge-card-title {
-                font-size: clamp(1.25rem, 4.2vw, 1.45rem) !important;
-                margin-bottom: 8px !important;
+            .edge-arc-mobile-num {
+                flex: 0 0 32px;
+                height: 32px;
+                border-radius: 50%;
+                border: 1px solid var(--gold);
+                color: var(--gold);
+                background: var(--accent);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: 'Inter', sans-serif;
+                font-size: 0.85rem;
+                font-weight: 500;
+                margin-top: 2px;
             }
-            .edge-card-desc {
-                font-size: 0.94rem !important;
-                line-height: 1.65 !important;
+            .edge-arc-mobile-text h3 {
+                margin: 0 0 8px 0;
+                font-family: 'Aperto', serif;
+                font-size: clamp(1.25rem, 4.2vw, 1.45rem);
+                font-weight: 300;
+                color: var(--accent);
+                letter-spacing: -0.3px;
+                line-height: 1.2;
+            }
+            .edge-arc-mobile-text p {
+                margin: 0;
+                font-family: 'Inter', sans-serif;
+                font-size: 0.94rem;
+                line-height: 1.65;
+                color: var(--text-secondary);
+                font-weight: 300;
             }
         }
     </style>
 
     <section class="alba-edge-section" id="alba-edge-section">
-        <div class="edge-container">
-            <div class="edge-sticky fade-up">
+        <div class="edge-arc-snap-markers">
+            <div class="edge-arc-snap-target"></div>
+            <div class="edge-arc-snap-target"></div>
+            <div class="edge-arc-snap-target"></div>
+            <div class="edge-arc-snap-target"></div>
+        </div>
+
+        <div class="edge-arc-sticky">
+            <div class="edge-arc-header">
                 <p class="edge-eyebrow">Differentiation</p>
                 <h2 class="edge-title">The Alba<br>Edge</h2>
                 <div class="edge-rule"></div>
             </div>
 
-            <div class="edge-grid">
-                <div class="edge-card fade-up">
-                    <h3 class="edge-card-title">People</h3>
-                    <p class="edge-card-desc">
-                        Our team members differ in profile, nationality and generation, spanning portfolio management, proprietary trading, quantitative research and risk management. Their skill sets are complementary; what unites them is the same capacity for hard work. Varied backgrounds, a shared core: sharper judgment and more innovative solutions, not just more opinions.
-                    </p>
-                </div>
+            <div class="edge-arc-content-wrapper" id="edge-arc-content-wrapper">
+                <h3 class="edge-arc-word" id="edge-arc-word" data-current="0">People</h3>
+                <p class="edge-arc-desc" id="edge-arc-desc">
+                    Our team members differ in profile, nationality and generation, spanning portfolio management, proprietary trading, quantitative research and risk management. Their skill sets are complementary; what unites them is the same capacity for hard work. Varied backgrounds, a shared core: sharper judgment and more innovative solutions, not just more opinions.
+                </p>
+            </div>
 
-                <div class="edge-card fade-up delay-1">
-                    <h3 class="edge-card-title">Credentials</h3>
-                    <p class="edge-card-desc">
-                        Alba's founders have a long history of managing fixed income and credit portfolios, and together they developed a disciplined, differentiated approach to portfolio construction. That approach has proven resilient in both supportive and challenging economic environments. Each partner is a CFA charterholder.
-                    </p>
+            <!-- Mobile List & Full Static HTML for Search Indexing -->
+            <div class="edge-arc-mobile-list">
+                <div class="edge-arc-mobile-item fade-up">
+                    <div class="edge-arc-mobile-num">1</div>
+                    <div class="edge-arc-mobile-text">
+                        <h3>People</h3>
+                        <p>Our team members differ in profile, nationality and generation, spanning portfolio management, proprietary trading, quantitative research and risk management. Their skill sets are complementary; what unites them is the same capacity for hard work. Varied backgrounds, a shared core: sharper judgment and more innovative solutions, not just more opinions.</p>
+                    </div>
                 </div>
-
-                <div class="edge-card fade-up">
-                    <h3 class="edge-card-title">Deep Research</h3>
-                    <p class="edge-card-desc">
-                        We are as passionate about developing our own research as we are about learning from the insights of others. By combining data, technology and deep-rooted experience in financial markets, we seek to uncover opportunities that others often overlook. That research feeds a portfolio built on Diversified Concentration: high-conviction positions, mindfully diversified for risk.
-                    </p>
+                <div class="edge-arc-mobile-item fade-up delay-1">
+                    <div class="edge-arc-mobile-num">2</div>
+                    <div class="edge-arc-mobile-text">
+                        <h3>Credentials</h3>
+                        <p>Alba's founders have a long history of managing fixed income and credit portfolios, and together they developed a disciplined, differentiated approach to portfolio construction. That approach has proven resilient in both supportive and challenging economic environments. Each partner is a CFA charterholder.</p>
+                    </div>
                 </div>
+                <div class="edge-arc-mobile-item fade-up delay-2">
+                    <div class="edge-arc-mobile-num">3</div>
+                    <div class="edge-arc-mobile-text">
+                        <h3>Deep Research</h3>
+                        <p>We are as passionate about developing our own research as we are about learning from the insights of others. By combining data, technology and deep-rooted experience in financial markets, we seek to uncover opportunities that others often overlook. That research feeds a portfolio built on Diversified Concentration: high-conviction positions, mindfully diversified for risk.</p>
+                    </div>
+                </div>
+                <div class="edge-arc-mobile-item fade-up delay-3">
+                    <div class="edge-arc-mobile-num">4</div>
+                    <div class="edge-arc-mobile-text">
+                        <h3>Agility</h3>
+                        <p>Alba positions itself as a high-quality boutique in the investment landscape. Its niche, size-constrained strategies foster agility and adaptability. Built from the start without legacy systems, the firm combines best-in-class external software with proprietary tools, which keeps it leaner than more established competitors.</p>
+                    </div>
+                </div>
+            </div>
 
-                <div class="edge-card fade-up delay-1">
-                    <h3 class="edge-card-title">Agility</h3>
-                    <p class="edge-card-desc">
-                        Alba positions itself as a high-quality boutique in the investment landscape. Its niche, size-constrained strategies foster agility and adaptability. Built from the start without legacy systems, the firm combines best-in-class external software with proprietary tools, which keeps it leaner than more established competitors.
-                    </p>
+            <div class="edge-arc-circle-container" id="edge-arc-circle-container">
+                <div class="edge-arc-circle" id="edge-arc-circle">
+                    <div class="edge-arc-spoke" data-angle="-45" data-index="0">
+                        <div class="edge-arc-node is-active"><div class="edge-arc-node-inner">1</div></div>
+                    </div>
+                    <div class="edge-arc-spoke" data-angle="-15" data-index="1">
+                        <div class="edge-arc-node"><div class="edge-arc-node-inner">2</div></div>
+                    </div>
+                    <div class="edge-arc-spoke" data-angle="15" data-index="2">
+                        <div class="edge-arc-node"><div class="edge-arc-node-inner">3</div></div>
+                    </div>
+                    <div class="edge-arc-spoke" data-angle="45" data-index="3">
+                        <div class="edge-arc-node"><div class="edge-arc-node-inner">4</div></div>
+                    </div>
+                </div>
+                <div class="edge-arc-apex-indicator">
+                    <div class="edge-apex-dot"></div>
+                    <div class="edge-apex-line"></div>
                 </div>
             </div>
         </div>
     </section>
 
+    <script>
+        (function initAlbaEdgeArc() {
+            const edgeSection = document.getElementById('alba-edge-section');
+            const edgeCircle = document.getElementById('edge-arc-circle');
+            const edgeWord = document.getElementById('edge-arc-word');
+            const edgeDesc = document.getElementById('edge-arc-desc');
+            const edgeContainer = document.getElementById('edge-arc-circle-container');
+            const edgeContent = document.getElementById('edge-arc-content-wrapper');
+            const edgeSpokes = document.querySelectorAll('.edge-arc-spoke');
+
+            if (!edgeSection || !edgeCircle || !edgeWord || !edgeDesc || edgeSpokes.length === 0) return;
+
+            const edgeData = [
+                {
+                    title: "People",
+                    desc: "Our team members differ in profile, nationality and generation, spanning portfolio management, proprietary trading, quantitative research and risk management. Their skill sets are complementary; what unites them is the same capacity for hard work. Varied backgrounds, a shared core: sharper judgment and more innovative solutions, not just more opinions."
+                },
+                {
+                    title: "Credentials",
+                    desc: "Alba's founders have a long history of managing fixed income and credit portfolios, and together they developed a disciplined, differentiated approach to portfolio construction. That approach has proven resilient in both supportive and challenging economic environments. Each partner is a CFA charterholder."
+                },
+                {
+                    title: "Deep Research",
+                    desc: "We are as passionate about developing our own research as we are about learning from the insights of others. By combining data, technology and deep-rooted experience in financial markets, we seek to uncover opportunities that others often overlook. That research feeds a portfolio built on Diversified Concentration: high-conviction positions, mindfully diversified for risk."
+                },
+                {
+                    title: "Agility",
+                    desc: "Alba positions itself as a high-quality boutique in the investment landscape. Its niche, size-constrained strategies foster agility and adaptability. Built from the start without legacy systems, the firm combines best-in-class external software with proprietary tools, which keeps it leaner than more established competitors."
+                }
+            ];
+
+            const targetAngles = [45, 15, -15, -45];
+            let fadeTimer = null;
+
+            function setEdgeState(activeIndex) {
+                const arcRotation = targetAngles[activeIndex];
+                edgeCircle.style.transform = `rotate(${arcRotation}deg)`;
+
+                edgeSpokes.forEach((spoke, idx) => {
+                    const angle = parseFloat(spoke.getAttribute('data-angle'));
+                    const inner = spoke.querySelector('.edge-arc-node-inner');
+                    const node = spoke.querySelector('.edge-arc-node');
+                    if (inner) inner.style.transform = `rotate(${-(angle + arcRotation)}deg)`;
+                    if (node) node.classList.toggle('is-active', idx === activeIndex);
+                });
+
+                if (edgeWord.dataset.current !== activeIndex.toString()) {
+                    edgeWord.dataset.current = activeIndex.toString();
+                    edgeWord.style.opacity = '0';
+                    edgeDesc.style.opacity = '0';
+                    clearTimeout(fadeTimer);
+                    fadeTimer = setTimeout(() => {
+                        edgeWord.innerText = edgeData[activeIndex].title;
+                        edgeDesc.innerText = edgeData[activeIndex].desc;
+                        edgeWord.style.opacity = '1';
+                        edgeDesc.style.opacity = '1';
+                    }, 250);
+                }
+            }
+
+            edgeSpokes.forEach((spoke, idx) => {
+                const angle = parseFloat(spoke.getAttribute('data-angle'));
+                spoke.style.transform = `rotate(${angle}deg)`;
+                const node = spoke.querySelector('.edge-arc-node');
+                if (node) {
+                    node.addEventListener('click', () => {
+                        const sectionTop = edgeSection.getBoundingClientRect().top + window.scrollY;
+                        const scrollable = Math.max(1, edgeSection.offsetHeight - window.innerHeight);
+                        const targetY = sectionTop + ((idx + 0.15) / edgeData.length) * scrollable;
+                        window.scrollTo({ top: targetY, behavior: 'smooth' });
+                    });
+                }
+            });
+
+            setEdgeState(0);
+
+            function updateEdgeArc() {
+                if (window.innerWidth <= 900) return;
+                const rect = edgeSection.getBoundingClientRect();
+
+                if (rect.top > 0 && rect.top <= window.innerHeight) {
+                    const entryProgress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight * 0.45)));
+                    if (edgeContainer) {
+                        edgeContainer.style.transform = `translateX(-50%) scale(${0.86 + 0.14 * entryProgress})`;
+                        edgeContainer.style.opacity = Math.max(0.55, entryProgress);
+                    }
+                    if (edgeContent) {
+                        edgeContent.style.transform = `translateX(-50%) scale(${0.93 + 0.07 * entryProgress})`;
+                        edgeContent.style.opacity = Math.max(0.55, entryProgress);
+                    }
+                } else if (rect.top <= 0) {
+                    if (edgeContainer) {
+                        edgeContainer.style.transform = 'translateX(-50%) scale(1)';
+                        edgeContainer.style.opacity = 1;
+                    }
+                    if (edgeContent) {
+                        edgeContent.style.transform = 'translateX(-50%) scale(1)';
+                        edgeContent.style.opacity = 1;
+                    }
+                }
+
+                const scrollDistance = Math.max(1, edgeSection.offsetHeight - window.innerHeight);
+                const progress = Math.max(0, Math.min(1, -rect.top / scrollDistance));
+                const activeIndex = Math.min(3, Math.max(0, Math.floor(progress * 3.999)));
+                setEdgeState(activeIndex);
+            }
+
+            window.addEventListener('scroll', updateEdgeArc, { passive: true });
+            window.addEventListener('resize', updateEdgeArc, { passive: true });
+            updateEdgeArc();
+        })();
+    </script>
+
 <!-- Master Footer -->
     <style>
         .alba-footer {
-            background: #1a3622 !important;
-            background-color: #1a3622 !important;
+            background: #14301c !important;
+            background-color: #14301c !important;
             border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
             color: #ffffff !important;
             position: relative;
@@ -2451,23 +2682,19 @@
                 }
             }
 
-            // Our Values: Gold Vertical Line Follows Scroll
-            const vaTrack = document.getElementById('va-scroll-track');
-            const vaFill = document.getElementById('va-scroll-fill');
-            if (vaTrack && vaFill) {
-                const vaRect = vaTrack.getBoundingClientRect();
+            // Our Values: Individual Broken-Up Gold Segments Highlight on Scroll
+            const vaItems = document.querySelectorAll('#values-section .va-item');
+            if (vaItems.length > 0) {
                 const isMobileVa = window.innerWidth <= 900;
-                const vaTrigger = isMobileVa ? window.innerHeight * 0.68 : window.innerHeight * 0.60;
-                const vaFillAmt = Math.max(0, Math.min(vaRect.height, vaTrigger - vaRect.top));
-                vaFill.style.height = `${vaFillAmt}px`;
+                const vaTrigger = isMobileVa ? window.innerHeight * 0.72 : window.innerHeight * 0.62;
 
-                document.querySelectorAll('#values-section .va-item').forEach((item) => {
-                    const itemTopRel = item.getBoundingClientRect().top - vaRect.top;
-                    if (vaFillAmt >= itemTopRel + 10) {
-                        item.classList.add('va-active');
-                    } else {
-                        item.classList.remove('va-active');
-                    }
+                vaItems.forEach((item) => {
+                    const wrap = item.querySelector('.va-text-wrapper');
+                    if (!wrap) return;
+                    const rect = wrap.getBoundingClientRect();
+                    const segProgress = Math.max(0, Math.min(1, (vaTrigger - rect.top) / Math.max(1, rect.height)));
+                    wrap.style.setProperty('--va-fill', `${(segProgress * 100).toFixed(1)}%`);
+                    item.classList.toggle('va-active', segProgress > 0.12);
                 });
             }
             

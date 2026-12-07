@@ -109,7 +109,7 @@
             --bg-color: #fcfcfc;
             --text-main: #111111;
             --text-secondary: #555555;
-            --accent: #1e362d; /* Alba deep green */
+            --accent: #14301c; /* Alba deep green */
             --gold: #cfa85f; /* Alba gold */
         }
 
@@ -635,7 +635,7 @@
         /* Built on Principles - Arc Section */
         .arc-section {
             height: 400vh;
-            background-color: #1a3622; /* Custom dark green background */
+            background-color: #14301c; /* Custom dark green background */
             color: #ffffff;
             position: relative;
             z-index: 10;
@@ -1005,6 +1005,33 @@
 
             .normal-section { padding: 60px 8%; text-align: left; }
             .normal-section h2, .step h2 { font-size: 2.2rem; letter-spacing: -1px; }
+
+            /* Our Mission Section on Mobile */
+            #mission-section {
+                padding: 45px 6% 35px 6% !important;
+            }
+            #mission-section > div {
+                gap: 22px !important;
+            }
+            #mission-section h2 {
+                font-size: clamp(1.5rem, 5.0vw, 1.85rem) !important;
+                line-height: 1.15 !important;
+                letter-spacing: -0.5px !important;
+            }
+            #mission-section .fade-up.delay-1[style*="width: 40px"] {
+                margin-top: 14px !important;
+                margin-bottom: 18px !important;
+            }
+            #mission-section p.delay-1 {
+                font-size: clamp(1.22rem, 4.0vw, 1.45rem) !important;
+                line-height: 1.45 !important;
+                margin: 0 0 16px 0 !important;
+                letter-spacing: -0.3px !important;
+            }
+            #mission-section p.delay-2 {
+                font-size: 0.95rem !important;
+                line-height: 1.65 !important;
+            }
             .section-desc { font-size: 1.05rem; margin: 0 0 25px 0; }
             .stats-grid, .features-grid { grid-template-columns: 1fr; gap: 30px; }
             .stat-item h4 { font-size: 3.2rem; letter-spacing: -2px; }
@@ -1252,7 +1279,7 @@
 
         .navbar.navbar-scrolled .alba-mobile-toggle .toggle-bar,
         .navbar[data-light-page="true"] .alba-mobile-toggle .toggle-bar {
-            background-color: var(--accent, #1e362d);
+            background-color: var(--accent, #14301c);
         }
 
         .alba-mobile-drawer {
@@ -1566,6 +1593,24 @@
         </div>
     </div>
 
+    <!-- Our Mission Section -->
+    <div class="normal-section" id="mission-section" style="padding: clamp(120px, 16vh, 180px) 10%; background: #ffffff; position: relative; z-index: 5;">
+        <div style="display: flex; gap: 90px; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; align-items: flex-start;">
+            <div style="flex: 1 1 350px;">
+                <h2 class="fade-up" style="font-size: 3.1rem; font-family: 'Aperto', serif; font-weight: 300; line-height: 1.1; margin: 0; color: var(--accent); letter-spacing: -1px;">Our<br>Mission</h2>
+                <div class="fade-up delay-1" style="width: 40px; height: 1px; background: var(--gold); margin-top: 30px;"></div>
+            </div>
+            <div style="flex: 2 1 600px;">
+                <p class="fade-up delay-1" style="font-family: 'Aperto', serif; font-size: 2.15rem; color: var(--accent); line-height: 1.4; margin: 0 0 34px 0; font-weight: 300; font-style: normal; letter-spacing: -0.5px;">
+                    Independent in judgment. Rigorous in research. Prudent with risk. Invested alongside our clients.
+                </p>
+                <p class="fade-up delay-2" style="font-family: 'Inter', sans-serif; font-size: 1.15rem; color: var(--text-secondary); line-height: 1.85; margin: 0; max-width: 800px; font-weight: 300;">
+                    We build credit solutions around each investor’s needs, and back our judgment with our own capital. Skin in the game matters more than words.
+                </p>
+            </div>
+        </div>
+    </div>
+
     <!-- Scrollytelling Section 1 (Image Left) -->
     <div class="scrollytelling-wrapper scrolly-reverse" id="scroll-section-1" style="height: 140vh;">
         <div class="canvas-column">
@@ -1854,11 +1899,11 @@
         }
 
         .home-action-btn.light-theme {
-            color: var(--accent, #1e362d);
+            color: var(--accent, #14301c);
         }
 
         .home-action-btn.light-theme::after {
-            background-color: rgba(30, 54, 45, 0.35);
+            background-color: rgba(20, 48, 28, 0.35);
         }
 
         .home-action-btn.light-theme:hover {
@@ -1931,8 +1976,8 @@
 <!-- Master Footer -->
     <style>
         .alba-footer {
-            background: #1a3622 !important;
-            background-color: #1a3622 !important;
+            background: #14301c !important;
+            background-color: #14301c !important;
             color: #ffffff !important;
             border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
 
