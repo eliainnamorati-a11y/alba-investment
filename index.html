@@ -1594,6 +1594,21 @@
     </div>
 
     <!-- Our Mission Section -->
+    <style>
+        .mission-scrub-word {
+            color: rgba(20, 48, 28, 0.18);
+            transition: color 0.35s ease;
+        }
+        .mission-scrub-word.is-dark {
+            color: var(--accent);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .mission-scrub-word {
+                color: var(--accent);
+                transition: none;
+            }
+        }
+    </style>
     <div class="normal-section" id="mission-section" style="padding: clamp(120px, 16vh, 180px) 10%; background: #ffffff; position: relative; z-index: 5;">
         <div style="display: flex; gap: 90px; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; align-items: flex-start;">
             <div style="flex: 1 1 350px;">
@@ -1601,7 +1616,7 @@
                 <div class="fade-up delay-1" style="width: 40px; height: 1px; background: var(--gold); margin-top: 30px;"></div>
             </div>
             <div style="flex: 2 1 600px;">
-                <p class="fade-up delay-1" style="font-family: 'Aperto', serif; font-size: 2.15rem; color: var(--accent); line-height: 1.4; margin: 0 0 34px 0; font-weight: 300; font-style: normal; letter-spacing: -0.5px;">
+                <p id="mission-scrub-text" class="delay-1" style="font-family: 'Aperto', serif; font-size: 2.15rem; color: var(--accent); line-height: 1.4; margin: 0 0 34px 0; font-weight: 300; font-style: normal; letter-spacing: -0.5px;">
                     Independent in judgment. Rigorous in research. Prudent with risk. Invested alongside our clients.
                 </p>
                 <p class="fade-up delay-2" style="font-family: 'Inter', sans-serif; font-size: 1.15rem; color: var(--text-secondary); line-height: 1.85; margin: 0; max-width: 800px; font-weight: 300;">
@@ -1610,6 +1625,39 @@
             </div>
         </div>
     </div>
+    <script>
+        (function initMissionTextDarken() {
+            const textEl = document.getElementById('mission-scrub-text');
+            if (!textEl) return;
+
+            const words = textEl.textContent.trim().split(/\s+/);
+            textEl.textContent = '';
+            const spans = words.map((word, idx) => {
+                const span = document.createElement('span');
+                span.className = 'mission-scrub-word';
+                span.textContent = idx < words.length - 1 ? word + ' ' : word;
+                textEl.appendChild(span);
+                return span;
+            });
+
+            function updateMissionScrub() {
+                const rect = textEl.getBoundingClientRect();
+                const winH = window.innerHeight || document.documentElement.clientHeight;
+                const startY = winH * 0.86;
+                const endY = winH * 0.34;
+                const progress = Math.max(0, Math.min(1, (startY - rect.top) / Math.max(1, startY - endY)));
+                const revealCount = Math.round(progress * spans.length);
+
+                for (let i = 0; i < spans.length; i++) {
+                    spans[i].classList.toggle('is-dark', i < revealCount);
+                }
+            }
+
+            window.addEventListener('scroll', updateMissionScrub, { passive: true });
+            window.addEventListener('resize', updateMissionScrub, { passive: true });
+            updateMissionScrub();
+        })();
+    </script>
 
     <!-- Scrollytelling Section 1 (Image Left) -->
     <div class="scrollytelling-wrapper scrolly-reverse" id="scroll-section-1" style="height: 140vh;">
