@@ -95,7 +95,7 @@
             background-color: var(--bg-color);
             color: var(--text-main);
             font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
+            overflow-x: clip;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
@@ -1229,7 +1229,7 @@
             width: 100%;
             height: 100vh;
             height: 100dvh;
-            background: rgba(14, 28, 20, 0.98);
+            background: rgba(20, 48, 28, 0.98);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
             z-index: 2000;
@@ -1386,7 +1386,7 @@
 
         /* Fluid viewport defaults - body only */
         body {
-            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         @media (max-width: 900px) {
@@ -1950,34 +1950,39 @@
             background: linear-gradient(to bottom, var(--gold), transparent);
         }
         .edge-arc-mobile-list {
-            display: none;
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
         @media (max-width: 900px) {
             .alba-edge-section {
-                height: auto !important;
-                min-height: auto !important;
-                padding: 50px 6% 45px 6% !important;
-            }
-            .edge-arc-snap-markers,
-            .edge-arc-content-wrapper,
-            .edge-arc-circle-container {
-                display: none !important;
+                height: 320vh !important;
+                padding: 0 !important;
             }
             .edge-arc-sticky {
-                position: relative !important;
-                height: auto !important;
-                overflow: visible !important;
-                align-items: flex-start !important;
-                justify-content: flex-start !important;
+                position: sticky !important;
+                top: 0 !important;
+                height: 100vh !important;
+                height: 100dvh !important;
+                overflow: hidden !important;
             }
             .edge-arc-header {
-                position: relative !important;
-                top: auto !important;
-                left: auto !important;
-                margin-bottom: 30px !important;
+                top: 88px !important;
+                left: 6% !important;
+                right: 6% !important;
+            }
+            .edge-eyebrow {
+                font-size: 0.72rem !important;
+                margin-bottom: 8px !important;
             }
             .edge-title {
-                font-size: clamp(1.5rem, 5.0vw, 1.85rem) !important;
+                font-size: clamp(1.5rem, 5.2vw, 1.85rem) !important;
                 line-height: 1.15 !important;
                 letter-spacing: -0.5px !important;
             }
@@ -1985,52 +1990,42 @@
                 display: none !important;
             }
             .edge-rule {
-                margin-top: 18px !important;
+                margin-top: 14px !important;
             }
-            .edge-arc-mobile-list {
-                display: flex !important;
-                flex-direction: column;
-                gap: 24px;
-                width: 100%;
+            .edge-arc-circle-container {
+                top: 33vh !important;
+                width: 170vw !important;
+                height: 170vw !important;
             }
-            .edge-arc-mobile-item {
-                display: flex;
-                gap: 16px;
-                align-items: flex-start;
-                border-top: 1px solid rgba(20, 48, 28, 0.14);
-                padding-top: 20px;
+            .edge-arc-node {
+                width: 38px !important;
+                height: 38px !important;
+                top: -19px !important;
+                margin-left: -19px !important;
+                font-size: 13px !important;
             }
-            .edge-arc-mobile-num {
-                flex: 0 0 32px;
-                height: 32px;
-                border-radius: 50%;
-                border: 1px solid var(--gold);
-                color: var(--gold);
-                background: var(--accent);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-family: 'Inter', sans-serif;
-                font-size: 0.85rem;
-                font-weight: 500;
-                margin-top: 2px;
+            .edge-arc-apex-indicator {
+                top: 26px !important;
             }
-            .edge-arc-mobile-text h3 {
-                margin: 0 0 8px 0;
-                font-family: 'Aperto', serif;
-                font-size: clamp(1.25rem, 4.2vw, 1.45rem);
-                font-weight: 300;
-                color: var(--accent);
-                letter-spacing: -0.3px;
-                line-height: 1.2;
+            .edge-apex-dot {
+                width: 8px !important;
+                height: 8px !important;
             }
-            .edge-arc-mobile-text p {
-                margin: 0;
-                font-family: 'Inter', sans-serif;
-                font-size: 0.94rem;
-                line-height: 1.65;
-                color: var(--text-secondary);
-                font-weight: 300;
+            .edge-apex-line {
+                height: 34px !important;
+            }
+            .edge-arc-content-wrapper {
+                top: calc(33vh + 76px) !important;
+                width: 88% !important;
+                max-width: 520px !important;
+            }
+            .edge-arc-word {
+                font-size: clamp(1.55rem, 6vw, 2rem) !important;
+                margin-bottom: 0.65rem !important;
+            }
+            .edge-arc-desc {
+                font-size: 0.92rem !important;
+                line-height: 1.62 !important;
             }
         }
     </style>
@@ -2046,7 +2041,7 @@
         <div class="edge-arc-sticky">
             <div class="edge-arc-header">
                 <p class="edge-eyebrow">Differentiation</p>
-                <h2 class="edge-title">The Alba<br>Edge</h2>
+                <h2 class="edge-title">The Alba <br>Edge</h2>
                 <div class="edge-rule"></div>
             </div>
 
@@ -2189,10 +2184,10 @@
             setEdgeState(0);
 
             function updateEdgeArc() {
-                if (window.innerWidth <= 900) return;
                 const rect = edgeSection.getBoundingClientRect();
+                const isMobile = window.innerWidth <= 900;
 
-                if (rect.top > 0 && rect.top <= window.innerHeight) {
+                if (!isMobile && rect.top > 0 && rect.top <= window.innerHeight) {
                     const entryProgress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight * 0.45)));
                     if (edgeContainer) {
                         edgeContainer.style.transform = `translateX(-50%) scale(${0.86 + 0.14 * entryProgress})`;
@@ -2202,7 +2197,7 @@
                         edgeContent.style.transform = `translateX(-50%) scale(${0.93 + 0.07 * entryProgress})`;
                         edgeContent.style.opacity = Math.max(0.55, entryProgress);
                     }
-                } else if (rect.top <= 0) {
+                } else {
                     if (edgeContainer) {
                         edgeContainer.style.transform = 'translateX(-50%) scale(1)';
                         edgeContainer.style.opacity = 1;
