@@ -2983,54 +2983,61 @@
                 return;
             }
             
-            // Desktop animation logic (combined intro paragraphs in a single smooth phase)
-            const targetY = -36; 
-            const initialY = interpolate(progress, 0, 0.36, 0, targetY); 
-            const exitTitleOp = interpolate(progress, 0.78, 0.96, 1, 0);
-            const initialOp = exitTitleOp; 
-            
+            // Desktop animation logic: staggered editorial reveal (Headline -> Thumbnail -> Text -> CTA)
+            const easeOut = (t) => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
+            const targetY = -36;
+            const titleRiseT = easeOut(interpolate(progress, 0, 0.26, 0, 1));
+            const initialY = titleRiseT * targetY;
+            const exitOp = interpolate(progress, 0.84, 0.98, 1, 0);
+
             if (heroInitial) {
                 heroInitial.style.transform = `translateY(${initialY}vh)`;
-                heroInitial.style.opacity = initialOp;
+                heroInitial.style.opacity = exitOp;
             }
 
-            // Animate Founder image
+            // 1. Founders thumbnail glides in first (0.14 -> 0.32)
             if (founderImg) {
-                let imgOp = interpolate(progress, 0.14, 0.36, 0, 1);
-                let imgY = interpolate(progress, 0.14, 0.36, 36, 0);
-                let imgScale = 1;
-                
-                if (progress > 0.78) {
-                    imgOp = interpolate(progress, 0.78, 0.96, 1, 0);
-                    imgScale = interpolate(progress, 0.78, 0.96, 1, 0.88);
+                const imgT = easeOut(interpolate(progress, 0.14, 0.32, 0, 1));
+                let imgOp = imgT;
+                let imgY = (1 - imgT) * 36;
+                let imgScale = 0.97 + 0.03 * imgT;
+
+                if (progress > 0.84) {
+                    imgOp = exitOp;
+                    imgScale = interpolate(progress, 0.84, 0.98, 1, 0.92);
                 }
-                
+
                 founderImg.style.opacity = imgOp;
                 founderImg.style.transform = `translateY(${imgY}px) scale(${imgScale})`;
             }
 
-            // Combined intro text (both paragraphs reveal and hold together)
-            let textOp = interpolate(progress, 0.16, 0.38, 0, 1);
-            let textY = interpolate(progress, 0.16, 0.38, 28, 0);
-            if (progress > 0.78) {
-                textOp = interpolate(progress, 0.78, 0.96, 1, 0);
-                textY = 0;
+            // 2. Intro paragraph 1 staggers in clearly after thumbnail (0.30 -> 0.46)
+            if (phase1Text) {
+                const p1T = easeOut(interpolate(progress, 0.30, 0.46, 0, 1));
+                const p1Op = progress > 0.84 ? exitOp : p1T;
+                const p1Y = progress > 0.84 ? 0 : (1 - p1T) * 26;
+                phase1Text.style.display = '';
+                phase1Text.style.opacity = p1Op;
+                phase1Text.style.transform = `translateY(${p1Y}px)`;
+                phase1Text.style.pointerEvents = (p1Op > 0.5) ? 'auto' : 'none';
             }
-            [phase1Text, phase2Text].forEach((el) => {
-                if (!el) return;
-                el.style.display = '';
-                el.style.opacity = textOp;
-                el.style.transform = `translateY(${textY}px)`;
-                el.style.pointerEvents = (textOp > 0.5) ? 'auto' : 'none';
-            });
 
-            // Animate CTA Button
+            // 3. Intro paragraph 2 follows in a gentle beat (0.40 -> 0.56)
+            if (phase2Text) {
+                const p2T = easeOut(interpolate(progress, 0.40, 0.56, 0, 1));
+                const p2Op = progress > 0.84 ? exitOp : p2T;
+                const p2Y = progress > 0.84 ? 0 : (1 - p2T) * 22;
+                phase2Text.style.display = '';
+                phase2Text.style.opacity = p2Op;
+                phase2Text.style.transform = `translateY(${p2Y}px)`;
+                phase2Text.style.pointerEvents = (p2Op > 0.5) ? 'auto' : 'none';
+            }
+
+            // 4. CTA button completes the sequence (0.50 -> 0.64), then holds cleanly until 0.84
             if (heroCta) {
-                let ctaOp = interpolate(progress, 0.22, 0.42, 0, 1);
-                let ctaY = interpolate(progress, 0.22, 0.42, 24, 0);
-                if (progress > 0.78) {
-                    ctaOp = interpolate(progress, 0.78, 0.96, 1, 0);
-                }
+                const ctaT = easeOut(interpolate(progress, 0.50, 0.64, 0, 1));
+                const ctaOp = progress > 0.84 ? exitOp : ctaT;
+                const ctaY = progress > 0.84 ? 0 : (1 - ctaT) * 18;
                 heroCta.style.opacity = ctaOp;
                 heroCta.style.transform = `translateY(${ctaY}px)`;
                 heroCta.style.pointerEvents = (ctaOp > 0.1) ? 'auto' : 'none';
