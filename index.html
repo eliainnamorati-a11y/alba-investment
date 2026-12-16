@@ -6,8 +6,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=block" rel="stylesheet">
-    <link rel="preload" href="assets/images/hero-video-poster.webp" as="image" type="image/webp">
-    <link rel="preload" href="assets/video/hero-background.mp4" as="video" type="video/mp4">
+    <link rel="preload" href="assets/images/hero-video-poster.webp" as="image" type="image/webp" fetchpriority="high">
+    <link rel="preload" href="assets/video/hero-background.mp4" as="video" type="video/mp4" fetchpriority="high">
+    <link rel="preload" href="assets/images/mission-geneva-sketch.webp" as="image" type="image/webp">
+    <link rel="preload" href="assets/images/mission-geneva-watercolor.webp" as="image" type="image/webp">
     <link rel="preload" href="assets/sequences/jet-deau/ezgif-frame-001.jpg" as="image">
     <link rel="preload" href="assets/sequences/cathedral/ezgif-frame-001.jpg" as="image">
     <title>Alba Investment Partners | Swiss Asset & Wealth Management | Geneva</title>
@@ -149,7 +151,7 @@
             top: 0;
             left: 0;
             width: 100%;
-            padding: 0 60px;
+            padding: 0 max(60px, calc((100% - 1400px) / 2));
             height: 80px;
             box-sizing: border-box;
             display: flex;
@@ -277,8 +279,8 @@
         .initial-content {
             position: absolute;
             bottom: 12vh; /* Bottom load constraint */
-            left: 60px; /* Exactly matches navbar padding */
-            width: calc(100% - 120px);
+            left: max(60px, calc((100% - 1400px) / 2)); /* Exactly matches navbar padding */
+            width: min(1400px, calc(100% - 120px));
             transform-origin: top left;
             will-change: transform;
             pointer-events: auto;
@@ -294,7 +296,7 @@
         }
 
         .initial-content h1 {
-            font-size: 4.8vw;
+            font-size: clamp(3rem, 4.8vw, 5.2rem);
             line-height: 1.05;
             max-width: 90%;
             margin: 0;
@@ -306,8 +308,8 @@
         .secondary-content {
             position: absolute;
             bottom: 10vh; /* Same geometric baseline as title */
-            left: 60px; /* Exactly matches navbar padding */
-            width: calc(100% - 120px);
+            left: max(60px, calc((100% - 1400px) / 2)); /* Exactly matches navbar padding */
+            width: min(1400px, calc(100% - 120px));
             pointer-events: auto;
         }
 
@@ -411,7 +413,7 @@
             bottom: 30px;
             left: 0;
             width: 100%;
-            padding: 0 60px; /* Perfectly aligned with navigation bar / hero text */
+            padding: 0 max(60px, calc((100% - 1400px) / 2)); /* Perfectly aligned with navigation bar / hero text */
             box-sizing: border-box;
             z-index: 3;
             display: flex;
@@ -446,13 +448,20 @@
             background-color: #ffffff; /* Perfectly matched to the 'new bridge' pure white sequence */
             border-top: 1px solid rgba(0,0,0,0.05);
             border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 0 max(60px, calc((100% - 1400px) / 2));
+            box-sizing: border-box;
             transition: background-color 0.5s ease;
         }
 
         .text-column {
             width: 50%;
-            padding-left: 10%;
+            padding-left: 0;
             padding-right: 5%;
+        }
+
+        .scrollytelling-wrapper.scrolly-reverse .text-column {
+            padding-left: 5%;
+            padding-right: 0;
         }
 
         .canvas-column {
@@ -945,7 +954,7 @@
                 position: relative !important;
                 height: auto !important;
                 min-height: unset !important;
-                padding-bottom: 0 !important;
+                padding: 0 !important;
                 margin-bottom: 0 !important;
             }
             .canvas-column {
@@ -975,7 +984,8 @@
                 margin-top: 0 !important;
                 transform: scale(1.18) !important;
             }
-            .text-column {
+            .text-column,
+            .scrollytelling-wrapper.scrolly-reverse .text-column {
                 position: relative !important;
                 z-index: 5;
                 width: 100% !important;
@@ -992,13 +1002,16 @@
                 padding-bottom: 20px !important;
                 text-align: left;
             }
+            #mission-section,
             #scroll-section-2 {
                 display: flex !important;
                 flex-direction: column !important;
             }
+            #mission-section .canvas-column,
             #scroll-section-2 .canvas-column {
                 order: 1 !important;
             }
+            #mission-section .text-column,
             #scroll-section-2 .text-column {
                 order: 2 !important;
             }
@@ -1007,30 +1020,9 @@
             .normal-section h2, .step h2 { font-size: 2.2rem; letter-spacing: -1px; }
 
             /* Our Mission Section on Mobile */
-            #mission-section {
-                padding: 45px 6% 35px 6% !important;
-            }
-            #mission-section > div {
-                gap: 22px !important;
-            }
-            #mission-section h2 {
-                font-size: clamp(1.5rem, 5.0vw, 1.85rem) !important;
-                line-height: 1.15 !important;
-                letter-spacing: -0.5px !important;
-            }
-            #mission-section .fade-up.delay-1[style*="width: 40px"] {
-                margin-top: 14px !important;
-                margin-bottom: 18px !important;
-            }
-            #mission-section p.delay-1 {
-                font-size: clamp(1.22rem, 4.0vw, 1.45rem) !important;
+            #mission-section .text-column h3 {
+                font-size: 1.15rem !important;
                 line-height: 1.45 !important;
-                margin: 0 0 16px 0 !important;
-                letter-spacing: -0.3px !important;
-            }
-            #mission-section p.delay-2 {
-                font-size: 0.95rem !important;
-                line-height: 1.65 !important;
             }
             .section-desc { font-size: 1.05rem; margin: 0 0 25px 0; }
             .stats-grid, .features-grid { grid-template-columns: 1fr; gap: 30px; }
@@ -1252,6 +1244,141 @@
         }
     </script>
     <style id="alba-mobile-system">
+        /* Insights Sub-Menu (Data Room Direct Access) */
+        .nav-dropdown {
+            position: relative;
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+        .nav-dropdown-trigger {
+            gap: 6px;
+        }
+        .nav-dropdown-caret {
+            opacity: 0.72;
+            margin-top: 1px;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+        }
+        .nav-dropdown:hover .nav-dropdown-caret,
+        .nav-dropdown:focus-within .nav-dropdown-caret {
+            transform: rotate(180deg);
+            opacity: 1;
+        }
+        .nav-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            min-width: 228px;
+            padding: 8px 0;
+            background: rgba(20, 48, 28, 0.96);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 3px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(6px);
+            transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.22s ease;
+            z-index: 1200;
+        }
+        .nav-dropdown-menu::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 0;
+            right: 0;
+            height: 12px;
+        }
+        .nav-dropdown:hover .nav-dropdown-menu,
+        .nav-dropdown:focus-within .nav-dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        .navbar.navbar-scrolled .nav-dropdown-menu,
+        .navbar[data-light-page="true"] .nav-dropdown-menu {
+            background: #ffffff;
+            border: 1px solid rgba(20, 48, 28, 0.1);
+            box-shadow: 0 18px 42px rgba(20, 48, 28, 0.12);
+        }
+        .nav-links .nav-dropdown-item {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            justify-content: center !important;
+            gap: 3px !important;
+            height: auto !important;
+            padding: 11px 18px !important;
+            text-decoration: none !important;
+            text-transform: none !important;
+            letter-spacing: 0.2px !important;
+            color: #ffffff !important;
+            transition: background-color 0.2s ease, color 0.2s ease !important;
+        }
+        .nav-links .nav-dropdown-item::after {
+            display: none !important;
+        }
+        .nav-links .nav-dropdown-item:hover {
+            background-color: rgba(207, 168, 95, 0.14) !important;
+            color: #ffffff !important;
+        }
+        .navbar.navbar-scrolled .nav-links .nav-dropdown-item,
+        .navbar[data-light-page="true"] .nav-links .nav-dropdown-item {
+            color: var(--accent, #14301c) !important;
+        }
+        .navbar.navbar-scrolled .nav-links .nav-dropdown-item:hover,
+        .navbar[data-light-page="true"] .nav-links .nav-dropdown-item:hover {
+            background-color: rgba(20, 48, 28, 0.045) !important;
+            color: var(--accent, #14301c) !important;
+        }
+        .nav-dropdown-label {
+            font-family: 'Aperto', 'Georgia', serif;
+            font-size: 0.98rem;
+            font-weight: 400;
+            line-height: 1.25;
+            color: inherit;
+        }
+        .nav-dropdown-sub {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.67rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold, #cfa85f);
+            font-weight: 500;
+            transition: transform 0.25s ease;
+        }
+        .nav-links .nav-dropdown-item:hover .nav-dropdown-sub {
+            transform: translateX(3px);
+        }
+        .drawer-subnav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-left: 16px;
+            margin-top: -10px;
+            border-left: 1px solid rgba(207, 168, 95, 0.45);
+        }
+        .drawer-sublink {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.78);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.25s ease, transform 0.25s ease;
+        }
+        .drawer-sublink:hover,
+        .drawer-sublink:active {
+            color: var(--gold, #cfa85f);
+            transform: translateX(4px);
+        }
+
         /* Mobile Navigation Toggle & Full-Screen Luxury Drawer */
         .alba-mobile-toggle {
             display: none;
@@ -1500,7 +1627,16 @@
             <a href="about.html">About Us</a>
             <a href="investment-approach.html">Investment Approach</a>
             <a href="our-people.html">Our People</a>
-            <a href="insights.html">Insights</a>
+            <div class="nav-dropdown">
+                <a href="insights.html" class="nav-dropdown-trigger">Insights<svg class="nav-dropdown-caret" width="9" height="6" viewBox="0 0 9 6" fill="none" aria-hidden="true"><path d="M1 1L4.5 4.5L8 1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <div class="nav-dropdown-menu" role="menu">
+                    <!-- Direct Data Room link for existing partners (swap href if external portal URL is used) -->
+                    <a href="data-room.html" class="nav-dropdown-item" role="menuitem">
+                        <span class="nav-dropdown-label">Data Room</span>
+                        <span class="nav-dropdown-sub">Direct Partner Access &rarr;</span>
+                    </a>
+                </div>
+            </div>
         </div>
             <button class="alba-mobile-toggle" id="alba-mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
             <span class="toggle-bar"></span>
@@ -1522,6 +1658,9 @@
                 <a href="investment-approach.html" class="drawer-link">Investment Approach</a>
                 <a href="our-people.html" class="drawer-link">Our People</a>
                 <a href="insights.html" class="drawer-link">Insights</a>
+                <div class="drawer-subnav">
+                    <a href="data-room.html" class="drawer-sublink">Data Room <span class="btn-arrow">&rarr;</span></a>
+                </div>
             </nav>
             <div class="drawer-actions">
                 <a href="aco-newsletter-subscription.html" class="drawer-action-btn">
@@ -1541,10 +1680,62 @@
     <div class="hero-container" id="hero-section">
         <div class="hero-sticky">
             <div class="hero-bg">
-                <video autoplay loop muted playsinline poster="assets/images/hero-video-poster.webp">
+                <video id="hero-bg-video" autoplay loop muted playsinline webkit-playsinline preload="auto" fetchpriority="high" disablepictureinpicture poster="assets/images/hero-video-poster.webp">
                     <source src="assets/video/hero-background.mp4" type="video/mp4">
                 </video>
             </div>
+            <script>
+                (function initHeroVideo() {
+                    const video = document.getElementById('hero-bg-video');
+                    if (!video) return;
+                    video.muted = true;
+                    video.defaultMuted = true;
+                    video.playsInline = true;
+
+                    let readySignaled = false;
+                    function signalVideoReady() {
+                        if (readySignaled) return;
+                        readySignaled = true;
+                        window.__albaHeroVideoReady = true;
+                        window.dispatchEvent(new Event('alba:hero-video-ready'));
+                    }
+
+                    function tryPlay() {
+                        const playPromise = video.play();
+                        if (playPromise && typeof playPromise.catch === 'function') {
+                            playPromise.catch(() => {
+                                // Fallback for strict mobile power-saving modes: start on first interaction
+                                const resume = () => {
+                                    video.muted = true;
+                                    video.play().catch(() => {});
+                                    window.removeEventListener('touchstart', resume);
+                                    window.removeEventListener('pointerdown', resume);
+                                };
+                                window.addEventListener('touchstart', resume, { passive: true, once: true });
+                                window.addEventListener('pointerdown', resume, { passive: true, once: true });
+                            });
+                        }
+                    }
+
+                    video.addEventListener('playing', signalVideoReady, { once: true });
+                    video.addEventListener('canplaythrough', signalVideoReady, { once: true });
+                    video.addEventListener('loadeddata', tryPlay, { once: true });
+                    video.addEventListener('canplay', tryPlay, { once: true });
+
+                    document.addEventListener('visibilitychange', () => {
+                        if (!document.hidden && video.paused) tryPlay();
+                    });
+
+                    if (video.readyState >= 3) {
+                        tryPlay();
+                        signalVideoReady();
+                    } else {
+                        tryPlay();
+                    }
+                    // Guarantee downstream scroll sequences always start loading promptly
+                    setTimeout(signalVideoReady, 1200);
+                })();
+            </script>
             
             <!-- Hero Wrapper for Text and Content -->
             <div class="hero-content">
@@ -1593,14 +1784,17 @@
         </div>
     </div>
 
-    <!-- Our Mission Section -->
+    <!-- Scrollytelling Section 0: Our Mission (Image Right) -->
     <style>
         .mission-scrub-word {
-            color: rgba(20, 48, 28, 0.18);
+            color: rgba(20, 48, 28, 0.22);
             transition: color 0.35s ease;
         }
         .mission-scrub-word.is-dark {
             color: var(--accent);
+        }
+        #mission-canvas {
+            clip-path: none;
         }
         @media (prefers-reduced-motion: reduce) {
             .mission-scrub-word {
@@ -1609,53 +1803,263 @@
             }
         }
     </style>
-    <div class="normal-section" id="mission-section" style="padding: clamp(120px, 16vh, 180px) 10%; background: #ffffff; position: relative; z-index: 5;">
-        <div style="display: flex; gap: 90px; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; align-items: flex-start;">
-            <div style="flex: 1 1 350px;">
-                <h2 class="fade-up" style="font-size: 3.1rem; font-family: 'Aperto', serif; font-weight: 300; line-height: 1.1; margin: 0; color: var(--accent); letter-spacing: -1px;">Our<br>Mission</h2>
-                <div class="fade-up delay-1" style="width: 40px; height: 1px; background: var(--gold); margin-top: 30px;"></div>
+    <div class="scrollytelling-wrapper" id="mission-section" style="background-color: #ffffff; height: 140vh; border-top: none;">
+        <div class="text-column">
+            <div class="step" style="position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 100px;">
+                <h2 class="fade-up">Our Mission</h2>
+                <h3 id="mission-scrub-text" class="fade-up delay-1" style="font-family: 'Inter', sans-serif; font-size: 1.35rem; color: var(--accent); margin: 0 0 15px 0; font-weight: 500; max-width: 700px; text-align: left; line-height: 1.45;">Independent in judgment. Rigorous in research. Prudent with risk. Invested alongside our clients.</h3>
+                <p class="fade-up delay-2" style="font-size: 1.15rem; line-height: 1.65; max-width: 700px; text-align: left; color: var(--text-secondary); margin: 0;">We build credit solutions around each investor’s needs, and back our judgment with our own capital. Skin in the game matters more than words.</p>
             </div>
-            <div style="flex: 2 1 600px;">
-                <p id="mission-scrub-text" class="delay-1" style="font-family: 'Aperto', serif; font-size: 2.15rem; color: var(--accent); line-height: 1.4; margin: 0 0 34px 0; font-weight: 300; font-style: normal; letter-spacing: -0.5px;">
-                    Independent in judgment. Rigorous in research. Prudent with risk. Invested alongside our clients.
-                </p>
-                <p class="fade-up delay-2" style="font-family: 'Inter', sans-serif; font-size: 1.15rem; color: var(--text-secondary); line-height: 1.85; margin: 0; max-width: 800px; font-weight: 300;">
-                    We build credit solutions around each investor’s needs, and back our judgment with our own capital. Skin in the game matters more than words.
-                </p>
+        </div>
+
+        <div class="canvas-column">
+            <div class="canvas-sticky" style="display: flex; align-items: center; justify-content: center; background-color: #ffffff;">
+                <canvas id="mission-canvas" width="1920" height="1080" style="width: 100%; height: auto; max-height: 88vh; object-fit: contain; border-radius: 4px; padding: 0 3%; transform: scale(1.15); transform-origin: center;"></canvas>
             </div>
         </div>
     </div>
     <script>
-        (function initMissionTextDarken() {
+        (function initMissionAnimation() {
+            const section = document.getElementById('mission-section');
+            const canvas = document.getElementById('mission-canvas');
             const textEl = document.getElementById('mission-scrub-text');
-            if (!textEl) return;
+            if (!section || !canvas) return;
 
-            const words = textEl.textContent.trim().split(/\s+/);
-            textEl.textContent = '';
-            const spans = words.map((word, idx) => {
-                const span = document.createElement('span');
-                span.className = 'mission-scrub-word';
-                span.textContent = idx < words.length - 1 ? word + ' ' : word;
-                textEl.appendChild(span);
-                return span;
-            });
+            const ctx = canvas.getContext('2d', { alpha: false });
+            if (!ctx) return;
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
 
-            function updateMissionScrub() {
-                const rect = textEl.getBoundingClientRect();
-                const winH = window.innerHeight || document.documentElement.clientHeight;
-                const startY = winH * 0.86;
-                const endY = winH * 0.34;
-                const progress = Math.max(0, Math.min(1, (startY - rect.top) / Math.max(1, startY - endY)));
-                const revealCount = Math.round(progress * spans.length);
+            // Wrap Mission lead statement words for synchronized scroll-darkening reveal
+            let spans = [];
+            if (textEl) {
+                const words = textEl.textContent.trim().split(/\s+/);
+                textEl.textContent = '';
+                spans = words.map((word, idx) => {
+                    const span = document.createElement('span');
+                    span.className = 'mission-scrub-word';
+                    span.textContent = idx < words.length - 1 ? word + ' ' : word;
+                    textEl.appendChild(span);
+                    return span;
+                });
+            }
 
-                for (let i = 0; i < spans.length; i++) {
-                    spans[i].classList.toggle('is-dark', i < revealCount);
+            // Pixel-aligned Geneva Pont de la Machine ink sketch + finished watercolor layers
+            const sketchImg = new Image();
+            const waterImg = new Image();
+            let sketchReady = false;
+            let waterReady = false;
+
+            // Offscreen compositing buffers (soft watercolor mask rendered at 1/5 scale for silky wet-edge feathering)
+            const W = 1920, H = 1080;
+            const MW = 384, MH = 216;
+
+            const maskCanvas = document.createElement('canvas');
+            maskCanvas.width = MW;
+            maskCanvas.height = MH;
+            const maskCtx = maskCanvas.getContext('2d');
+
+            const layerCanvas = document.createElement('canvas');
+            layerCanvas.width = W;
+            layerCanvas.height = H;
+            const layerCtx = layerCanvas.getContext('2d');
+
+            // Architectural ink draw-in zones (progress 0.0 -> 0.42)
+            const inkZones = [
+                { x: 0.45, y: 0.48, rx: 0.24, ry: 0.22, t0: 0.00, t1: 0.26, seed: 1.1 },
+                { x: 0.34, y: 0.50, rx: 0.22, ry: 0.20, t0: 0.04, t1: 0.30, seed: 2.3 },
+                { x: 0.58, y: 0.56, rx: 0.24, ry: 0.19, t0: 0.07, t1: 0.33, seed: 3.7 },
+                { x: 0.72, y: 0.54, rx: 0.22, ry: 0.20, t0: 0.11, t1: 0.37, seed: 4.9 },
+                { x: 0.24, y: 0.46, rx: 0.20, ry: 0.22, t0: 0.13, t1: 0.38, seed: 6.1 },
+                { x: 0.48, y: 0.72, rx: 0.34, ry: 0.22, t0: 0.15, t1: 0.42, seed: 7.4 }
+            ];
+
+            // Organic wet-on-wet watercolor bloom zones (progress 0.20 -> 0.94)
+            const washZones = [
+                { x: 0.45, y: 0.47, rx: 0.20, ry: 0.21, t0: 0.20, t1: 0.60, seed: 0.5 }, // Central pavilion limestone
+                { x: 0.34, y: 0.50, rx: 0.19, ry: 0.19, t0: 0.26, t1: 0.66, seed: 1.8 }, // Left neoclassical wing
+                { x: 0.56, y: 0.57, rx: 0.20, ry: 0.17, t0: 0.32, t1: 0.72, seed: 3.1 }, // Central bridge arch
+                { x: 0.71, y: 0.57, rx: 0.20, ry: 0.18, t0: 0.38, t1: 0.77, seed: 4.4 }, // Right bridge arches
+                { x: 0.42, y: 0.71, rx: 0.25, ry: 0.18, t0: 0.40, t1: 0.83, seed: 5.7 }, // Rhône sage-teal reflections
+                { x: 0.64, y: 0.72, rx: 0.25, ry: 0.18, t0: 0.46, t1: 0.87, seed: 7.0 }, // Right water wash
+                { x: 0.23, y: 0.44, rx: 0.19, ry: 0.22, t0: 0.48, t1: 0.89, seed: 8.3 }, // Left willow & facades
+                { x: 0.74, y: 0.45, rx: 0.20, ry: 0.20, t0: 0.52, t1: 0.92, seed: 9.6 }, // Right poplars & quay
+                { x: 0.27, y: 0.70, rx: 0.22, ry: 0.18, t0: 0.56, t1: 0.95, seed: 10.9 } // Left river reflections
+            ];
+
+            function easeOutCubic(t) {
+                return 1 - Math.pow(1 - t, 3);
+            }
+
+            // Draws a multi-lobed irregular watercolor/ink mask cluster so blooms feel genuinely hand-painted
+            function drawOrganicMask(zones, progress) {
+                maskCtx.clearRect(0, 0, MW, MH);
+                for (let z = 0; z < zones.length; z++) {
+                    const zone = zones[z];
+                    const raw = (progress - zone.t0) / (zone.t1 - zone.t0);
+                    if (raw <= 0) continue;
+                    const t = easeOutCubic(Math.min(1, raw));
+
+                    const cx = zone.x * MW;
+                    const cy = zone.y * MH;
+                    const baseRx = zone.rx * MW * (0.22 + 0.95 * t);
+                    const baseRy = zone.ry * MH * (0.22 + 0.95 * t);
+
+                    // 5 slightly offset lobes per bloom zone for organic wet-paper contour
+                    for (let k = 0; k < 5; k++) {
+                        const ang = zone.seed + k * 1.2566;
+                        const dist = k === 0 ? 0 : (0.26 + 0.12 * Math.sin(zone.seed * 3 + k)) * t;
+                        const lx = cx + Math.cos(ang) * baseRx * dist;
+                        const ly = cy + Math.sin(ang) * baseRy * dist;
+                        const r = Math.max(4, (baseRx + baseRy) * 0.5 * (k === 0 ? 0.92 : 0.62 + 0.14 * Math.cos(zone.seed + k * 2)));
+
+                        const grad = maskCtx.createRadialGradient(lx, ly, r * 0.12, lx, ly, r);
+                        const peak = Math.min(1, t * 1.35);
+                        grad.addColorStop(0, `rgba(0,0,0,${peak.toFixed(3)})`);
+                        grad.addColorStop(0.58, `rgba(0,0,0,${(peak * 0.78).toFixed(3)})`);
+                        grad.addColorStop(1, 'rgba(0,0,0,0)');
+
+                        maskCtx.fillStyle = grad;
+                        maskCtx.beginPath();
+                        maskCtx.arc(lx, ly, r, 0, Math.PI * 2);
+                        maskCtx.fill();
+                    }
                 }
             }
 
-            window.addEventListener('scroll', updateMissionScrub, { passive: true });
-            window.addEventListener('resize', updateMissionScrub, { passive: true });
-            updateMissionScrub();
+            function renderMissionFrame(p) {
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, W, H);
+                if (!sketchReady && !waterReady) return;
+
+                // 1. Delicate architectural under-sketch always lightly visible, sketching in crisp ink across p: 0 -> 0.44
+                if (sketchReady) {
+                    const baseGhost = 0.22 + 0.78 * Math.min(1, Math.max(0, (p - 0.28) / 0.24));
+                    ctx.save();
+                    ctx.globalAlpha = baseGhost;
+                    ctx.drawImage(sketchImg, 0, 0, W, H);
+                    ctx.restore();
+
+                    if (p > 0.005 && p < 0.55) {
+                        drawOrganicMask(inkZones, p);
+                        layerCtx.clearRect(0, 0, W, H);
+                        layerCtx.globalCompositeOperation = 'source-over';
+                        layerCtx.drawImage(sketchImg, 0, 0, W, H);
+                        layerCtx.globalCompositeOperation = 'destination-in';
+                        layerCtx.drawImage(maskCanvas, 0, 0, W, H);
+                        layerCtx.globalCompositeOperation = 'source-over';
+
+                        ctx.drawImage(layerCanvas, 0, 0, W, H);
+                    }
+                }
+
+                // 2. Organic watercolor washes blooming across p: 0.20 -> 1.00
+                if (waterReady && p > 0.20) {
+                    if (p >= 0.995) {
+                        ctx.drawImage(waterImg, 0, 0, W, H);
+                    } else {
+                        drawOrganicMask(washZones, p);
+                        layerCtx.clearRect(0, 0, W, H);
+                        layerCtx.globalCompositeOperation = 'source-over';
+                        layerCtx.drawImage(waterImg, 0, 0, W, H);
+                        layerCtx.globalCompositeOperation = 'destination-in';
+                        layerCtx.drawImage(maskCanvas, 0, 0, W, H);
+                        layerCtx.globalCompositeOperation = 'source-over';
+
+                        ctx.drawImage(layerCanvas, 0, 0, W, H);
+
+                        // Gentle final full-wash glaze across p: 0.80 -> 1.00 for complete seamless edges
+                        if (p > 0.80) {
+                            const finishAlpha = easeOutCubic((p - 0.80) / 0.20);
+                            ctx.save();
+                            ctx.globalAlpha = finishAlpha;
+                            ctx.drawImage(waterImg, 0, 0, W, H);
+                            ctx.restore();
+                        }
+                    }
+                }
+            }
+
+            const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let targetProgress = prefersReducedMotion ? 1 : 0;
+            let currentProgress = prefersReducedMotion ? 1 : 0;
+            let lastDrawnProgress = -1;
+
+            function onAssetReady() {
+                lastDrawnProgress = -1;
+                renderMissionFrame(currentProgress);
+            }
+
+            sketchImg.onload = () => { sketchReady = true; onAssetReady(); };
+            waterImg.onload = () => { waterReady = true; onAssetReady(); };
+            sketchImg.src = 'assets/images/mission-geneva-sketch.webp';
+            waterImg.src = 'assets/images/mission-geneva-watercolor.webp';
+
+            if (prefersReducedMotion) {
+                for (let i = 0; i < spans.length; i++) spans[i].classList.add('is-dark');
+                return;
+            }
+
+            function updateMissionLoop() {
+                const isMobile = window.innerWidth <= 900;
+                const rect = section.getBoundingClientRect();
+                const winH = window.innerHeight || document.documentElement.clientHeight;
+                const isVisible = rect.bottom >= 0 && rect.top <= winH;
+
+                if (isVisible) {
+                    if (isMobile) {
+                        const cRect = canvas.getBoundingClientRect();
+                        const rawP = (winH - cRect.top) / (winH * 0.72);
+                        targetProgress = Math.max(0, Math.min(1, rawP));
+                    } else {
+                        const scrollable = rect.height - winH;
+                        if (scrollable > 0) {
+                            const entryDistance = winH * 0.55;
+                            const totalTravel = entryDistance + scrollable;
+                            const rawP = (entryDistance - rect.top) / totalTravel;
+                            targetProgress = Math.max(0, Math.min(1, rawP));
+                        }
+                    }
+                } else if (rect.bottom < 0) {
+                    targetProgress = 1;
+                } else if (rect.top > winH) {
+                    targetProgress = 0;
+                }
+
+                // Smooth LERP momentum matching Jet d'Eau & Cathedral canvases
+                const diff = targetProgress - currentProgress;
+                if (Math.abs(diff) > 0.0005) {
+                    currentProgress += diff * 0.22;
+                } else {
+                    currentProgress = targetProgress;
+                }
+
+                if (Math.abs(currentProgress - lastDrawnProgress) > 0.0008 || lastDrawnProgress === -1) {
+                    renderMissionFrame(currentProgress);
+                    lastDrawnProgress = currentProgress;
+                }
+
+                // Synchronize word-darkening reveal on the lead mission statement
+                if (spans.length > 0 && textEl) {
+                    let wordProgress;
+                    if (isMobile) {
+                        const tRect = textEl.getBoundingClientRect();
+                        const startY = winH * 0.90;
+                        const endY = winH * 0.45;
+                        wordProgress = Math.max(0, Math.min(1, (startY - tRect.top) / Math.max(1, startY - endY)));
+                    } else {
+                        wordProgress = Math.max(0, Math.min(1, (currentProgress - 0.05) / 0.55));
+                    }
+                    const revealCount = Math.round(wordProgress * spans.length);
+                    for (let i = 0; i < spans.length; i++) {
+                        spans[i].classList.toggle('is-dark', i < revealCount);
+                    }
+                }
+
+                requestAnimationFrame(updateMissionLoop);
+            }
+
+            requestAnimationFrame(updateMissionLoop);
         })();
     </script>
 
@@ -2033,12 +2437,12 @@
             z-index: 20;
             overflow: hidden;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 90px 8% 45px;
+            padding: 90px max(60px, calc((100% - 1400px) / 2)) 45px;
             font-family: 'Inter', sans-serif;
         }
 
         .footer-main {
-            max-width: 1280px;
+            max-width: 1400px;
             margin: 0 auto;
             position: relative;
             z-index: 2;
@@ -3110,23 +3514,42 @@
             }
         });
 
-        // 2. High-speed Stride Loading: Jet d'Eau is Section 1 (load every 2nd keyframe = 60 keyframes ready in ~150ms)
-        for (let i = 2; i < frameCount; i += 2) {
-            loadFrame('jet', i);
-        }
-        for (let i = 3; i < frameCount; i += 3) {
-            loadFrame('cath', i);
+        // 2. Video-first controlled queue: keep 100% bandwidth free for hero video startup, then stream keyframes smoothly
+        function startSequenceQueue() {
+            const queue = [];
+            for (let i = 4; i < frameCount; i += 4) queue.push(['jet', i]);
+            for (let i = 4; i < frameCount; i += 4) queue.push(['cath', i]);
+            for (let i = 2; i < frameCount; i += 4) queue.push(['jet', i]);
+            for (let i = 2; i < frameCount; i += 4) queue.push(['cath', i]);
+            for (let i = 1; i < frameCount; i += 2) queue.push(['jet', i]);
+            for (let i = 1; i < frameCount; i += 2) queue.push(['cath', i]);
+
+            const MAX_CONCURRENT = 6;
+            let cursor = 0;
+
+            function pump() {
+                if (cursor >= queue.length) return;
+                const [type, idx] = queue[cursor++];
+                loadFrame(type, idx, () => pump());
+            }
+
+            for (let k = 0; k < MAX_CONCURRENT; k++) {
+                pump();
+            }
         }
 
-        // 3. Promptly backfill remaining frames for full 60fps watercolor definition
-        setTimeout(() => {
-            for (let i = 1; i < frameCount; i += 2) {
-                loadFrame('jet', i);
-            }
-            for (let i = 1; i < frameCount; i++) {
-                if (i % 3 !== 0) loadFrame('cath', i);
-            }
-        }, 30);
+        if (window.__albaHeroVideoReady) {
+            startSequenceQueue();
+        } else {
+            let queueStarted = false;
+            const kick = () => {
+                if (queueStarted) return;
+                queueStarted = true;
+                startSequenceQueue();
+            };
+            window.addEventListener('alba:hero-video-ready', kick, { once: true });
+            setTimeout(kick, 1400);
+        }
 
         const sectionJet = document.getElementById('scroll-section-1');
         const sectionCath = document.getElementById('scroll-section-2');

@@ -184,7 +184,7 @@
             top: 0;
             left: 0;
             width: 100%;
-            padding: 0 60px;
+            padding: 0 max(60px, calc((100% - 1400px) / 2));
             height: 80px;
             box-sizing: border-box;
             display: flex;
@@ -1284,6 +1284,141 @@
 <style> .navbar { border-bottom: 1px solid rgba(255,255,255,0.2) !important; } </style>
     <script>sessionStorage.setItem("alba_visited", "true");</script>
     <style id="alba-mobile-system">
+        /* Insights Sub-Menu (Data Room Direct Access) */
+        .nav-dropdown {
+            position: relative;
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+        .nav-dropdown-trigger {
+            gap: 6px;
+        }
+        .nav-dropdown-caret {
+            opacity: 0.72;
+            margin-top: 1px;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+        }
+        .nav-dropdown:hover .nav-dropdown-caret,
+        .nav-dropdown:focus-within .nav-dropdown-caret {
+            transform: rotate(180deg);
+            opacity: 1;
+        }
+        .nav-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            min-width: 228px;
+            padding: 8px 0;
+            background: rgba(20, 48, 28, 0.96);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 3px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(6px);
+            transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.22s ease;
+            z-index: 1200;
+        }
+        .nav-dropdown-menu::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 0;
+            right: 0;
+            height: 12px;
+        }
+        .nav-dropdown:hover .nav-dropdown-menu,
+        .nav-dropdown:focus-within .nav-dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        .navbar.navbar-scrolled .nav-dropdown-menu,
+        .navbar[data-light-page="true"] .nav-dropdown-menu {
+            background: #ffffff;
+            border: 1px solid rgba(20, 48, 28, 0.1);
+            box-shadow: 0 18px 42px rgba(20, 48, 28, 0.12);
+        }
+        .nav-links .nav-dropdown-item {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            justify-content: center !important;
+            gap: 3px !important;
+            height: auto !important;
+            padding: 11px 18px !important;
+            text-decoration: none !important;
+            text-transform: none !important;
+            letter-spacing: 0.2px !important;
+            color: #ffffff !important;
+            transition: background-color 0.2s ease, color 0.2s ease !important;
+        }
+        .nav-links .nav-dropdown-item::after {
+            display: none !important;
+        }
+        .nav-links .nav-dropdown-item:hover {
+            background-color: rgba(207, 168, 95, 0.14) !important;
+            color: #ffffff !important;
+        }
+        .navbar.navbar-scrolled .nav-links .nav-dropdown-item,
+        .navbar[data-light-page="true"] .nav-links .nav-dropdown-item {
+            color: var(--accent, #14301c) !important;
+        }
+        .navbar.navbar-scrolled .nav-links .nav-dropdown-item:hover,
+        .navbar[data-light-page="true"] .nav-links .nav-dropdown-item:hover {
+            background-color: rgba(20, 48, 28, 0.045) !important;
+            color: var(--accent, #14301c) !important;
+        }
+        .nav-dropdown-label {
+            font-family: 'Aperto', 'Georgia', serif;
+            font-size: 0.98rem;
+            font-weight: 400;
+            line-height: 1.25;
+            color: inherit;
+        }
+        .nav-dropdown-sub {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.67rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold, #cfa85f);
+            font-weight: 500;
+            transition: transform 0.25s ease;
+        }
+        .nav-links .nav-dropdown-item:hover .nav-dropdown-sub {
+            transform: translateX(3px);
+        }
+        .drawer-subnav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-left: 16px;
+            margin-top: -10px;
+            border-left: 1px solid rgba(207, 168, 95, 0.45);
+        }
+        .drawer-sublink {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.78);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.25s ease, transform 0.25s ease;
+        }
+        .drawer-sublink:hover,
+        .drawer-sublink:active {
+            color: var(--gold, #cfa85f);
+            transform: translateX(4px);
+        }
+
         /* Mobile Navigation Toggle & Full-Screen Luxury Drawer */
         .alba-mobile-toggle {
             display: none;
@@ -1518,7 +1653,16 @@
             <a href="about.html">About Us</a>
             <a href="investment-approach.html" style="color: var(--gold)">Investment Approach</a>
             <a href="our-people.html">Our People</a>
-            <a href="insights.html">Insights</a>
+            <div class="nav-dropdown">
+                <a href="insights.html" class="nav-dropdown-trigger">Insights<svg class="nav-dropdown-caret" width="9" height="6" viewBox="0 0 9 6" fill="none" aria-hidden="true"><path d="M1 1L4.5 4.5L8 1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <div class="nav-dropdown-menu" role="menu">
+                    <!-- Direct Data Room link for existing partners (swap href if external portal URL is used) -->
+                    <a href="data-room.html" class="nav-dropdown-item" role="menuitem">
+                        <span class="nav-dropdown-label">Data Room</span>
+                        <span class="nav-dropdown-sub">Direct Partner Access &rarr;</span>
+                    </a>
+                </div>
+            </div>
         </div>
             <button class="alba-mobile-toggle" id="alba-mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
             <span class="toggle-bar"></span>
@@ -1540,6 +1684,9 @@
                 <a href="investment-approach.html" class="drawer-link">Investment Approach</a>
                 <a href="our-people.html" class="drawer-link">Our People</a>
                 <a href="insights.html" class="drawer-link">Insights</a>
+                <div class="drawer-subnav">
+                    <a href="data-room.html" class="drawer-sublink">Data Room <span class="btn-arrow">&rarr;</span></a>
+                </div>
             </nav>
             <div class="drawer-actions">
                 <a href="aco-newsletter-subscription.html" class="drawer-action-btn">
@@ -1561,7 +1708,7 @@
     <style>
         .cc-hero {
             background-color: #f7f9f8; /* Soft Alba off-white */
-            padding: 160px 60px 80px 60px;
+            padding: 160px max(60px, calc((100% - 1400px) / 2)) 80px;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
@@ -1678,7 +1825,7 @@
     </div>
 
     <!-- Investment Approach -->
-    <div class="normal-section" style="padding: 10vh 10% 12vh; background: #ffffff;">
+    <div class="normal-section" style="padding: 10vh max(60px, calc((100% - 1400px) / 2)) 12vh; background: #ffffff;">
         <div style="display: flex; gap: 80px; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; align-items: flex-start;">
             <div style="flex: 1 1 350px;">
                 <h2 class="fade-up specialist-title" style="font-size: clamp(2.1rem, 2.9vw, 3.3rem); font-family: 'Aperto', serif; font-weight: 300; line-height: 1.15; margin: 0; color: var(--accent); letter-spacing: -0.6px;">A Specialist Approach<br>to Global Credit</h2>
@@ -1700,7 +1847,7 @@
         .scroll-approach-section {
             background-color: var(--accent); /* Alba dark green */
             color: #ffffff;
-            padding: 100px 10%;
+            padding: 100px max(60px, calc((100% - 1400px) / 2));
             position: relative;
             z-index: 10;
         }
@@ -1779,7 +1926,7 @@
             font-size: 0.98rem;
             line-height: 1.68;
             margin: 0;
-            max-width: 600px;
+            max-width: 720px;
             font-weight: 300;
         }
         @media (max-width: 900px) {
@@ -1882,7 +2029,7 @@
 
 
     <!-- Where Alpha Comes From Section -->
-    <div class="normal-section fade-up delay-1" style="padding: clamp(72px, 10vh, 110px) 10% clamp(56px, 7vh, 84px); background: #ffffff;">
+    <div class="normal-section fade-up delay-1" style="padding: clamp(72px, 10vh, 110px) max(60px, calc((100% - 1400px) / 2)) clamp(56px, 7vh, 84px); background: #ffffff;">
         <div style="display: flex; gap: 80px; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; align-items: flex-start;">
             <div style="flex: 1 1 350px;">
                 <h2 class="approach-section-title" style="font-size: clamp(2.1rem, 2.9vw, 3.3rem); font-family: 'Aperto', serif; font-weight: 300; line-height: 1.15; margin: 0; color: var(--accent); letter-spacing: -0.6px;">Where Alpha<br>Comes From</h2>
@@ -1915,8 +2062,8 @@
             grid-template-columns: 1fr auto 1fr;
             align-items: center;
             gap: clamp(36px, 4.5vw, 84px);
-            padding: 36px clamp(40px, 6%, 100px);
-            max-width: 1520px;
+            padding: 36px max(60px, calc((100% - 1400px) / 2));
+            max-width: 100%;
             margin: 0 auto;
             overflow: hidden;
             box-sizing: border-box;
@@ -2404,7 +2551,7 @@
     </script>
 
     <!-- Process & Risk Framework Section -->
-    <div class="normal-section fade-up delay-1" style="padding: 15vh 10%; background: #ffffff;">
+    <div class="normal-section fade-up delay-1" style="padding: 15vh max(60px, calc((100% - 1400px) / 2)); background: #ffffff;">
         <div style="display: flex; gap: 80px; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; align-items: flex-start;">
             <div style="flex: 1 1 350px;">
                 <p style="font-family: 'Inter', sans-serif; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 18px;">Qualified Investors</p>
@@ -2437,12 +2584,12 @@
             z-index: 20;
             overflow: hidden;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 90px 8% 45px;
+            padding: 90px max(60px, calc((100% - 1400px) / 2)) 45px;
             font-family: 'Inter', sans-serif;
         }
 
         .footer-main {
-            max-width: 1280px;
+            max-width: 1400px;
             margin: 0 auto;
             position: relative;
             z-index: 2;
