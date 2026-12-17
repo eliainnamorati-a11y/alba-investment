@@ -7,11 +7,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=block" rel="stylesheet">
     <link rel="preload" href="assets/images/hero-video-poster.webp" as="image" type="image/webp" fetchpriority="high">
-    <link rel="preload" href="assets/video/hero-background.mp4" as="video" type="video/mp4" fetchpriority="high">
-    <link rel="preload" href="assets/images/mission-geneva-sketch.webp" as="image" type="image/webp">
-    <link rel="preload" href="assets/images/mission-geneva-watercolor.webp" as="image" type="image/webp">
-    <link rel="preload" href="assets/sequences/jet-deau/ezgif-frame-001.jpg" as="image">
-    <link rel="preload" href="assets/sequences/cathedral/ezgif-frame-001.jpg" as="image">
     <title>Alba Investment Partners | Swiss Asset & Wealth Management | Geneva</title>
     <meta name="description" content="Alba Investment Partners SA is a FINMA-authorised Swiss manager of collective assets, delivering disciplined credit strategies, wealth solutions, and client alignment.">
     <meta name="keywords" content="Alba Investment Partners, Swiss asset management, FINMA authorised manager, private credit Switzerland, wealth management Geneva, alternative credit, credit solutions">
@@ -1060,7 +1055,7 @@
         }
     </style>
     <style>
-        /* Vuna Partners Exact Preloader & Staggered Reveal */
+        /* Editorial Split-Curtain Preloader (Opens Directly Onto Live Hero Video) */
         html.preloader-active {
             overflow: hidden !important;
         }
@@ -1072,20 +1067,69 @@
             height: 100vh;
             height: 100dvh;
             min-height: 100vh;
-            background-color: #f4eee4; /* Luxury warm ivory */
+            background-color: transparent;
             z-index: 999999;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
             pointer-events: all;
-            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: opacity;
+        }
+
+        /* Twin flush warm-ivory panels that part left & right directly over the live hero video */
+        .load-panel {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: calc(50% + 1px);
+            background-color: #f4eee4; /* Luxury warm ivory */
+            z-index: 1;
+            will-change: transform;
+            transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+        }
+
+        .load-panel-left {
+            left: 0;
+            transform: translate3d(0, 0, 0);
+        }
+
+        .load-panel-right {
+            right: 0;
+            transform: translate3d(0, 0, 0);
+        }
+
+        #preloader.is-opening .load-panel-left {
+            transform: translate3d(-101%, 0, 0);
+        }
+
+        #preloader.is-opening .load-panel-right {
+            transform: translate3d(101%, 0, 0);
+        }
+
+        /* Whisper-thin 1px architectural center seam marking the parting line (never expands into a green block) */
+        .load-seam {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 1px;
+            margin-left: -0.5px;
+            background-color: rgba(20, 48, 28, 0.42);
+            z-index: 3;
+            transform-origin: center center;
+            transform: scaleY(0);
+            will-change: transform, opacity;
+            animation: vunaSeamDraw 0.46s cubic-bezier(0.65, 0, 0.35, 1) 1.72s forwards;
+            transition: opacity 0.24s ease;
+        }
+
+        #preloader.is-opening .load-seam {
+            opacity: 0;
         }
 
         .load-text-wrapper {
             position: relative;
-            z-index: 2;
+            z-index: 4;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1094,7 +1138,7 @@
             overflow: hidden; /* Clips the rising ivory veil */
             padding: 6px 36px;
             will-change: opacity, transform;
-            animation: vunaQuoteOut 0.4s cubic-bezier(0.4, 0, 0.2, 1) 1.65s forwards;
+            animation: vunaQuoteOut 0.36s cubic-bezier(0.4, 0, 0.2, 1) 1.54s forwards;
         }
 
         .load-quote {
@@ -1119,22 +1163,7 @@
             pointer-events: none;
             transform: translate3d(0, 0%, 0);
             will-change: transform;
-            animation: vunaBarSlide 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
-        }
-
-        /* GPU-composited vertical hairline -> full-viewport emerald curtain sweep */
-        .load-line {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            background-color: #14301c; /* Unified Alba deep green */
-            z-index: 10;
-            clip-path: inset(50% calc(50% - 0.5px) 50% calc(50% - 0.5px));
-            -webkit-clip-path: inset(50% calc(50% - 0.5px) 50% calc(50% - 0.5px));
-            will-change: clip-path;
-            animation: vunaLineHeight 0.5s cubic-bezier(0.65, 0, 0.35, 1) 1.85s forwards,
-                       vunaLineWidth 0.55s cubic-bezier(0.76, 0, 0.24, 1) 2.35s forwards;
+            animation: vunaBarSlide 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
         }
 
         @keyframes vunaBarSlide {
@@ -1151,26 +1180,9 @@
             100% { opacity: 0; transform: translate3d(0, -8px, 0); }
         }
 
-        @keyframes vunaLineHeight {
-            0% {
-                clip-path: inset(50% calc(50% - 0.5px) 50% calc(50% - 0.5px));
-                -webkit-clip-path: inset(50% calc(50% - 0.5px) 50% calc(50% - 0.5px));
-            }
-            100% {
-                clip-path: inset(0% calc(50% - 0.5px) 0% calc(50% - 0.5px));
-                -webkit-clip-path: inset(0% calc(50% - 0.5px) 0% calc(50% - 0.5px));
-            }
-        }
-
-        @keyframes vunaLineWidth {
-            0% {
-                clip-path: inset(0% calc(50% - 0.5px) 0% calc(50% - 0.5px));
-                -webkit-clip-path: inset(0% calc(50% - 0.5px) 0% calc(50% - 0.5px));
-            }
-            100% {
-                clip-path: inset(0% 0% 0% 0%);
-                -webkit-clip-path: inset(0% 0% 0% 0%);
-            }
+        @keyframes vunaSeamDraw {
+            0% { transform: scaleY(0); }
+            100% { transform: scaleY(1); }
         }
 
         @media (max-width: 600px) {
@@ -1687,7 +1699,9 @@
 </head>
 <body>
     <div id="preloader" class="load-wrapper">
-        <div class="load-line"></div>
+        <div class="load-panel load-panel-left"></div>
+        <div class="load-panel load-panel-right"></div>
+        <div class="load-seam"></div>
         <div class="load-text-wrapper">
             <div class="load-quote">Investing with Insight, Partnering with Integrity.</div>
             <div class="load-bar"></div>
@@ -3448,16 +3462,29 @@
         const acceptBtn = document.getElementById('cookie-accept');
         const rejectBtn = document.getElementById('cookie-reject');
         
+        function showCookieBanner() {
+            if (!banner || localStorage.getItem('alba-cookie-consent')) return;
+            banner.style.display = 'block';
+            // Trigger reflow for animation
+            void banner.offsetWidth;
+            banner.classList.add('show');
+        }
+
         if (banner && !localStorage.getItem('alba-cookie-consent')) {
             const hasActivePreloader = document.documentElement.classList.contains('preloader-active');
-            const cookieDelay = hasActivePreloader ? 4300 : 1000;
-            setTimeout(() => {
-                if (localStorage.getItem('alba-cookie-consent')) return;
-                banner.style.display = 'block';
-                // Trigger reflow for animation
-                void banner.offsetWidth;
-                banner.classList.add('show');
-            }, cookieDelay);
+            if (hasActivePreloader) {
+                let scheduled = false;
+                const scheduleAfterPreloader = () => {
+                    if (scheduled) return;
+                    scheduled = true;
+                    setTimeout(showCookieBanner, 1750);
+                };
+                window.addEventListener('alba:preloader-opening', scheduleAfterPreloader, { once: true });
+                // Fallback in case the event already fired
+                setTimeout(scheduleAfterPreloader, 3400);
+            } else {
+                setTimeout(showCookieBanner, 1000);
+            }
         }
         
         function hideBanner() {
@@ -3514,28 +3541,71 @@
                 return;
             }
 
-            // Dissolve the #14301c curtain smoothly once it finishes sweeping (2.9s) and unlock scroll/pointer immediately
-            setTimeout(() => {
+            const heroVideo = document.getElementById('hero-bg-video');
+            let introReady = false;
+            let videoReady = !heroVideo || heroVideo.readyState >= 2;
+            let opened = false;
+
+            function tryOpenCurtains(force) {
+                if (opened) return;
+                if (!force && (!introReady || !videoReady)) return;
+                opened = true;
+
+                // Ensure the hero video is already playing smoothly right behind the parting ivory panels
+                if (heroVideo && heroVideo.paused) {
+                    heroVideo.muted = true;
+                    heroVideo.play().catch(() => {});
+                }
+
+                // Part the twin ivory panels directly left & right to unveil the live video (no solid green screen)
                 document.documentElement.classList.remove('preloader-active');
                 preloader.style.pointerEvents = 'none';
-                preloader.style.opacity = '0';
+                preloader.classList.add('is-opening');
+                window.dispatchEvent(new Event('alba:preloader-opening'));
 
-                // Kick off staggered navbar & hero entrance visibly as the green curtain melts into the video
-                requestAnimationFrame(() => {
+                // Stagger navbar & hero typography cleanly into view once curtains clear the left/right margins
+                setTimeout(() => {
                     document.body.classList.add('page-revealed');
-                });
+                }, 420);
 
+                // Remove preloader cleanly once the panels clear the screen edges (0.9s transition)
                 setTimeout(() => {
                     preloader.style.display = 'none';
                     preloader.remove();
                     sessionStorage.setItem('alba_visited', 'true');
-                }, 580);
+                }, 960);
 
                 // Clear reveal stagger delays once entrance finishes so hover/scroll transitions respond with zero lag
                 setTimeout(() => {
                     document.body.classList.add('reveal-settled');
-                }, 1450);
-            }, 2900);
+                }, 1700);
+            }
+
+            if (heroVideo && !videoReady) {
+                const onVideoReady = () => {
+                    videoReady = true;
+                    tryOpenCurtains(false);
+                };
+                heroVideo.addEventListener('playing', onVideoReady, { once: true });
+                heroVideo.addEventListener('canplay', onVideoReady, { once: true });
+                heroVideo.addEventListener('canplaythrough', onVideoReady, { once: true });
+                heroVideo.addEventListener('loadeddata', onVideoReady, { once: true });
+                if (heroVideo.paused) {
+                    heroVideo.muted = true;
+                    heroVideo.play().catch(() => {});
+                }
+            }
+
+            // Quote unveils (0.18s->1.38s) -> fades (1.54s->1.90s) -> 1px center seam draws (1.72s->2.18s) -> curtains part directly onto live video
+            setTimeout(() => {
+                introReady = true;
+                tryOpenCurtains(false);
+            }, 2200);
+
+            // Hard cap (3.2s) so slow networks or strict power-saving modes never hang (poster fallback is always ready)
+            setTimeout(() => {
+                tryOpenCurtains(true);
+            }, 3200);
         })();
     </script>
     <script>
