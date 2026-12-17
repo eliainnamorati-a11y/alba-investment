@@ -1061,11 +1061,16 @@
     </style>
     <style>
         /* Vuna Partners Exact Preloader & Staggered Reveal */
+        html.preloader-active {
+            overflow: hidden !important;
+        }
+
         #preloader.load-wrapper {
             position: fixed;
             inset: 0;
             width: 100%;
             height: 100vh;
+            height: 100dvh;
             min-height: 100vh;
             background-color: #f4eee4; /* Luxury warm ivory */
             z-index: 999999;
@@ -1074,7 +1079,8 @@
             justify-content: center;
             overflow: hidden;
             pointer-events: all;
-            transition: opacity 0.45s ease;
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity;
         }
 
         .load-text-wrapper {
@@ -1083,146 +1089,188 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 50px;
+            min-height: 54px;
+            height: auto;
             overflow: hidden; /* Clips the rising ivory veil */
-            padding: 0 40px;
-            animation: vunaQuoteOut 0.45s cubic-bezier(0.4, 0, 0.2, 1) 2.25s forwards;
+            padding: 6px 36px;
+            will-change: opacity, transform;
+            animation: vunaQuoteOut 0.4s cubic-bezier(0.4, 0, 0.2, 1) 1.65s forwards;
         }
 
         .load-quote {
             font-family: 'Aperto', "Georgia", "Times New Roman", serif;
             font-size: clamp(1.15rem, 1.9vw, 1.75rem);
             font-weight: 300;
-            color: #0b110e;
-            line-height: 1.1;
+            color: #14301c;
+            line-height: 1.2;
             letter-spacing: -0.2px;
             margin: 0;
             white-space: nowrap;
         }
 
-        /* The ivory veil sliding up to create the exact partial letter exposure */
+        /* The ivory veil sliding smoothly up to unveil the serif quote */
         .load-bar {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             background-color: #f4eee4;
-            opacity: 0.88;
+            opacity: 0.92;
             pointer-events: none;
-            transform: translateY(0%);
-            animation: vunaBarSlide 1.75s cubic-bezier(0.25, 1, 0.5, 1) 0.35s forwards;
+            transform: translate3d(0, 0%, 0);
+            will-change: transform;
+            animation: vunaBarSlide 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
         }
 
+        /* GPU-composited vertical hairline -> full-viewport emerald curtain sweep */
         .load-line {
             position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 1px;
-            height: 0%;
-            background-color: #081510; /* Dark forest emerald */
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #14301c; /* Unified Alba deep green */
             z-index: 10;
-            will-change: height, width;
-            animation: vunaLineHeight 0.65s cubic-bezier(0.65, 0, 0.35, 1) 2.45s forwards,
-                       vunaLineWidth 0.65s cubic-bezier(0.76, 0, 0.24, 1) 3.1s forwards;
+            clip-path: inset(50% calc(50% - 0.5px) 50% calc(50% - 0.5px));
+            -webkit-clip-path: inset(50% calc(50% - 0.5px) 50% calc(50% - 0.5px));
+            will-change: clip-path;
+            animation: vunaLineHeight 0.5s cubic-bezier(0.65, 0, 0.35, 1) 1.85s forwards,
+                       vunaLineWidth 0.55s cubic-bezier(0.76, 0, 0.24, 1) 2.35s forwards;
         }
 
         @keyframes vunaBarSlide {
             0% {
-                transform: translateY(0%);
+                transform: translate3d(0, 0%, 0);
             }
             100% {
-                transform: translateY(-80%); /* Leaves top 20% veiled, bottom 80% crisp */
+                transform: translate3d(0, -104%, 0); /* Fully unveils crisp serif quote */
             }
         }
 
         @keyframes vunaQuoteOut {
-            0% { opacity: 1; transform: translateY(0); }
-            100% { opacity: 0; transform: translateY(-8px); }
+            0% { opacity: 1; transform: translate3d(0, 0, 0); }
+            100% { opacity: 0; transform: translate3d(0, -8px, 0); }
         }
 
         @keyframes vunaLineHeight {
-            0% { height: 0%; }
-            100% { height: 100%; }
+            0% {
+                clip-path: inset(50% calc(50% - 0.5px) 50% calc(50% - 0.5px));
+                -webkit-clip-path: inset(50% calc(50% - 0.5px) 50% calc(50% - 0.5px));
+            }
+            100% {
+                clip-path: inset(0% calc(50% - 0.5px) 0% calc(50% - 0.5px));
+                -webkit-clip-path: inset(0% calc(50% - 0.5px) 0% calc(50% - 0.5px));
+            }
         }
 
         @keyframes vunaLineWidth {
-            0% { width: 1px; }
-            100% { width: 100vw; }
+            0% {
+                clip-path: inset(0% calc(50% - 0.5px) 0% calc(50% - 0.5px));
+                -webkit-clip-path: inset(0% calc(50% - 0.5px) 0% calc(50% - 0.5px));
+            }
+            100% {
+                clip-path: inset(0% 0% 0% 0%);
+                -webkit-clip-path: inset(0% 0% 0% 0%);
+            }
         }
 
         @media (max-width: 600px) {
-            .load-text-wrapper { height: 58px; padding: 0 20px; }
+            .load-text-wrapper { min-height: 58px; padding: 8px 24px; }
             .load-quote { font-size: 1.05rem; white-space: normal; text-align: center; line-height: 1.35; }
         }
 
         /* Post-Preloader Staggered Reveal for Navbar & Hero */
-        .navbar .logo {
+        .navbar .logo,
+        .alba-mobile-toggle {
             opacity: 0;
             transform: translateY(-8px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .nav-links a {
+        .nav-links > a,
+        .nav-links > .nav-dropdown {
             opacity: 0;
-            transform: translateY(-12px);
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+            transform: translateY(-10px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease 0s;
         }
 
         body.page-revealed .navbar .logo {
             opacity: 1;
             transform: translateY(0);
-            transition-delay: 0.1s;
+            transition-delay: 0.08s, 0.08s;
         }
 
-        body.page-revealed .nav-links a:nth-child(1) {
+        body.page-revealed .alba-mobile-toggle {
             opacity: 1;
             transform: translateY(0);
-            transition-delay: 0.2s;
+            transition-delay: 0.16s, 0.16s;
         }
 
-        body.page-revealed .nav-links a:nth-child(2) {
+        body.page-revealed .nav-links > a:nth-child(1) {
             opacity: 1;
             transform: translateY(0);
-            transition-delay: 0.3s;
+            transition-delay: 0.14s, 0.14s, 0s;
         }
 
-        body.page-revealed .nav-links a:nth-child(3) {
+        body.page-revealed .nav-links > a:nth-child(2) {
             opacity: 1;
             transform: translateY(0);
-            transition-delay: 0.4s;
+            transition-delay: 0.2s, 0.2s, 0s;
         }
 
-        body.page-revealed .nav-links a:nth-child(4) {
+        body.page-revealed .nav-links > a:nth-child(3) {
             opacity: 1;
             transform: translateY(0);
-            transition-delay: 0.5s;
+            transition-delay: 0.26s, 0.26s, 0s;
         }
 
+        body.page-revealed .nav-links > a:nth-child(4) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.32s, 0.32s, 0s;
+        }
+
+        body.page-revealed .nav-links > .nav-dropdown:nth-child(5) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.38s, 0.38s, 0s;
+        }
+
+        body.page-revealed.reveal-settled .navbar .logo,
+        body.page-revealed.reveal-settled .alba-mobile-toggle,
+        body.page-revealed.reveal-settled .nav-links > a:nth-child(n),
+        body.page-revealed.reveal-settled .nav-links > .nav-dropdown:nth-child(n) {
+            transform: none;
+            transition-delay: 0s;
+        }
 
         .hero-title-line {
             display: block;
             opacity: 0;
-            transform: translateY(35px);
-            transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(32px);
+            transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         body.page-revealed .hero-title-line:nth-child(1) {
             opacity: 1;
             transform: translateY(0);
-            transition-delay: 0.35s;
+            transition-delay: 0.18s;
         }
 
         body.page-revealed .hero-title-line:nth-child(2) {
             opacity: 1;
             transform: translateY(0);
-            transition-delay: 0.55s;
+            transition-delay: 0.34s;
         }
 
         .hero-bottom-bar {
             opacity: 0;
             transform: translateY(10px);
-            transition: opacity 0.8s ease 0.7s, transform 0.8s ease 0.7s;
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.48s, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.48s;
+        }
+
+        body.page-revealed .hero-bottom-bar {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         html.already-visited #preloader {
@@ -1230,18 +1278,45 @@
         }
         html.already-visited #navbar,
         html.already-visited .navbar .logo,
-        html.already-visited .nav-links a,
+        html.already-visited .alba-mobile-toggle,
+        html.already-visited .nav-links > a,
+        html.already-visited .nav-links > .nav-dropdown,
         html.already-visited .hero-title-line,
         html.already-visited .hero-bottom-bar {
             opacity: 1 !important;
             transform: none !important;
             transition: none !important;
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            html.preloader-active {
+                overflow: auto !important;
+            }
+            #preloader.load-wrapper {
+                display: none !important;
+            }
+            .navbar .logo,
+            .alba-mobile-toggle,
+            .nav-links > a,
+            .nav-links > .nav-dropdown,
+            .hero-title-line,
+            .hero-bottom-bar {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+        }
     </style>
     <script>
-        if (sessionStorage.getItem('alba_visited')) {
-            document.documentElement.classList.add('already-visited');
-        }
+        (function() {
+            const skipPreloader = sessionStorage.getItem('alba_visited') ||
+                (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            if (skipPreloader) {
+                document.documentElement.classList.add('already-visited');
+            } else {
+                document.documentElement.classList.add('preloader-active');
+            }
+        })();
     </script>
     <style id="alba-mobile-system">
         /* Insights Sub-Menu (Data Room Direct Access) */
@@ -1985,9 +2060,18 @@
             let currentProgress = prefersReducedMotion ? 1 : 0;
             let lastDrawnProgress = -1;
 
+            let missionRafId = null;
+
+            function requestMissionTick() {
+                if (!missionRafId) {
+                    missionRafId = requestAnimationFrame(updateMissionLoop);
+                }
+            }
+
             function onAssetReady() {
                 lastDrawnProgress = -1;
                 renderMissionFrame(currentProgress);
+                if (!prefersReducedMotion) requestMissionTick();
             }
 
             sketchImg.onload = () => { sketchReady = true; onAssetReady(); };
@@ -2001,6 +2085,7 @@
             }
 
             function updateMissionLoop() {
+                missionRafId = null;
                 const isMobile = window.innerWidth <= 900;
                 const rect = section.getBoundingClientRect();
                 const winH = window.innerHeight || document.documentElement.clientHeight;
@@ -2056,10 +2141,14 @@
                     }
                 }
 
-                requestAnimationFrame(updateMissionLoop);
+                if (Math.abs(targetProgress - currentProgress) > 0.0005) {
+                    requestMissionTick();
+                }
             }
 
-            requestAnimationFrame(updateMissionLoop);
+            window.addEventListener('scroll', requestMissionTick, { passive: true });
+            window.addEventListener('resize', requestMissionTick, { passive: true });
+            requestMissionTick();
         })();
     </script>
 
@@ -3048,7 +3137,7 @@
             if (heroProgressFill) {
                 heroProgressFill.style.width = `${progress * 100}%`;
             }
-        });
+        }, { passive: true });
         window.dispatchEvent(new Event('scroll'));
 
         // Built on Principles - Arc Section Logic
@@ -3057,6 +3146,7 @@
         const arcWord = document.getElementById('arc-word');
         const arcDesc = document.getElementById('arc-desc');
         const arcSpokes = document.querySelectorAll('.arc-spoke');
+        let arcTextTimer = null;
         
         const arcData = [
             { title: "Analytical Rigour", desc: "We believe deep due diligence is the cornerstone of sustainable credit performance." },
@@ -3144,11 +3234,13 @@
                     arcWord.style.opacity = '0';
                     arcDesc.style.opacity = '0';
                     
-                    setTimeout(() => {
+                    if (arcTextTimer) clearTimeout(arcTextTimer);
+                    arcTextTimer = setTimeout(() => {
                         arcWord.innerText = arcData[activeIndex].title;
                         arcDesc.innerText = arcData[activeIndex].desc;
                         arcWord.style.opacity = '1';
                         arcDesc.style.opacity = '1';
+                        arcTextTimer = null;
                     }, 200);
                     
                     arcWord.dataset.current = activeIndex;
@@ -3168,7 +3260,7 @@
                     });
                 }
             }
-        });
+        }, { passive: true });
 
         // Intersection Observer for fade-up animations
         const observer = new IntersectionObserver((entries) => {
@@ -3248,7 +3340,7 @@
                 }
             }
 
-            window.addEventListener('scroll', updateNavbar);
+            window.addEventListener('scroll', updateNavbar, { passive: true });
             updateNavbar(); // Run on load
         });
     </script>
@@ -3356,13 +3448,16 @@
         const acceptBtn = document.getElementById('cookie-accept');
         const rejectBtn = document.getElementById('cookie-reject');
         
-        if (!localStorage.getItem('alba-cookie-consent')) {
+        if (banner && !localStorage.getItem('alba-cookie-consent')) {
+            const hasActivePreloader = document.documentElement.classList.contains('preloader-active');
+            const cookieDelay = hasActivePreloader ? 4300 : 1000;
             setTimeout(() => {
+                if (localStorage.getItem('alba-cookie-consent')) return;
                 banner.style.display = 'block';
                 // Trigger reflow for animation
                 void banner.offsetWidth;
                 banner.classList.add('show');
-            }, 1000);
+            }, cookieDelay);
         }
         
         function hideBanner() {
@@ -3401,8 +3496,10 @@
     <script>
         (function() {
             const preloader = document.getElementById('preloader');
-            if (sessionStorage.getItem('alba_visited')) {
-                document.body.classList.add('page-revealed');
+            const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (sessionStorage.getItem('alba_visited') || prefersReducedMotion) {
+                document.documentElement.classList.remove('preloader-active');
+                document.body.classList.add('page-revealed', 'reveal-settled');
                 if (preloader) {
                     preloader.style.display = 'none';
                     preloader.remove();
@@ -3411,25 +3508,34 @@
             }
 
             if (!preloader) {
-                document.body.classList.add('page-revealed');
+                document.documentElement.classList.remove('preloader-active');
+                document.body.classList.add('page-revealed', 'reveal-settled');
                 sessionStorage.setItem('alba_visited', 'true');
                 return;
             }
 
-            // At 1800ms the vertical hairline sweeps wide into full viewport width, revealing the page
+            // Dissolve the #14301c curtain smoothly once it finishes sweeping (2.9s) and unlock scroll/pointer immediately
             setTimeout(() => {
-                document.body.classList.add('page-revealed');
-            }, 3150);
-
-            // Refined sequence: quote reveal -> quote fade -> line height -> line sweep
-            setTimeout(() => {
+                document.documentElement.classList.remove('preloader-active');
+                preloader.style.pointerEvents = 'none';
                 preloader.style.opacity = '0';
+
+                // Kick off staggered navbar & hero entrance visibly as the green curtain melts into the video
+                requestAnimationFrame(() => {
+                    document.body.classList.add('page-revealed');
+                });
+
                 setTimeout(() => {
                     preloader.style.display = 'none';
                     preloader.remove();
                     sessionStorage.setItem('alba_visited', 'true');
-                }, 450);
-            }, 3750);
+                }, 580);
+
+                // Clear reveal stagger delays once entrance finishes so hover/scroll transitions respond with zero lag
+                setTimeout(() => {
+                    document.body.classList.add('reveal-settled');
+                }, 1450);
+            }, 2900);
         })();
     </script>
     <script>
@@ -3455,8 +3561,22 @@
             ctxCath.imageSmoothingQuality = 'high';
         }
 
+        const sectionJet = document.getElementById('scroll-section-1');
+        const sectionCath = document.getElementById('scroll-section-2');
+
         let lastDrawnJetFrame = -1;
         let lastDrawnCathFrame = -1;
+        let currentJetProgress = 0;
+        let targetJetProgress = 0;
+        let currentCathProgress = 0;
+        let targetCathProgress = 0;
+        let canvasRafId = null;
+
+        function requestCanvasTick() {
+            if (!canvasRafId) {
+                canvasRafId = requestAnimationFrame(updateCanvases);
+            }
+        }
 
         // Optimized image loader with background decoding
         function loadFrame(type, i, onReady) {
@@ -3474,6 +3594,12 @@
             const onLoaded = () => {
                 loadedArr[i] = true;
                 if (onReady) onReady(img);
+                const curIdx = Math.min(frameCount - 1, Math.max(0, Math.round((isJet ? currentJetProgress : currentCathProgress) * (frameCount - 1))));
+                if (i === curIdx || (isJet ? lastDrawnJetFrame === -1 : lastDrawnCathFrame === -1)) {
+                    if (isJet) lastDrawnJetFrame = -1;
+                    else lastDrawnCathFrame = -1;
+                    if (typeof requestCanvasTick === 'function') requestCanvasTick();
+                }
             };
 
             if (img.decode) {
@@ -3558,44 +3684,43 @@
             setTimeout(kick, 1400);
         }
 
-        const sectionJet = document.getElementById('scroll-section-1');
-        const sectionCath = document.getElementById('scroll-section-2');
-
-        let currentJetProgress = 0;
-        let targetJetProgress = 0;
-        let currentCathProgress = 0;
-        let targetCathProgress = 0;
-
-        // Smooth physics-damped animation loop (LERP)
+        // Smooth physics-damped animation loop (LERP), woken on scroll/resize/load and idling at 0% CPU when settled
         function updateCanvases() {
+            canvasRafId = null;
             const isMobile = window.innerWidth <= 900;
+            const winH = window.innerHeight || document.documentElement.clientHeight;
+            let keepAnimating = false;
 
             // Section 1: Our Approach (Jet d'Eau)
             if (sectionJet && ctxJet) {
                 const rect = sectionJet.getBoundingClientRect();
-                const isVisible = rect.bottom >= 0 && rect.top <= window.innerHeight;
+                const isVisible = rect.bottom >= 0 && rect.top <= winH;
                 if (isVisible) {
                     if (isMobile) {
-                        const c1 = document.getElementById('jet-deau-canvas');
-                        const cRect = c1 ? c1.getBoundingClientRect() : rect;
-                        const rawP = (window.innerHeight - cRect.top) / (window.innerHeight * 0.7);
+                        const cRect = canvasJet ? canvasJet.getBoundingClientRect() : rect;
+                        const rawP = (winH - cRect.top) / (winH * 0.7);
                         targetJetProgress = Math.max(0, Math.min(1, rawP));
                     } else {
-                        const scrollable = rect.height - window.innerHeight;
+                        const scrollable = rect.height - winH;
                         if (scrollable > 0) {
                             // Natural fluid travel: starts gracefully as section enters viewport, completes as sticky dwell ends
-                            const entryDistance = window.innerHeight * 0.55;
+                            const entryDistance = winH * 0.55;
                             const totalTravel = entryDistance + scrollable;
                             const rawP = (entryDistance - rect.top) / totalTravel;
                             targetJetProgress = Math.max(0, Math.min(1, rawP));
                         }
                     }
+                } else if (rect.bottom < 0) {
+                    targetJetProgress = 1;
+                } else if (rect.top > winH) {
+                    targetJetProgress = 0;
                 }
 
                 // Fluid momentum damping: 0.25 gives silky-smooth frame transitions and responsive physics
                 const diffJet = targetJetProgress - currentJetProgress;
                 if (Math.abs(diffJet) > 0.0005) {
                     currentJetProgress += diffJet * 0.25;
+                    keepAnimating = true;
                 } else {
                     currentJetProgress = targetJetProgress;
                 }
@@ -3613,28 +3738,32 @@
             // Section 2: Our Strategy (Cathedral)
             if (sectionCath && ctxCath) {
                 const rect = sectionCath.getBoundingClientRect();
-                const isVisible = rect.bottom >= 0 && rect.top <= window.innerHeight;
+                const isVisible = rect.bottom >= 0 && rect.top <= winH;
                 if (isVisible) {
                     if (isMobile) {
-                        const c2 = document.getElementById('cathedral-canvas');
-                        const cRect = c2 ? c2.getBoundingClientRect() : rect;
-                        const rawP = (window.innerHeight - cRect.top) / (window.innerHeight * 0.7);
+                        const cRect = canvasCath ? canvasCath.getBoundingClientRect() : rect;
+                        const rawP = (winH - cRect.top) / (winH * 0.7);
                         targetCathProgress = Math.max(0, Math.min(1, rawP));
                     } else {
-                        const scrollable = rect.height - window.innerHeight;
+                        const scrollable = rect.height - winH;
                         if (scrollable > 0) {
                             // Natural fluid travel: starts gracefully as section enters viewport, completes as sticky dwell ends
-                            const entryDistance = window.innerHeight * 0.55;
+                            const entryDistance = winH * 0.55;
                             const totalTravel = entryDistance + scrollable;
                             const rawP = (entryDistance - rect.top) / totalTravel;
                             targetCathProgress = Math.max(0, Math.min(1, rawP));
                         }
                     }
+                } else if (rect.bottom < 0) {
+                    targetCathProgress = 1;
+                } else if (rect.top > winH) {
+                    targetCathProgress = 0;
                 }
 
                 const diffCath = targetCathProgress - currentCathProgress;
                 if (Math.abs(diffCath) > 0.0005) {
                     currentCathProgress += diffCath * 0.25;
+                    keepAnimating = true;
                 } else {
                     currentCathProgress = targetCathProgress;
                 }
@@ -3649,10 +3778,14 @@
                 }
             }
 
-            requestAnimationFrame(updateCanvases);
+            if (keepAnimating) {
+                requestCanvasTick();
+            }
         }
 
-        requestAnimationFrame(updateCanvases);
+        window.addEventListener('scroll', requestCanvasTick, { passive: true });
+        window.addEventListener('resize', requestCanvasTick, { passive: true });
+        requestCanvasTick();
     });
     </script>
     <script id="alba-mobile-script">
